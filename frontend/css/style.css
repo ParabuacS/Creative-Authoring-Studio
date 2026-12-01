@@ -1,34 +1,93 @@
-/* Light mode as default mode */
-:root {
+/* Please note that this CSS file is made with assistance from ChatGPT
+as I needed help making reusable CSS classes for all web pages. Several
+of the classes seen here are usable for all web pages later on, as such
+the number of lines is quite large */
+
+/*I acknowledge that I used ChatGPT to assist me with this CSS file,
+where most of the class names were suggested by ChatGPT, modifications
+will be made when the project is near completion */
+:root {/* Global variables used by all classes, this is the usual light mode */
     color-scheme: light;
 
+    /* Colours */
     --background-color: #F4EFE5;
     --surface-color: #FBF8F1;
     --surface-secondary: #EEE5D7;
 
     --text-color: #382D28;
     --text-secondary: #756357;
+    --text-on-primary: #FFFFFF;
+    --text-on-header: #FFF8EE;
+    --text-header-secondary: #F5DCC8;
 
     --primary-color: #A83232;
     --primary-hover: #872626;
-
     --secondary-color: #D97832;
     --accent-color: #654477;
     --highlight-color: #D9AA45;
 
     --border-color: #DCCFBD;
-
     --success-color: #547B58;
     --error-color: #B63D3D;
 
     --shadow-color: rgba(65, 43, 32, 0.10);
+    --decoration-color: rgba(255, 248, 238, 0.15);
+    --emblem-background: #FFF8EE;
 
-    --heading-font: Georgia, "Times New Roman", serif;
-    --body-font: Arial, Helvetica, sans-serif;
+    /* Typography */
+    --font-family-primary: Arial, Helvetica, sans-serif;
+    --font-family-code: "Courier New", monospace;
 
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.85rem;
+    --font-size-base: 0.95rem;
+    --font-size-md: 1.05rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.65rem;
+    --font-size-2xl: 2rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 600;
+    --font-weight-bold: 700;
+
+    --line-height-body: 1.6;
+    --line-height-code: 1.7;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 18px;
+    --spacing-xl: 24px;
+    --spacing-2xl: 32px;
+    --spacing-3xl: 40px;
+    --spacing-4xl: 60px;
+
+    /* Borders */
+    --border-width-thin: 1px;
+    --border-width-medium: 3px;
+    --border-width-accent: 4px;
+    --border-width-strong: 5px;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-full: 50%;
+
+    /* Shadows */
+    --shadow-button: 0 4px 10px var(--shadow-color);
+    --shadow-panel: 0 8px 24px var(--shadow-color);
+    --shadow-emblem: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    /* Transitions */
     --transition-speed: 0.25s;
+    --transition-easing: ease;
+
+    /* Layout */
+    --content-max-width: 1100px;
+    --panel-max-width: 760px;
 }
-/* Dark mode with button to toggle*/
+/* If the user device prefers dark mode, these are used instead */
 @media (prefers-color-scheme: dark) {
     :root {
         color-scheme: dark;
@@ -42,13 +101,11 @@
 
         --primary-color: #C44B48;
         --primary-hover: #E0645F;
-
         --secondary-color: #E18A48;
         --accent-color: #9874AA;
         --highlight-color: #E1BA62;
 
         --border-color: #51435E;
-
         --success-color: #8CB991;
         --error-color: #E47B7B;
 
@@ -56,8 +113,7 @@
     }
 }
 
-
-/* General styling throughout the web app */
+/* Global styling */
 
 * {
     margin: 0;
@@ -74,24 +130,24 @@ body {
     min-height: 100vh;
     background-color: var(--background-color);
     color: var(--text-color);
-    font-family: var(--body-font);
-    line-height: 1.6;
+    font-family: var(--font-family-primary);
+    line-height: var(--line-height-body);
 
     transition:
-        background-color var(--transition-speed) ease,
-        color var(--transition-speed) ease;
+        background-color var(--transition-speed) var(--transition-easing),
+        color var(--transition-speed) var(--transition-easing);
 }
 
-button {
+button, input, textarea, select {
     font: inherit;
 }
 
-button:focus-visible {
-    outline: 3px solid var(--highlight-color);
-    outline-offset: 4px;
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
+    outline: var(--border-width-medium) solid var(--highlight-color);
+    outline-offset: var(--spacing-xs);
 }
 
-/* Layout structuring */
+/* Shared application layout */
 
 .app-container {
     display: flex;
@@ -99,42 +155,55 @@ button:focus-visible {
     min-height: 100vh;
 }
 
-.main-content {
-    width: min(100% - 40px, 1100px);
-    margin: 0 auto;
-    padding: 60px 0;
+.app-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    margin: 0;
     flex: 1;
 }
 
-/* Specialized header for the design theme */
-/* Aesthetic is inspired by Japanese shrines, with a fox mask as the motif and mascot */
+.universe-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px 20px;
+    background-color: #FBF8F1;
+    border-right: 1px solid #E5DCCE;
+}
+
+.main-content {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: var(--spacing-4xl) 38px;
+    flex: 1;
+}
+
+/* Shared application header */
 
 .app-header {
     position: relative;
     overflow: hidden;
-
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-
-    min-height: 210px;
-    padding: 40px 24px;
-
+    gap: var(--spacing-xl);
+    min-height: 120px;
+    padding: var(--spacing-xl) var(--spacing-3xl);
     background-color: var(--primary-color);
-    color: #FFF8EE;
-
-    border-bottom: 5px solid var(--highlight-color);
+    color: var(--text-on-header);
+    border-bottom: var(--border-width-strong) solid var(--highlight-color);
 }
 
-/* Subtle decorative shrine details. */
-.app-header::before,
-.app-header::after {
+.app-header::before, .app-header::after {
     content: "";
     position: absolute;
     width: 180px;
     height: 180px;
-    border: 1px solid rgba(255, 248, 238, 0.15);
-    border-radius: 50%;
+    border: var(--border-width-thin) solid var(--decoration-color);
+    border-radius: var(--radius-full);
     pointer-events: none;
 }
 
@@ -151,238 +220,538 @@ button:focus-visible {
 .brand-container {
     position: relative;
     z-index: 1;
-
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 22px;
-
+    justify-content: flex-start;
+    gap: var(--spacing-lg);
     max-width: 100%;
 }
 
-.brand-emblem {
+.brand-emblem {/* This is used on the Japanese kanji in the HTML file, will be changed when SVG is used instead */
     display: flex;
     justify-content: center;
     align-items: center;
-
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
-
-    background-color: #FFF8EE;
+    background-color: var(--emblem-background);
     color: var(--primary-color);
-
-    border: 3px solid var(--highlight-color);
-    border-radius: 50%;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: var(--border-width-medium) solid var(--highlight-color);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-emblem);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
 }
 
 .brand-emblem span {
-    font-family: var(--heading-font);
-    font-size: 2rem;
-    font-weight: bold;
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
 }
 
 .brand-text h1 {
-    font-family: var(--heading-font);
+    font-family: var(--font-family-primary);
     font-size: clamp(1.6rem, 4vw, 2.5rem);
-    font-weight: normal;
+    font-weight: var(--font-weight-normal);
     letter-spacing: 0.03em;
 }
 
 .brand-text p {
     margin-top: 5px;
-    color: #F5DCC8;
-    font-family: var(--heading-font);
-    font-size: 1.05rem;
-    font-style: italic;
+    color: var(--text-header-secondary);
+    font-size: var(--font-size-md);
 }
 
-
-/* Connection assistance for backend */
-
-.connection-panel {
-    max-width: 760px;
-    margin: 0 auto;
-
-    padding: 36px;
-
-    background-color: var(--surface-color);
-
-    border: 1px solid var(--border-color);
-    border-top: 4px solid var(--primary-color);
-    border-radius: 10px;
-
-    box-shadow: 0 8px 24px var(--shadow-color);
-}
-
-.section-heading {
-    margin-bottom: 28px;
-}
-
-.section-eyebrow {
-    margin-bottom: 8px;
-
-    color: var(--secondary-color);
-    font-size: 0.75rem;
-    font-weight: bold;
-    letter-spacing: 0.15em;
-}
-
-.section-heading h2 {
-    color: var(--text-color);
-    font-family: var(--heading-font);
-    font-size: 2rem;
-    font-weight: normal;
-}
-
-.section-description {
-    margin-top: 8px;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-}
-
-.connection-information {
+.account-navigation {
+    position: relative;
+    z-index: 1;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
-    gap: 18px;
-
-    padding: 20px;
-
-    background-color: var(--surface-secondary);
-
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
+    flex-shrink: 0;
 }
 
-#connectionStatus {
-    color: var(--text-color);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-
-/* Button styling */
-
-.primary-button {
-    padding: 11px 22px;
-
-    background-color: var(--primary-color);
-    color: #FFFFFF;
-
-    border: 1px solid transparent;
-    border-radius: 6px;
-
-    font-size: 0.9rem;
-    font-weight: bold;
-
-    cursor: pointer;
-
+.account-link {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    color: var(--text-on-header);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    border: var(--border-width-thin) solid var(--decoration-color);
+    border-radius: var(--radius-sm);
     transition:
-        background-color var(--transition-speed) ease,
-        transform var(--transition-speed) ease,
-        box-shadow var(--transition-speed) ease;
+        background-color var(--transition-speed) var(--transition-easing),
+        border-color var(--transition-speed) var(--transition-easing);
 }
 
-.primary-button:hover:not(:disabled) {
-    background-color: var(--primary-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px var(--shadow-color);
+.account-link:hover {
+    background-color: var(--decoration-color);
+    border-color: var(--highlight-color);
 }
 
-.primary-button:active:not(:disabled) {
-    transform: translateY(0);
-}
-
-.primary-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-
-/* Server response UI */
-
-.server-response-container {
-    margin-top: 28px;
-}
-
-.server-response-container h3 {
-    margin-bottom: 12px;
-
-    color: var(--text-color);
-    font-family: var(--heading-font);
-    font-size: 1.25rem;
-    font-weight: normal;
-}
-
-#serverResponse {
-    min-height: 90px;
-    padding: 18px;
-
-    overflow-x: auto;
-
-    background-color: var(--surface-secondary);
-    color: var(--text-secondary);
-
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-
-    font-family: "Courier New", monospace;
-    font-size: 0.85rem;
-    line-height: 1.7;
-}
-
-
-/* Footer design */
+/* Shared footer for all web pages */
 
 .app-footer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
-
-    padding: 24px 20px;
-
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xl) 20px;
     background-color: var(--surface-secondary);
-
-    border-top: 1px solid var(--border-color);
-
+    border-top: var(--border-width-thin) solid var(--border-color);
     text-align: center;
 }
 
 .app-footer p:first-child {
     color: var(--text-color);
-    font-family: var(--heading-font);
-    font-size: 0.95rem;
+    font-size: var(--font-size-base);
 }
 
 .app-footer p:last-child {
     color: var(--text-secondary);
     font-size: 0.8rem;
-    font-style: italic;
 }
 
-/* Responsiveness for smaller screens like tablet and mobile */
+/* Button stylings, all reusable classes */
+
+.primary-button, .secondary-button, .danger-button, .text-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 11px 22px;
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-speed) var(--transition-easing),
+        color var(--transition-speed) var(--transition-easing),
+        border-color var(--transition-speed) var(--transition-easing),
+        transform var(--transition-speed) var(--transition-easing),
+        box-shadow var(--transition-speed) var(--transition-easing);
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+}
+
+.primary-button:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-button);
+}
+
+.secondary-button {
+    background-color: var(--surface-secondary);
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+.secondary-button:hover:not(:disabled) {
+    background-color: var(--border-color);
+}
+
+.danger-button {
+    background-color: var(--error-color);
+    color: var(--text-on-primary);
+}
+
+.danger-button:hover:not(:disabled) {
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+.text-button {
+    padding: var(--spacing-sm);
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.text-button:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.primary-button:active:not(:disabled), .secondary-button:active:not(:disabled),
+.danger-button:active:not(:disabled), .text-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.primary-button:disabled, .secondary-button:disabled, .danger-button:disabled,
+.text-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Form components, these are for input fields across the web app */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    color: var(--text-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+}
+
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 11px var(--spacing-md);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: var(--border-width-thin) solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-base);
+    transition:
+        border-color var(--transition-speed) var(--transition-easing),
+        box-shadow var(--transition-speed) var(--transition-easing);
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--shadow-color);
+}
+
+.form-input::placeholder, .form-textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.form-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-input:disabled, .form-textarea:disabled, .form-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: var(--surface-secondary);
+}
+
+/* Content cards used across the web app, this is
+the main identity of the app, showcasing features and content
+in multiple cards */
+
+.content-card {
+    overflow: hidden;
+    background-color: var(--surface-color);
+    border: var(--border-width-thin) solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 3px 12px var(--shadow-color);
+    transition:
+        border-color var(--transition-speed) var(--transition-easing),
+        box-shadow var(--transition-speed) var(--transition-easing);
+}
+
+.content-card.interactive:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-panel);
+}
+
+.content-card-header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.content-card-body {
+    padding: var(--spacing-xl);
+}
+
+.content-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background-color: var(--surface-secondary);
+    border-top: var(--border-width-thin) solid var(--border-color);
+}
+
+/* Content panels */
+
+.content-panel {
+    background-color: var(--surface-color);
+    border: var(--border-width-thin) solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.content-panel-header {
+    padding: var(--spacing-xl);
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.content-panel-body {
+    padding: var(--spacing-xl);
+}
+
+/* Navigation stylings used by the header and URLs */
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition:
+        background-color var(--transition-speed) var(--transition-easing),
+        color var(--transition-speed) var(--transition-easing);
+}
+
+.nav-link:hover {
+    background-color: var(--surface-secondary);
+    color: var(--text-color);
+}
+
+.nav-link.active {
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.universe-information {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #E5DCCE;
+}
+
+.sidebar-label {
+    margin-bottom: 10px;
+    color: #8A756A;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.universe-name {
+    margin-bottom: 12px;
+    color: #654477;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.universe-switch-link {
+    color: #A83232;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.universe-switch-link:hover {
+    text-decoration: underline;
+}
+
+.universe-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 28px;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #443A42;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #F0E5D8;
+    color: #A83232;
+}
+
+.sidebar-link.active {
+    background-color: #654477;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.universe-sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #E5DCCE;
+}
+
+.workspace-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.workspace-header {
+    margin-bottom: 32px;
+}
+
+.workspace-header h2 {
+    color: #654477;
+    font-size: 1.8rem;
+}
+
+.workspace-placeholder {
+    padding: 28px;
+    background-color: #FBF8F1;
+    border: 1px solid #E5DCCE;
+    border-radius: 12px;
+    color: #443A42;
+    line-height: 1.6;
+}
+
+/* Tabs and navigation stylings */
+
+.tab-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.tab-button {
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-bottom: var(--border-width-medium) solid transparent;
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition:
+        color var(--transition-speed) var(--transition-easing),
+        border-color var(--transition-speed) var(--transition-easing);
+}
+
+.tab-button:hover {
+    color: var(--primary-color);
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Modal stylings for popups, so I don't need Popup API */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl);
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal {
+    width: min(100%, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: var(--border-width-thin) solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-xl);
+    border-bottom: var(--border-width-thin) solid var(--border-color);
+}
+
+.modal-body {
+    padding: var(--spacing-xl);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+    background-color: var(--surface-secondary);
+    border-top: var(--border-width-thin) solid var(--border-color);
+}
+
+/* Feedback messages and popups */
+
+.alert {
+    padding: var(--spacing-lg);
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+}
+
+.alert-success {
+    background-color: var(--surface-secondary);
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.alert-error {
+    background-color: var(--surface-secondary);
+    color: var(--error-color);
+    border-color: var(--error-color);
+}
+
+.alert-warning {
+    background-color: var(--surface-secondary);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.alert-info {
+    background-color: var(--surface-secondary);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Responsive layout for phones, tablets coming soon */
 
 @media (max-width: 600px) {
     .app-header {
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--spacing-lg);
         min-height: 170px;
-        padding: 30px 18px;
+        padding: var(--spacing-xl) var(--spacing-lg);
     }
 
     .brand-container {
         flex-direction: column;
-        gap: 12px;
+        justify-content: center;
+        gap: var(--spacing-md);
         text-align: center;
     }
 
     .brand-emblem {
-        width: 64px;
-        height: 64px;
+        width: 58px;
+        height: 58px;
+        font-size: 1.7rem;
     }
 
     .brand-emblem span {
@@ -390,24 +759,59 @@ button:focus-visible {
     }
 
     .main-content {
-        width: min(100% - 24px, 1100px);
-        padding: 32px 0;
+        width: min(100% - 24px, var(--content-max-width));
+        padding: var(--spacing-2xl) 0;
     }
 
-    .connection-panel {
-        padding: 22px;
+    .content-card-body,
+    .content-panel-body {
+        padding: var(--spacing-lg);
     }
 
-    .section-heading h2 {
-        font-size: 1.65rem;
-    }
-
-    .connection-information {
-        align-items: stretch;
+    .modal-footer {
         flex-direction: column;
     }
 
-    .primary-button {
+    .modal-footer button {
         width: 100%;
+    }
+
+    .tab-list {
+        gap: 0;
+    }
+
+    .tab-button {
+        padding: var(--spacing-md);
+    }
+
+    .app-shell {
+        grid-template-columns: 1fr;
+        gap: 0;
+        width: 100%;
+    }
+
+    .universe-sidebar {
+        padding: 20px 16px;
+        border-right: none;
+        border-bottom: 1px solid #E5DCCE;
+    }
+
+    .universe-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 20px;
+    }
+
+    .universe-sidebar-footer {
+        margin-top: 20px;
+    }
+
+    .main-content {
+    padding: 32px 0;
+    }
+
+    .workspace-header h2 {
+        font-size: 1.5rem;
     }
 }
