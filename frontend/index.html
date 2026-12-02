@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,12 +7,13 @@
     <meta name="description" content="Creative Authoring Studio">
     <title>Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel ="stylesheet" href="css/my-projects.css">
     <script src="js/auth.js" defer></script>
 </head>
 <body>
     <div class="app-container">
         <!-- Login screen -->
-        <main class="auth-screen login-screen" id="loginScreen">
+        <main class="auth-screen login-screen" id="loginScreen" hidden>
             <div class="auth-brand">
                 <div class="brand-emblem" aria-hidden="true">
                     <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
@@ -28,14 +30,16 @@
                 <form class="auth-form">
                     <div class="form-group">
                         <label class="form-label" for="loginEmail">Email Address</label>
-                        <input class="form-input" type="email" id="loginEmail" name="email"
-                        placeholder="Enter your email address" autocomplete="email" required>
+                        <input class="form-input" type="email" id="loginEmail"
+                        name="email" placeholder="Enter your email address"
+                        autocomplete="email" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="loginPassword">Password</label>
-                        <input class="form-input" type="password" id="loginPassword" name="password" 
-                        placeholder="Enter your password" autocomplete="current-password" required>
+                        <input class="form-input" type="password" id="loginPassword" 
+                        name="password" placeholder="Enter your password"
+                        autocomplete="current-password" required>
                     </div>
 
                     <button class="primary-button" type="button">
@@ -68,26 +72,30 @@
                 <form class="auth-form">
                     <div class="form-group">
                         <label class="form-label" for="registerName">Display Name</label>
-                        <input class="form-input" type="text" id="registerName" name="displayName"
-                        placeholder="Enter your display name" autocomplete="name" required>
+                        <input class="form-input" type="text" id="registerName"
+                        name="displayName" placeholder="Enter your display name"
+                        autocomplete="name" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="registerEmail">Email Address</label>
-                        <input class="form-input" type="email" id="registerEmail" name="email"
-                        placeholder="Enter your email address" autocomplete="email" required>
+                        <input class="form-input" type="email" id="registerEmail"
+                        name="email" placeholder="Enter your email address"
+                        autocomplete="email" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="registerPassword">Password</label>
-                        <input class="form-input" type="password" id="registerPassword" name="password"
-                        placeholder="Create a password" autocomplete="new-password" required>
+                        <input class="form-input" type="password" id="registerPassword"
+                        name="password" placeholder="Create a password"
+                        autocomplete="new-password" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="confirmPassword">Confirm Password</label>
-                        <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
-                        placeholder="Confirm your password" autocomplete="new-password" required>
+                        <input class="form-input" type="password" id="confirmPassword"
+                        name="confirmPassword" placeholder="Confirm your password"
+                        autocomplete="new-password" required>
                     </div>
 
                     <button class="primary-button" type="button">
@@ -101,6 +109,278 @@
                 </p>
             </section>
         </main>
+
+        <!-- The main screen showcasing all projects in the chosen account -->
+        <!-- Note that all the content is STATIC, for testing purposes of the wireframe-->
+        <!-- The static content is for demonstration, made with assistance from ChatGPT-->
+        <main class="projects-screen" id="projectsScreen">
+
+            <header class="projects-header">
+                <div class="projects-header-inner">
+
+                    <a href="#/projects" class="projects-brand">
+                        Creative Authoring Studio
+                    </a>
+
+                    <nav class="projects-navigation" aria-label="Account navigation">
+                        <a href="#/projects" class="projects-nav-link active" aria-current="page">
+                            My Projects
+                        </a>
+                    </nav>
+
+                    <div class="projects-header-actions">
+                        <span class="projects-help-link">Help &amp; Support</span>
+
+                        <div class="projects-account">
+                            <span class="projects-account-icon" aria-hidden="true">A</span>
+                            <span class="projects-account-name">Alex Morgan</span>
+                            <span class="projects-account-arrow" aria-hidden="true">⌄</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="projects-main">
+                <section class="projects-welcome" aria-labelledby="projects-title">
+
+                    <div class="projects-welcome-content">
+                        <p class="projects-eyebrow">Welcome back, Alex</p>
+                        <h1 id="projects-title">Your stories, in one place.</h1>
+                        <p class="projects-welcome-description">
+                            Choose a project to pick up where you left off.
+                        </p>
+                    </div>
+
+                    <button class="projects-new-button" type="button">
+                        <span aria-hidden="true">+</span>
+                        New project
+                    </button>
+                </section>
+
+                <section class="projects-organisation" aria-label="Project organisation">
+
+                    <div class="projects-tabs" role="tablist" aria-label="Project categories">
+                        <button class="projects-tab active" type="button"
+                        role="tab" aria-selected="true">
+                            All Projects <span class="projects-tab-count">6</span>
+                        </button>
+
+                        <button class="projects-tab" type="button"
+                        role="tab" aria-selected="false">
+                            Pinned <span class="projects-tab-count">2</span>
+                        </button>
+
+                        <button class="projects-tab" type="button"
+                        role="tab" aria-selected="false">
+                            Archived
+                        </button>
+                    </div>
+
+                    <div class="projects-toolbar">
+
+                        <div class="projects-search">
+                            <input type="search" id="projectSearch" name="projectSearch"
+                            placeholder="Search projects by name or description..."
+                            aria-label="Search projects by name or description">
+                        </div>
+
+                        <div class="projects-filter">
+                            <label class="visually-hidden" for="projectStatusFilter">
+                                Filter projects by status
+                            </label>
+                            <select id="projectStatusFilter" name="status">
+                                <option value="all">Status: All</option>
+                                <option value="planning">Planning</option>
+                                <option value="drafting">Drafting</option>
+                                <option value="revising">Revising</option>
+                            </select>
+                        </div>
+
+                        <div class="projects-sort">
+                            <label class="visually-hidden" for="projectSort">
+                                Sort projects
+                            </label>
+                            <select id="projectSort" name="sort">
+                                <option value="last-edited">Sort: Last edited</option>
+                                <option value="name">Sort: Name</option>
+                                <option value="created">Sort: Date created</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="projects-grid" aria-label="Your projects">
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Fantasy novel <span>· Pinned</span></p>
+                            <span class="project-status drafting">Drafting</span>
+                        </div>
+
+                        <h2 class="project-title">The Glass Harbor</h2>
+
+                        <p class="project-description">
+                            A missing brother. A city erased from maps.
+                            A cartographer who refuses to forget.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">24,680 / 80,000 words</p>
+                            <progress value="24680" max="80000" aria-label="The Glass Harbor manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Edited today</span>
+                            <button class="project-open-button primary" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Literary fiction <span>· Pinned</span></p>
+                            <span class="project-status planning">Planning</span>
+                        </div>
+
+                        <h2 class="project-title">Orchard at the End</h2>
+
+                        <p class="project-description">
+                            Three generations return to a family orchard
+                            for one last harvest.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">4,200 / 65,000 words</p>
+                            <progress value="4200" max="65000" aria-label="Orchard at the End manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Edited yesterday</span>
+                            <button class="project-open-button" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Science fiction</p>
+                            <span class="project-status drafting">Drafting</span>
+                        </div>
+
+                        <h2 class="project-title">Signal Nine</h2>
+
+                        <p class="project-description">
+                            A lone engineer receives a distress call
+                            from a station abandoned decades ago.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">18,350 / 90,000 words</p>
+                            <progress value="18350" max="90000" aria-label="Signal Nine manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Edited 3 days ago</span>
+                            <button class="project-open-button" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Short story collection</p>
+                            <span class="project-status revising">Revising</span>
+                        </div>
+
+                        <h2 class="project-title">Atlas of Small Things</h2>
+
+                        <p class="project-description">
+                            Ordinary objects connect extraordinary lives
+                            across a sleeping city.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">32,600 / 40,000 words</p>
+                            <progress value="32600" max="40000" aria-label="Atlas of Small Things manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Edited 5 days ago</span>
+                            <button class="project-open-button" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Historical fiction</p>
+                            <span class="project-status drafting">Drafting</span>
+                        </div>
+
+                        <h2 class="project-title">Winter Letters</h2>
+
+                        <p class="project-description">
+                            An unsent letter changes the course of
+                            a friendship across two continents.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">12,800 / 70,000 words</p>
+                            <progress value="12800" max="70000" aria-label="Winter Letters manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Edited 1 week ago</span>
+                            <button class="project-open-button" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-card-topline">
+                            <p class="project-category">Novel · Genre not set</p>
+                            <span class="project-status planning">Planning</span>
+                        </div>
+
+                        <h2 class="project-title">Untitled Project</h2>
+
+                        <p class="project-description">
+                            An idea waiting to become a story.
+                            Make room for what comes next.
+                        </p>
+
+                        <div class="project-progress">
+                            <p class="project-word-count">0 / 80,000 words</p>
+                            <progress value="0" max="80000" aria-label="Untitled Project manuscript progress"></progress>
+                        </div>
+
+                        <div class="project-card-footer">
+                            <span class="project-edited">Created 2 weeks ago</span>
+                            <button class="project-open-button" type="button">
+                                Open project <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </section>
+
+            </div>
+
+        </main>
+
+        <footer class="projects-footer">
+            <p class="projects-project-count">Showing all 6 projects</p>
+            <p class="projects-privacy-note">
+                Your work is private unless you choose to share it.
+            </p>
+        </footer>
     </div>
 </body>
 </html>

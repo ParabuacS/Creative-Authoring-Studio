@@ -6,104 +6,13 @@
     <meta name="description" content="Creative Authoring Studio">
     <title>Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/auth.js" defer></script>
+    <link rel="stylesheet" href="css/universe-home.css">
 </head>
 <body>
     <div class="app-container">
 
-        <!-- Login screen -->
-        <main class="auth-screen login-screen" id="loginScreen" hidden>
-            <div class="auth-brand">
-                <div class="brand-emblem" aria-hidden="true">
-                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
-                </div>
-                <h1>Creative Authoring Studio</h1>
-            </div>
-
-            <section class="auth-panel" aria-labelledby="login-title">
-                <div class="auth-header">
-                    <h2 id="login-title">Welcome Back</h2>
-                    <p>Log in to continue creating your worlds.</p>
-                </div>
-
-                <form class="auth-form">
-                    <div class="form-group">
-                        <label class="form-label" for="loginEmail">Email Address</label>
-                        <input class="form-input" type="email" id="loginEmail" name="email"
-                        placeholder="Enter your email address" autocomplete="email" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="loginPassword">Password</label>
-                        <input class="form-input" type="password" id="loginPassword" name="password" 
-                        placeholder="Enter your password" autocomplete="current-password" required>
-                    </div>
-
-                    <button class="primary-button" type="button">
-                        Log In
-                    </button>
-                </form>
-
-                <p class="auth-footer-text">
-                    Don't have an account?
-                    <a href="#/register">Create an account</a>
-                </p>
-            </section>
-        </main>
-
-        <!-- Registration screen -->
-        <main class="auth-screen registration-screen" id="registrationScreen" hidden>
-            <div class="auth-brand">
-                <div class="brand-emblem" aria-hidden="true">
-                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
-                </div>
-                <h1>Creative Authoring Studio</h1>
-            </div>
-
-            <section class="auth-panel" aria-labelledby="registration-title">
-                <div class="auth-header">
-                    <h2 id="registration-title">Create Your Account</h2>
-                    <p>Start building and organising your creative universes.</p>
-                </div>
-
-                <form class="auth-form">
-                    <div class="form-group">
-                        <label class="form-label" for="registerName">Display Name</label>
-                        <input class="form-input" type="text" id="registerName" name="displayName"
-                        placeholder="Enter your display name" autocomplete="name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="registerEmail">Email Address</label>
-                        <input class="form-input" type="email" id="registerEmail" name="email"
-                        placeholder="Enter your email address" autocomplete="email" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="registerPassword">Password</label>
-                        <input class="form-input" type="password" id="registerPassword" name="password"
-                        placeholder="Create a password" autocomplete="new-password" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="confirmPassword">Confirm Password</label>
-                        <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
-                        placeholder="Confirm your password" autocomplete="new-password" required>
-                    </div>
-
-                    <button class="primary-button" type="button">
-                        Create Account
-                    </button>
-                </form>
-
-                <p class="auth-footer-text">
-                    Already have an account?
-                    <a href="#/login">Log in</a>
-                </p>
-            </section>
-        </main>
-
-        <!-- Existing Universe screen -->
+        <!-- STATIC content for testing purposes only -->
+        <!-- Follows a pre-defined structure, made with assistance from ChatGPT-->
         <div class="app-screen universe-screen" id="universeScreen">
 
             <header class="app-header">
@@ -168,19 +77,122 @@
                 <!-- Everything in app shell above this is the universal sidebar-->
                 <main class="main-content">
 
-                    <section class="workspace-content" aria-labelledby="workspace-title">
-                        <div class="workspace-header">
-                            <p class="sidebar-label">Universe Overview</p>
-                            <h2 id="workspace-title">Welcome to Your Universe</h2>
+
+                    <section class="universe-home" aria-labelledby="universe-home-title">
+
+                        <!-- Universe introduction -->
+                        <div class="universe-introduction">
+
+                            <div class="universe-introduction-content">
+                                <p class="sidebar-label">UNIVERSE OVERVIEW</p>
+
+                                <h2 id="universe-home-title">Universe Name</h2>
+
+                                <p class="universe-description">
+                                A short introduction to your fictional universe will
+                                appear here. Describe its setting, central ideas,
+                                or the story you want to tell.
+                                </p>
+                            </div>
+
+                            <div
+                                class="universe-cover-placeholder"
+                                role="img"
+                                aria-label="Placeholder for the universe cover image"
+                                >
+                                <span>Universe Cover Image</span>
+                            </div>
+
                         </div>
 
-                        <div class="workspace-placeholder">
-                            <p>
-                                This is the main workspace. Your universe overview
-                                and creative modules will appear here.
-                            </p>
-                        </div>
+                        <!-- Main creative modules -->
+                        <section class="universe-modules" aria-labelledby="modules-title">
+
+                            <div class="universe-section-header">
+                                <h2 id="modules-title">Your Creative Workspace</h2>
+                                <p>Choose a module to continue developing your universe.</p>
+                            </div>
+
+                            <div class="universe-module-grid">
+
+                                <a href="#/universes/placeholder/characters"
+                                class="universe-module-card">
+                                    <div class="universe-module-icon" aria-hidden="true">
+                                        <span>01</span>
+                                    </div>
+
+                                    <h3>Character Studio</h3>
+
+                                    <p>
+                                    Create, develop and organise the characters
+                                    who inhabit your universe.
+                                    </p>
+
+                                    <span class="universe-module-action">
+                                    Explore characters →
+                                    </span>
+                                </a>
+
+                                <a href="#/universes/placeholder/world"
+                                class="universe-module-card">
+                                    <div class="universe-module-icon" aria-hidden="true">
+                                        <span>02</span>
+                                    </div>
+
+                                    <h3>World Archive</h3>
+
+                                    <p>
+                                    Document locations, cultures, organisations
+                                    and the lore behind your world.
+                                    </p>
+
+                                    <span class="universe-module-action">
+                                        Explore world archive →
+                                    </span>
+                                </a>
+
+                                <a href="#/universes/placeholder/writing"
+                                class="universe-module-card">
+                                    <div class="universe-module-icon" aria-hidden="true">
+                                        <span>03</span>
+                                    </div>
+
+                                    <h3>Writing Workspace</h3>
+
+                                    <p>
+                                    Write, organise and develop the stories
+                                    set within your fictional universe.
+                                    </p>
+
+                                    <span class="universe-module-action">
+                                    Open writing workspace →
+                                    </span>
+                                </a>
+
+                                <a href="#/universes/placeholder/timeline"
+                                class="universe-module-card">
+                                    <div class="universe-module-icon" aria-hidden="true">
+                                        <span>04</span>
+                                    </div>
+
+                                    <h3>Timeline</h3>
+
+                                    <p>
+                                        Record important events and organise
+                                        the chronology of your universe.
+                                    </p>
+
+                                    <span class="universe-module-action">
+                                    Explore timeline →
+                                    </span>
+                                </a>
+
+                            </div>
+
+                        </section>
+
                     </section>
+
 
                 </main>
 
@@ -191,7 +203,6 @@
             </footer>
 
         </div>
-
     </div>
 </body>
 </html>
