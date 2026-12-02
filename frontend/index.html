@@ -8,3 +8,99 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/auth.js" defer></script>
 </head>
+<body>
+    <div class="app-container">
+        <!-- Login screen -->
+        <main class="auth-screen login-screen" id="loginScreen">
+            <div class="auth-brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                </div>
+                <h1>Creative Authoring Studio</h1>
+            </div>
+
+            <section class="auth-panel" aria-labelledby="login-title">
+                <div class="auth-header">
+                    <h2 id="login-title">Welcome Back</h2>
+                    <p>Log in to continue creating your worlds.</p>
+                </div>
+
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input class="form-input" type="email" id="loginEmail" name="email"
+                        placeholder="Enter your email address" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input class="form-input" type="password" id="loginPassword" name="password" 
+                        placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+
+                    <button class="primary-button" type="button">
+                        Log In
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Don't have an account?
+                    <a href="#/register">Create an account</a>
+                </p>
+            </section>
+        </main>
+
+        <!-- Registration screen -->
+        <main class="auth-screen registration-screen" id="registrationScreen" hidden>
+            <div class="auth-brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                </div>
+                <h1>Creative Authoring Studio</h1>
+            </div>
+
+            <section class="auth-panel" aria-labelledby="registration-title">
+                <div class="auth-header">
+                    <h2 id="registration-title">Create Your Account</h2>
+                    <p>Start building and organising your creative universes.</p>
+                </div>
+
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Display Name</label>
+                        <input class="form-input" type="text" id="registerName" name="displayName"
+                        placeholder="Enter your display name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">Email Address</label>
+                        <input class="form-input" type="email" id="registerEmail" name="email"
+                        placeholder="Enter your email address" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Password</label>
+                        <input class="form-input" type="password" id="registerPassword" name="password"
+                        placeholder="Create a password" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
+                        placeholder="Confirm your password" autocomplete="new-password" required>
+                    </div>
+
+                    <button class="primary-button" type="button">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Already have an account?
+                    <a href="#/login">Log in</a>
+                </p>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
