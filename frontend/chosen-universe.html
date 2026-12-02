@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Creative Authoring Studio">
+    <title>Creative Authoring Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Login screen -->
+        <main class="auth-screen login-screen" id="loginScreen" hidden>
+            <div class="auth-brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                </div>
+                <h1>Creative Authoring Studio</h1>
+            </div>
+
+            <section class="auth-panel" aria-labelledby="login-title">
+                <div class="auth-header">
+                    <h2 id="login-title">Welcome Back</h2>
+                    <p>Log in to continue creating your worlds.</p>
+                </div>
+
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email Address</label>
+                        <input class="form-input" type="email" id="loginEmail" name="email"
+                        placeholder="Enter your email address" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <input class="form-input" type="password" id="loginPassword" name="password" 
+                        placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+
+                    <button class="primary-button" type="button">
+                        Log In
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Don't have an account?
+                    <a href="#/register">Create an account</a>
+                </p>
+            </section>
+        </main>
+
+        <!-- Registration screen -->
+        <main class="auth-screen registration-screen" id="registrationScreen" hidden>
+            <div class="auth-brand">
+                <div class="brand-emblem" aria-hidden="true">
+                    <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                </div>
+                <h1>Creative Authoring Studio</h1>
+            </div>
+
+            <section class="auth-panel" aria-labelledby="registration-title">
+                <div class="auth-header">
+                    <h2 id="registration-title">Create Your Account</h2>
+                    <p>Start building and organising your creative universes.</p>
+                </div>
+
+                <form class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Display Name</label>
+                        <input class="form-input" type="text" id="registerName" name="displayName"
+                        placeholder="Enter your display name" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">Email Address</label>
+                        <input class="form-input" type="email" id="registerEmail" name="email"
+                        placeholder="Enter your email address" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Password</label>
+                        <input class="form-input" type="password" id="registerPassword" name="password"
+                        placeholder="Create a password" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
+                        placeholder="Confirm your password" autocomplete="new-password" required>
+                    </div>
+
+                    <button class="primary-button" type="button">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="auth-footer-text">
+                    Already have an account?
+                    <a href="#/login">Log in</a>
+                </p>
+            </section>
+        </main>
+
+        <!-- Existing Universe screen -->
+        <div class="app-screen universe-screen" id="universeScreen">
+
+            <header class="app-header">
+                <div class="brand-container">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                    </div>
+                    <div class="brand-text">
+                        <h1>Creative Authoring Studio</h1>
+                    </div>
+                </div>
+
+                <nav class="account-navigation" aria-label="Account navigation"><!-- Placeholder for the web page later on-->
+                    <a href="#/account/settings" class="account-link">Account Settings</a>
+                </nav>
+            </header>
+            <!-- App shell div is the shared style for all web pages -->
+            <!-- Note that there are several CSS classes that are reusable like app shell-->
+            <!-- For app shell specifically, this is the LEFT SIDEBAR seen in all web pages-->
+            <div class="app-shell">
+                <aside class="universe-sidebar" aria-label="Universe navigation">
+                    <div class="universe-information">
+                        <p class="sidebar-label">Current Universe</p>
+                        <h2 class="universe-name">Universe Name</h2>
+                        <a href="#/projects" class="universe-switch-link">
+                            Return to My Projects
+                        </a>
+                    </div>
+
+                    <nav class="universe-navigation" aria-label="Universe modules">
+                        <p class="sidebar-label">Workspace</p>
+                        <!-- These are all placeholder links for eventual web pages made later-->
+                        <a href="#/universes/placeholder" class="sidebar-link active" aria-current="page">
+                            Universe Home
+                        </a>
+
+                        <a href="#/universes/placeholder/characters" class="sidebar-link">
+                            Character Studio
+                        </a>
+
+                        <a href="#/universes/placeholder/world" class="sidebar-link">
+                            World Archive
+                        </a>
+
+                        <a href="#/universes/placeholder/writing" class="sidebar-link">
+                            Writing Workspace
+                        </a>
+
+                        <a href="#/universes/placeholder/timeline" class="sidebar-link">
+                            Timeline
+                        </a>
+                    </nav>
+
+                    <div class="universe-sidebar-footer">
+                        <a href="#/universes/placeholder/settings" class="sidebar-link">
+                            Project Settings
+                        </a>
+                    </div>
+
+                </aside>
+                <!-- This is the actual web page content -->
+                <!-- Everything in app shell above this is the universal sidebar-->
+                <main class="main-content">
+
+                    <section class="workspace-content" aria-labelledby="workspace-title">
+                        <div class="workspace-header">
+                            <p class="sidebar-label">Universe Overview</p>
+                            <h2 id="workspace-title">Welcome to Your Universe</h2>
+                        </div>
+
+                        <div class="workspace-placeholder">
+                            <p>
+                                This is the main workspace. Your universe overview
+                                and creative modules will appear here.
+                            </p>
+                        </div>
+                    </section>
+
+                </main>
+
+            </div>
+
+            <footer class="app-footer">
+                <p>Creative Authoring Studio</p>
+            </footer>
+
+        </div>
+
+    </div>
+</body>
+</html>
