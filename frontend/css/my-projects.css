@@ -1,4 +1,5 @@
 /* Page specific CSS meant for index.html */
+/* Class names are pretty self-explanatory, unless there are comments explaining them */
 .projects-screen {
     min-height: 100vh;
     background-color: var(--surface-color);
@@ -217,9 +218,7 @@
     padding-top: var(--spacing-md);
 }
 
-.projects-search input,
-.projects-filter select,
-.projects-sort select {
+.projects-search input, .projects-filter select, .projects-sort select {
     width: 100%;
     min-height: 34px;
     padding: 7px 10px;
@@ -236,9 +235,7 @@
     opacity: 0.8;
 }
 
-.projects-search input:focus,
-.projects-filter select:focus,
-.projects-sort select:focus {
+.projects-search input:focus, .projects-filter select:focus, .projects-sort select:focus {
     outline: 2px solid var(--primary-color);
     outline-offset: 2px;
 }
@@ -328,6 +325,9 @@
     font-size: 0.58rem;
 }
 
+/* This is for that static bar seen in index.html content cards */
+/* These WILL be removed when I leave the static phase, as the progress bar isn't
+something I want to implement in the final product */
 .project-progress progress {
     display: block;
     width: 100%;
@@ -399,7 +399,6 @@
     border-color: var(--primary-color);
 }
 
-
 .projects-footer {
     display: flex;
     justify-content: space-between;
@@ -410,8 +409,7 @@
     border-top: 1px solid var(--border-color);
 }
 
-.projects-project-count,
-.projects-privacy-note {
+.projects-project-count, .projects-privacy-note {
     color: var(--text-secondary);
     font-size: 0.58rem;
     line-height: 1.5;
@@ -421,10 +419,8 @@
     text-align: right;
 }
 
-.projects-tab:focus-visible,
-.projects-new-button:focus-visible,
-.project-open-button:focus-visible,
-.projects-account:focus-visible {
+.projects-tab:focus-visible, .projects-new-button:focus-visible,
+.project-open-button:focus-visible, .projects-account:focus-visible {
     outline: 2px solid var(--primary-color);
     outline-offset: 3px;
 }
@@ -441,30 +437,56 @@
     line-height: 1.4;
 }
 
-@media (max-width: 700px) {
-    .projects-footer {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: var(--spacing-sm);
-    }
-
-    .projects-privacy-note {
-        text-align: left;
-    }
+.projects-logout-button {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-color);
+    font-family: var(--font-family-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: background-color var(--transition-speed) var(--transition-easing),
+                border-color var(--transition-speed) var(--transition-easing),
+                color var(--transition-speed) var(--transition-easing);
 }
 
-@media (max-width: 380px) {
-    .project-card-footer {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .project-open-button {
-        align-self: flex-start;
-    }
+.projects-logout-button:hover:not(:disabled) {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
 }
 
+.projects-logout-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
 
+.projects-logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.session-message {
+    width: min(100% - 48px, 1400px);
+    margin: var(--spacing-md) auto 0;
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    font-size: var(--font-size-sm);
+}
+
+.session-message[data-type="error"] {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.session-message[hidden] {
+    display: none;
+}
+
+/* Content within the media queries are recommended by ChatGPT */
 @media (max-width: 850px) {
     .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -515,7 +537,7 @@
         align-self: flex-start;
     }
 
-        .projects-tabs {
+    .projects-tabs {
         gap: var(--spacing-xl);
         overflow-x: auto;
     }
@@ -532,7 +554,7 @@
         width: 100%;
     }
 
-        .projects-footer {
+    .projects-footer {
         align-items: flex-start;
         flex-direction: column;
         gap: var(--spacing-sm);
@@ -579,9 +601,7 @@
         grid-template-columns: 1fr;
     }
 
-    .projects-search,
-    .projects-filter,
-    .projects-sort {
+    .projects-search, .projects-filter, .projects-sort {
         grid-column: 1;
         width: 100%;
     }

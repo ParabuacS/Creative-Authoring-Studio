@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,10 +8,12 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel ="stylesheet" href="css/my-projects.css">
     <script src="js/auth.js" defer></script>
+    <script src="js/session.js" defer></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- Login screen -->
+
+        <!-- Login screen, default shown screen when opening the website without a logged in account -->
         <main class="auth-screen login-screen" id="loginScreen" hidden>
             <div class="auth-brand">
                 <div class="brand-emblem" aria-hidden="true">
@@ -27,22 +28,24 @@
                     <p>Log in to continue creating your worlds.</p>
                 </div>
 
-                <form class="auth-form">
+                <form class="auth-form" id="loginForm">
                     <div class="form-group">
-                        <label class="form-label" for="loginEmail">Email Address</label>
-                        <input class="form-input" type="email" id="loginEmail"
-                        name="email" placeholder="Enter your email address"
-                        autocomplete="email" required>
+                        <label class="form-label" for="loginUsername">Username</label>
+                        <input class="form-input" type="text" id="loginUsername"
+                        name="username" placeholder="Enter your username"
+                        autocomplete="username" minlength="3" maxlength="20"
+                        pattern="[a-zA-Z0-9_]+" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="loginPassword">Password</label>
-                        <input class="form-input" type="password" id="loginPassword" 
+                        <input class="form-input" type="password" id="loginPassword"
                         name="password" placeholder="Enter your password"
-                        autocomplete="current-password" required>
+                        autocomplete="current-password" minlength="8" maxlength="72"
+                        required>
                     </div>
 
-                    <button class="primary-button" type="button">
+                    <button class="primary-button" type="submit">
                         Log In
                     </button>
                 </form>
@@ -53,8 +56,8 @@
                 </p>
             </section>
         </main>
-
-        <!-- Registration screen -->
+        
+        <!-- Registration screen where the user can switch via button on the Login screen -->
         <main class="auth-screen registration-screen" id="registrationScreen" hidden>
             <div class="auth-brand">
                 <div class="brand-emblem" aria-hidden="true">
@@ -69,36 +72,32 @@
                     <p>Start building and organising your creative universes.</p>
                 </div>
 
-                <form class="auth-form">
+                <form class="auth-form" id="registerForm">
                     <div class="form-group">
-                        <label class="form-label" for="registerName">Display Name</label>
-                        <input class="form-input" type="text" id="registerName"
-                        name="displayName" placeholder="Enter your display name"
-                        autocomplete="name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="registerEmail">Email Address</label>
-                        <input class="form-input" type="email" id="registerEmail"
-                        name="email" placeholder="Enter your email address"
-                        autocomplete="email" required>
+                        <label class="form-label" for="registerUsername">Username</label>
+                        <input class="form-input" type="text" id="registerUsername"
+                        name="username" placeholder="Choose a username"
+                        autocomplete="username" minlength="3" maxlength="20"
+                        pattern="[a-zA-Z0-9_]+" required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="registerPassword">Password</label>
                         <input class="form-input" type="password" id="registerPassword"
                         name="password" placeholder="Create a password"
-                        autocomplete="new-password" required>
+                        autocomplete="new-password" minlength="8" maxlength="72"
+                        required>
                     </div>
 
                     <div class="form-group">
                         <label class="form-label" for="confirmPassword">Confirm Password</label>
                         <input class="form-input" type="password" id="confirmPassword"
                         name="confirmPassword" placeholder="Confirm your password"
-                        autocomplete="new-password" required>
+                        autocomplete="new-password" minlength="8" maxlength="72"
+                        required>
                     </div>
 
-                    <button class="primary-button" type="button">
+                    <button class="primary-button" type="submit">
                         Create Account
                     </button>
                 </form>
@@ -111,20 +110,23 @@
         </main>
 
         <!-- The main screen showcasing all projects in the chosen account -->
-        <!-- Note that all the content is STATIC, for testing purposes of the wireframe-->
+        <!-- Note that all the content is STATIC, for testing purposes of the wireframe -->
         <!-- The static content is for demonstration, made with assistance from ChatGPT-->
         <main class="projects-screen" id="projectsScreen">
 
             <header class="projects-header">
                 <div class="projects-header-inner">
 
-                    <a href="#/projects" class="projects-brand">
+                    <a href="index.html#/projects" class="projects-brand">
                         Creative Authoring Studio
                     </a>
 
                     <nav class="projects-navigation" aria-label="Account navigation">
-                        <a href="#/projects" class="projects-nav-link active" aria-current="page">
+                        <a href="index.html#/projects" class="projects-nav-link active" aria-current="page">
                             My Projects
+                        </a>
+                        <a href="account-settings.html" class="projects-nav-link">
+                            Account Settings
                         </a>
                     </nav>
 
@@ -134,11 +136,15 @@
                         <div class="projects-account">
                             <span class="projects-account-icon" aria-hidden="true">A</span>
                             <span class="projects-account-name">Alex Morgan</span>
-                            <span class="projects-account-arrow" aria-hidden="true">⌄</span>
                         </div>
+
+                        <button class="projects-logout-button" id="logoutButton" type="button">
+                            Log out
+                        </button>
                     </div>
                 </div>
             </header>
+            <div class="session-message" id="sessionMessage" role="status" aria-live="polite" hidden></div>
 
             <div class="projects-main">
                 <section class="projects-welcome" aria-labelledby="projects-title">

@@ -3,13 +3,14 @@ as I needed help making reusable CSS classes for all web pages. Several
 of the classes seen here are usable for all web pages later on, as such
 the number of lines is quite large */
 
-/*I acknowledge that I used ChatGPT to assist me with this CSS file,
+/*I acknowledge that I used ChatGPT to assist me with the CSS files,
 where most of the class names were suggested by ChatGPT, modifications
-will be made when the project is near completion */
+will be made when the project is near completion and when the static information
+is dropped for actual content when the testing phase is over */
 :root {/* Global variables used by all classes, this is the usual light mode */
     color-scheme: light;
 
-    /* Colours */
+    /* Colors */
     --background-color: #F4EFE5;
     --surface-color: #FBF8F1;
     --surface-secondary: #EEE5D7;
@@ -87,6 +88,7 @@ will be made when the project is near completion */
     --content-max-width: 1100px;
     --panel-max-width: 760px;
 }
+
 /* If the user device prefers dark mode, these are used instead */
 @media (prefers-color-scheme: dark) {
     :root {

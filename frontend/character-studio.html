@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Develop and organise characters in your fictional universe.">
+    <title>Character Studio | Creative Authoring Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/character-studio.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- All content is STATIC -->
+        <div class="app-screen character-studio-screen" id="characterStudioScreen">
+
+            <header class="app-header">
+                <div class="brand-container">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                    </div>
+
+                    <div class="brand-text">
+                        <h1>Creative Authoring Studio</h1>
+                    </div>
+                </div>
+
+                <nav class="account-navigation" aria-label="Account navigation">
+                    <a href="#/account/settings" class="account-link">
+                        Account Settings
+                    </a>
+                </nav>
+            </header>
+
+            <div class="app-shell">
+
+                <aside class="universe-sidebar" aria-label="Universe navigation">
+
+                    <div class="universe-information">
+                        <p class="sidebar-label">Current Universe</p>
+                        <h2 class="universe-name">Universe Name</h2>
+
+                        <a href="index.html#/projects" class="universe-switch-link">
+                            Return to My Projects
+                        </a>
+                    </div>
+
+                    <nav class="universe-navigation" aria-label="Universe modules">
+                        <p class="sidebar-label">Workspace</p>
+
+                        <a href="chosen-universe.html" class="sidebar-link">
+                            Universe Home
+                        </a>
+
+                        <a href="character-studio.html" class="sidebar-link active" aria-current="page">
+                            Character Studio
+                        </a>
+
+                        <a href="world-archive.html" class="sidebar-link">
+                            World Archive
+                        </a>
+
+                        <a href="writing-workspace.html" class="sidebar-link">
+                            Writing Workspace
+                        </a>
+
+                        <a href="story-timeline.html" class="sidebar-link">
+                            Timeline
+                        </a>
+                    </nav>
+
+                    <div class="universe-sidebar-footer">
+                        <a href="#/universes/placeholder/settings" class="sidebar-link">
+                            Project Settings
+                        </a>
+                    </div>
+
+                </aside>
+
+                <main class="main-content">
+
+                    <section class="character-studio" aria-labelledby="character-studio-title">
+
+                        <header class="character-studio-header">
+                            <div>
+                                <p class="sidebar-label">Character Development</p>
+                                <h2 id="character-studio-title">Character Studio</h2>
+                                <p>Build the people behind your story.</p>
+                            </div>
+
+                            <div class="character-studio-actions">
+                                <button type="button" class="secondary-button">
+                                    Export Sheet
+                                </button>
+
+                                <button type="button" class="primary-button">
+                                    + New Character
+                                </button>
+                            </div>
+                        </header>
+
+                        <div class="character-workspace">
+
+                            <aside class="character-list-panel" aria-labelledby="character-list-title">
+
+                                <div class="character-list-header">
+                                    <h3 id="character-list-title">Characters</h3>
+                                    <span class="character-count">6</span>
+                                </div>
+
+                                <div class="character-search">
+                                    <label class="visually-hidden" for="character-search-input">
+                                        Search characters
+                                    </label>
+
+                                    <input type="search" id="character-search-input"
+                                    class="form-input" placeholder="Search characters...">
+                                </div>
+
+                                <div class="character-role-filter">
+                                    <label class="visually-hidden" for="character-role-filter">
+                                        Filter by story role
+                                    </label>
+
+                                    <select id="character-role-filter" class="form-input">
+                                        <option value="all">All roles</option>
+                                        <option value="protagonist">Protagonist</option>
+                                        <option value="antagonist">Antagonist</option>
+                                        <option value="supporting">Supporting</option>
+                                        <option value="minor">Minor</option>
+                                    </select>
+                                </div>
+
+                                <div class="character-list" aria-label="Character entries">
+
+                                    <button type="button" class="character-list-entry active" aria-current="true">
+                                        <span class="character-entry-name">Mara Voss</span>
+                                        <span class="character-entry-description">
+                                            Protagonist | Cartographer
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="character-list-entry">
+                                        <span class="character-entry-name">Elias Thorne</span>
+                                        <span class="character-entry-description">
+                                            Antagonist | Lighthouse Keeper
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="character-list-entry">
+                                        <span class="character-entry-name">Nia Sol</span>
+                                        <span class="character-entry-description">
+                                            Ally | Smuggler
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="character-list-entry">
+                                        <span class="character-entry-name">The Archivist</span>
+                                        <span class="character-entry-description">
+                                            Antagonist | Unknown
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="character-list-entry">
+                                        <span class="character-entry-name">Captain Rook</span>
+                                        <span class="character-entry-description">
+                                            Supporting | Harbor Guard
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="character-list-entry">
+                                        <span class="character-entry-name">Iris Vale</span>
+                                        <span class="character-entry-description">
+                                            Supporting | Historian
+                                        </span>
+                                    </button>
+
+                                </div>
+
+                                <p class="character-list-footer">
+                                    Showing 6 of 6 characters
+                                </p>
+
+                            </aside>
+
+                            <section class="character-editor" aria-labelledby="character-editor-title">
+
+                                <header class="character-editor-header">
+
+                                    <div class="character-editor-identity">
+                                        <h3 id="character-editor-title">Mara Voss</h3>
+                                        <p>
+                                            Protagonist
+                                            <span aria-hidden="true">|</span>
+                                            Last edited today
+                                        </p>
+                                    </div>
+
+                                    <button type="button" class="secondary-button">
+                                        Delete Character
+                                    </button>
+
+                                </header>
+
+                                <div class="character-profile-status">
+
+                                    <div class="profile-completion">
+                                        <span>Profile completion</span>
+                                        <strong>75%</strong>
+                                    </div>
+
+                                    <progress class="profile-completion-progress" value="75"
+                                    max="100" aria-label="Profile completion: 75 percent">
+                                        75%
+                                    </progress>
+
+                                    <p class="character-save-status">
+                                        Save status will appear here.
+                                    </p>
+
+                                </div>
+
+                                <div class="character-editor-tabs" role="tablist" aria-label="Character profile sections">
+
+                                    <button type="button" class="character-tab active" id="overview-tab" role="tab"
+                                    aria-selected="true" aria-controls="overview-panel">
+                                        Overview
+                                    </button>
+
+                                    <button type="button" class="character-tab" id="background-tab"
+                                    role="tab" aria-selected="false" aria-controls="background-panel" tabindex="-1">
+                                        Background
+                                    </button>
+
+                                    <button type="button" class="character-tab" id="notes-tab" role="tab"
+                                    aria-selected="false" aria-controls="notes-panel" tabindex="-1">
+                                        Notes
+                                    </button>
+
+                                </div>
+
+                                <div class="character-tab-content">
+
+                                    <section class="character-tab-panel" id="overview-panel"
+                                    role="tabpanel" aria-labelledby="overview-tab">
+
+                                        <div class="character-overview-layout">
+
+                                            <div class="character-portrait-section">
+
+                                                <div class="character-portrait-placeholder" role="img"
+                                                aria-label="Character portrait placeholder">
+                                                    <span>Character Portrait</span>
+                                                </div>
+
+                                                <button type="button" class="secondary-button">
+                                                    Upload Image
+                                                </button>
+
+                                            </div>
+
+                                            <div class="character-overview-fields">
+
+                                                <fieldset class="character-field-group">
+                                                    <legend>Identity</legend>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-full-name">
+                                                            Full name *
+                                                        </label>
+
+                                                        <input type="text" id="character-full-name"
+                                                        class="form-input" value="Mara Voss" required>
+                                                    </div>
+
+                                                    <div class="character-field-grid">
+
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="character-age">
+                                                                Age
+                                                            </label>
+
+                                                            <input type="number" id="character-age" class="form-input"
+                                                            value="28" min="0">
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="character-pronouns">
+                                                                Pronouns
+                                                            </label>
+
+                                                            <input type="text" id="character-pronouns"
+                                                            class="form-input" value="She / Her">
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="character-field-grid">
+
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="character-story-role">
+                                                                Story role *
+                                                            </label>
+
+                                                            <select id="character-story-role" class="form-input" required>
+                                                                <option value="protagonist" selected>
+                                                                    Protagonist
+                                                                </option>
+                                                                <option value="antagonist">
+                                                                    Antagonist
+                                                                </option>
+                                                                <option value="supporting">
+                                                                    Supporting
+                                                                </option>
+                                                                <option value="minor">
+                                                                    Minor
+                                                                </option>
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="form-group">
+                                                            <label class="form-label" for="character-occupation">
+                                                                Occupation
+                                                            </label>
+
+                                                            <input type="text" id="character-occupation"
+                                                            class="form-input" value="Cartographer">
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-affiliations">
+                                                            Affiliations
+                                                        </label>
+
+                                                        <textarea id="character-affiliations" class="form-input"
+                                                        rows="2" placeholder="Enter one or more affiliations...">
+                                                        Harbor Cartographers</textarea>
+                                                    </div>
+
+                                                </fieldset>
+
+                                                <fieldset class="character-field-group">
+                                                    <legend>Appearance</legend>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-appearance">
+                                                            Physical appearance
+                                                        </label>
+
+                                                        <textarea id="character-appearance" class="form-input"
+                                                        rows="3" placeholder="Describe the character's physical appearance...">
+                                                        </textarea>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-description">
+                                                            General description
+                                                        </label>
+
+                                                        <textarea id="character-description" class="form-input"
+                                                        rows="3" placeholder="Write a general description...">
+                                                        </textarea>
+                                                    </div>
+
+                                                </fieldset>
+
+                                                <fieldset class="character-field-group">
+                                                    <legend>Personality and Motivations</legend>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-personality">
+                                                            Personality traits
+                                                        </label>
+
+                                                        <textarea id="character-personality" class="form-input"
+                                                        rows="3" placeholder="Describe the character's personality...">
+                                                        </textarea>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-strengths">
+                                                            Strengths
+                                                        </label>
+
+                                                        <textarea id="character-strengths" class="form-input"
+                                                        rows="2" placeholder="What are the character's strengths?">
+                                                        </textarea>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-weaknesses">
+                                                            Weaknesses
+                                                        </label>
+
+                                                        <textarea id="character-weaknesses" class="form-input"
+                                                        rows="2" placeholder="What are the character's weaknesses?">
+                                                        </textarea>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-motivations">
+                                                            Motivations, goals and ambitions
+                                                        </label>
+
+                                                        <textarea id="character-motivations" class="form-input"
+                                                        rows="3" placeholder="What does this character want?">
+                                                        </textarea>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        <label class="form-label" for="character-personality-tags">
+                                                            Personality tags
+                                                        </label>
+
+                                                        <input type="text" id="character-personality-tags"
+                                                        class="form-input"placeholder="Enter free-form tags...">
+
+                                                        <p class="field-description">
+                                                            Separate tags with commas.
+                                                        </p>
+                                                    </div>
+
+                                                </fieldset>
+
+                                            </div>
+
+                                        </div>
+
+                                    </section>
+
+                                    <section class="character-tab-panel" id="background-panel" role="tabpanel"
+                                    aria-labelledby="background-tab" hidden>
+
+                                        <fieldset class="character-field-group">
+                                            <legend>Character Background</legend>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="character-backstory">
+                                                    Backstory
+                                                </label>
+
+                                                <textarea id="character-backstory" class="form-input"
+                                                rows="8" placeholder="Write the character's backstory...">
+                                                </textarea>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="character-important-history">
+                                                    Important history
+                                                </label>
+
+                                                <textarea id="character-important-history" class="form-input"
+                                                rows="6" placeholder="Describe significant events that shaped this character...">
+                                                </textarea>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="character-additional-background">
+                                                    Additional background
+                                                </label>
+
+                                                <textarea id="character-additional-background" class="form-input"
+                                                rows="5" placeholder="Add any other relevant background information...">
+                                                </textarea>
+                                            </div>
+
+                                        </fieldset>
+
+                                    </section>
+
+                                    <section class="character-tab-panel" id="notes-panel" role="tabpanel"
+                                    aria-labelledby="notes-tab" hidden>
+
+                                        <fieldset class="character-field-group">
+                                            <legend>Character Notes</legend>
+
+                                            <div class="form-group">
+                                                <label class="form-label" for="character-notes">
+                                                    Notes
+                                                </label>
+
+                                                <textarea id="character-notes" class="form-input"rows="14"
+                                                placeholder="Keep plot ideas, dialogue references, reminders, unresolved details and alternate concepts here...">
+                                                </textarea>
+                                            </div>
+
+                                        </fieldset>
+
+                                    </section>
+
+                                </div>
+
+                            </section>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+            </div>
+
+            <footer class="app-footer">
+                <p>Creative Authoring Studio</p>
+            </footer>
+
+        </div>
+
+    </div>
+</body>
+</html>
