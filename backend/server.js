@@ -2,17 +2,27 @@ const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
 const session = require("express-session");
-const { MongoStore } = require("connect-mongo");// Used to store session data, meaning users only get a set duration to stay logged in
+const { MongoStore } = require("connect-mongo");// Stores session data via CSRF tokens and cookies
 const connectDatabase = require("./config/database");
-const authRoutes = require("./routes/auth");
-/* The line above this allows accesses to authentication logic from the auth.js file in backend/routes, 
-different from frontend/js/auth.js, which handles redirection and display of screens */
+const authRoutes = require("./routes/auth");// Accessing authentication routes and logic
+const { requirePageAuthentication } = require("./middleware/require-authentication");
 
 const app = express();
 const port = 3000;
 
 // Define the location of the frontend directory.
 const frontendPath = path.join(__dirname, "../frontend");
+
+// Protecting the following HTML pages from being accessed via URL searching
+// These pages can only be accessed when the browser is logged into an existing user account and valid session
+const protectedPages = new Set([
+    "/account-settings.html",
+    "/character-studio.html",
+    "/world-archive.html",
+    "/writing-workshop.html",
+    "/story-timeline.html",
+    "/chosen-universe.html"
+]);
 
 // Configure middleware to parse incoming JSON requests.
 app.use(express.json());
@@ -48,7 +58,7 @@ function configureSessions() {
     );
 }
 
-// Health-check route to confirm that the backend server is running, this is for testing only
+// Health-check route to confirm that the backend server is running.
 app.get("/api/health", (request, response) => {
     response.status(200).json({
         status: "success",
@@ -56,18 +66,38 @@ app.get("/api/health", (request, response) => {
     });
 });
 
-// Serve the frontend files through the Express server.
-app.use(express.static(frontendPath));
+// Connect the authentication API routes.
+function configureRoutes() {
+    app.use("/api/auth", authRoutes);
+}
 
-// Connect to MongoDB, Express, and starting the server
+// Protect HTML pages before Express serves frontend files.
+function configurePageProtection() {
+    app.use((request, response, next) => {
+        const requestedPage = request.path.toLowerCase();
+
+        if (!protectedPages.has(requestedPage)) {
+            return next();
+        }
+
+        return requirePageAuthentication(request, response, next);
+    });
+}
+
+// Serve frontend files through the Express server.
+function configureStaticFiles() {
+    app.use(express.static(frontendPath));
+}
+
+// Connect to MongoDB, configure middleware, and start the server.
 async function startServer() {
     try {
         await connectDatabase();
 
         configureSessions();
-        
-        // Register the authentication API routes.
-        app.use("/api/auth", authRoutes);
+        configureRoutes();
+        configurePageProtection();
+        configureStaticFiles();
 
         app.listen(port, () => {
             console.log(`Creative Authoring Studio server is running on http://localhost:${port}`);
