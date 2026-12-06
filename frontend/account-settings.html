@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your Creative Authoring Studio account settings.">
+    <title>Account Settings | Creative Authoring Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account-settings.css">
+    <script src="js/session.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Same header for every web page -->
+        <header class="projects-header">
+            <div class="projects-header-inner">
+
+                <a href="index.html#/projects" class="projects-brand">
+                    Creative Authoring Studio
+                </a>
+
+                <nav class="projects-navigation" aria-label="Account navigation">
+                    <a href="index.html#/projects" class="projects-nav-link">
+                        My Projects
+                    </a>
+                    <a href="account-settings.html" class="projects-nav-link active" aria-current="page">
+                        Account Settings
+                    </a>
+                </nav>
+
+                <div class="projects-header-actions">
+                    <span class="projects-help-link">Help &amp; Support</span>
+
+                    <div class="projects-account">
+                        <span class="projects-account-icon" aria-hidden="true">A</span>
+                        <span class="projects-account-name">Alex Morgan</span>
+                    </div>
+
+                    <button class="projects-logout-button" id="logoutButton" type="button">
+                        Log out
+                    </button>
+                </div>
+
+            </div>
+        </header>
+        <div class="session-message" id="sessionMessage" role="status" aria-live="polite" hidden></div>
+            <!-- Actual content for this page, note that it is all STATIC-->
+        <main class="account-settings-main">
+
+            <section class="settings-intro" aria-labelledby="settings-title">
+                <p class="settings-eyebrow">Your account</p>
+                <h1 id="settings-title">Account Settings</h1>
+                <p>
+                    Manage your personal information and application preferences.
+                </p>
+            </section>
+
+            <div class="settings-layout">
+                <!-- All of these are static showcase links only-->
+                <nav class="settings-sidebar" aria-label="Settings sections">
+                    <a href="#profile" class="settings-sidebar-link active">
+                        <span aria-hidden="true">◉</span>
+                        Profile
+                    </a>
+                    <a href="#appearance" class="settings-sidebar-link">
+                        <span aria-hidden="true">◐</span>
+                        Appearance
+                    </a>
+                    <a href="#security" class="settings-sidebar-link">
+                        <span aria-hidden="true">◇</span>
+                        Account &amp; Security
+                    </a>
+                    <a href="#danger-zone" class="settings-sidebar-link danger-link">
+                        <span aria-hidden="true">!</span>
+                        Danger Zone
+                    </a>
+                </nav>
+
+                <div class="settings-content">
+
+                    <section class="settings-panel" id="profile" aria-labelledby="profile-title">
+                        <div class="settings-panel-heading">
+                            <div>
+                                <h2 id="profile-title">Profile Information</h2>
+                                <p>Personal details associated with your account.</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-image-section">
+                            <div class="profile-avatar" aria-hidden="true">A</div>
+                            <div class="profile-image-information">
+                                <h3>Profile Image</h3>
+                                <p>
+                                    Your profile image will appear alongside your account information.
+                                </p>
+                                <span class="settings-muted-note">
+                                    Image uploads will be available in a later update.
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="settings-divider"></div>
+
+                        <form class="settings-form">
+                            <div class="settings-field">
+                                <label for="displayName">Display Name</label>
+                                <input
+                                    type="text"
+                                    id="displayName"
+                                    name="displayName"
+                                    value="Alex Morgan"
+                                    autocomplete="name"
+                                >
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="emailAddress">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="emailAddress"
+                                    name="email"
+                                    value="alex.morgan@example.com"
+                                    autocomplete="email"
+                                >
+                                <span class="settings-field-note">
+                                    Your email address will be used for account identification.
+                                </span>
+                            </div>
+
+                            <div class="settings-form-actions">
+                                <button class="primary-button" type="button" disabled>
+                                    Save Changes
+                                </button>
+                                <span class="settings-muted-note">
+                                    Profile editing will be enabled when account services are connected.
+                                </span>
+                            </div>
+                        </form>
+                    </section>
+
+                    <section class="settings-panel" id="appearance" aria-labelledby="appearance-title">
+                        <div class="settings-panel-heading">
+                            <div>
+                                <h2 id="appearance-title">Appearance</h2>
+                                <p>Choose how Creative Authoring Studio looks when you use it.</p>
+                            </div>
+                        </div>
+
+                        <div class="appearance-options">
+                            <label class="appearance-option selected">
+                                <input type="radio" name="theme" value="system" checked disabled>
+                                <span class="appearance-option-preview system-preview" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                                <span class="appearance-option-text">
+                                    <strong>System</strong>
+                                    <span>Follow your device's appearance setting.</span>
+                                </span>
+                            </label>
+
+                            <label class="appearance-option">
+                                <input type="radio" name="theme" value="light" disabled>
+                                <span class="appearance-option-preview light-preview" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                                <span class="appearance-option-text">
+                                    <strong>Light</strong>
+                                    <span>Use the light colour theme.</span>
+                                </span>
+                            </label>
+
+                            <label class="appearance-option">
+                                <input type="radio" name="theme" value="dark" disabled>
+                                <span class="appearance-option-preview dark-preview" aria-hidden="true">
+                                    <span></span>
+                                    <span></span>
+                                </span>
+                                <span class="appearance-option-text">
+                                    <strong>Dark</strong>
+                                    <span>Use the dark colour theme.</span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <p class="settings-muted-note">
+                            Theme selection and preference saving will be enabled in a later update.
+                        </p>
+                    </section>
+
+                    <section class="settings-panel" id="security" aria-labelledby="security-title">
+                        <div class="settings-panel-heading">
+                            <div>
+                                <h2 id="security-title">Account &amp; Security</h2>
+                                <p>Information about your account and its security.</p>
+                            </div>
+                        </div>
+
+                        <div class="security-information">
+                            <div class="security-information-row">
+                                <div>
+                                    <h3>Password</h3>
+                                    <p>Keep your account secure with a strong password.</p>
+                                </div>
+                                <button class="secondary-button" type="button" disabled>
+                                    Change Password
+                                </button>
+                            </div>
+
+                            <div class="settings-divider"></div>
+
+                            <div class="security-information-row">
+                                <div>
+                                    <h3>Account Status</h3>
+                                    <p>Your account is currently active.</p>
+                                </div>
+                                <span class="account-status">Active</span>
+                            </div>
+                        </div>
+
+                        <p class="settings-muted-note">
+                            Password management and account security features will be connected during backend development.
+                        </p>
+                    </section>
+
+                    <section class="settings-panel danger-panel" id="danger-zone" aria-labelledby="danger-title">
+                        <div class="settings-panel-heading">
+                            <div>
+                                <h2 id="danger-title">Danger Zone</h2>
+                                <p>Actions that may permanently affect your account and creative work.</p>
+                            </div>
+                        </div>
+
+                        <div class="danger-action">
+                            <div>
+                                <h3>Delete Account</h3>
+                                <p>
+                                    Permanently delete your account and all associated fictional universes and creative records.
+                                </p>
+                            </div>
+
+                            <button class="danger-button" type="button" disabled>
+                                Delete Account
+                            </button>
+                        </div>
+
+                        <p class="settings-muted-note">
+                            Account deletion is not available in this version.
+                        </p>
+                    </section>
+
+                </div>
+            </div>
+
+            <a href="index.html#/projects" class="settings-back-link">
+                <span aria-hidden="true">←</span>
+                Return to My Projects
+            </a>
+
+        </main>
+
+        <footer class="settings-footer">
+            <p>Creative Authoring Studio</p>
+            <p>Your creative work belongs to you.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
