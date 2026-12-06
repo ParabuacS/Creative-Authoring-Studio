@@ -1,252 +1,278 @@
-const loginScreen = document.getElementById("loginScreen");
-const registrationScreen = document.getElementById("registrationScreen");
-const projectsScreen = document.getElementById("projectsScreen");
-const registerForm = document.getElementById("registerForm");
-const registerUsername = document.getElementById("registerUsername");
-const registerPassword = document.getElementById("registerPassword");
-const confirmPassword = document.getElementById("confirmPassword");
-const loginForm = document.getElementById("loginForm");
-const loginUsername = document.getElementById("loginUsername");
-const loginPassword = document.getElementById("loginPassword");
+(function () {
+    "use strict";/* Use strict mode for better error handling */
 
-// Displays the account-level screen corresponding to the current URL hash.
-// Check authentication before displaying the protected Projects screen.
-async function handleAuthRouteChange() {
-    const currentRoute = window.location.hash;
+    const loginScreen = document.getElementById("loginScreen");
+    const registrationScreen = document.getElementById("registrationScreen");
+    const projectsScreen = document.getElementById("projectsScreen");
+    const registerForm = document.getElementById("registerForm");
+    const registerUsername = document.getElementById("registerUsername");
+    const registerPassword = document.getElementById("registerPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const loginForm = document.getElementById("loginForm");
+    const loginUsername = document.getElementById("loginUsername");
+    const loginPassword = document.getElementById("loginPassword");
 
-    const isLoginRoute = currentRoute === "#/login" || currentRoute === "";
-    const isRegistrationRoute = currentRoute === "#/register";
-    const isProjectsRoute = currentRoute === "#/projects";
+    // Displays the account-level screen corresponding to the current URL hash.
+    // Check authentication before displaying the protected Projects screen.
+    async function handleAuthRouteChange() {
+        const currentRoute = window.location.hash;
 
-    // Unknown routes return the user to the Login screen.
-    if (!isLoginRoute && !isRegistrationRoute && !isProjectsRoute) {
-        window.location.hash = "#/login";
-        return;
+        const isLoginRoute = currentRoute === "#/login" || currentRoute === "";
+        const isRegistrationRoute = currentRoute === "#/register";
+        const isProjectsRoute = currentRoute === "#/projects";
+
+        // Unknown routes return the user to the Login screen.
+        if (!isLoginRoute && !isRegistrationRoute && !isProjectsRoute) {
+            window.location.hash = "#/login";
+            return;
+        }
+
+        // Verify the session before allowing access to Projects.
+        if (isProjectsRoute) {
+            loginScreen.hidden = true;
+            registrationScreen.hidden = true;
+            projectsScreen.hidden = true;
+
+            try {
+                const response = await fetch("/api/auth/me", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    cache: "no-store"
+                });
+
+                const data = await response.json();
+
+                // Ignore this result if the user navigated elsewhere during the request.
+                if (window.location.hash !== currentRoute) {
+                    return;
+                }
+
+                if (!response.ok || !data.user || !data.user.username) {
+                    window.location.hash = "#/login";
+                    return;
+                }
+
+                const username = data.user.username;
+                const accountUsername = document.getElementById("accountUsername");
+                const accountAvatarInitial = document.getElementById("accountAvatarInitial");
+                const projectsWelcomeMessage = document.getElementById("projectsWelcomeMessage");
+
+                if (accountUsername) {
+                    accountUsername.textContent = username;
+                }
+
+                if (accountAvatarInitial) {
+                    accountAvatarInitial.textContent = username.charAt(0).toUpperCase();
+                }
+
+                if (projectsWelcomeMessage) {
+                    projectsWelcomeMessage.textContent = `Welcome back, ${username}`;
+                }
+
+                projectsScreen.hidden = false;
+            } catch (error) {
+                console.error("Session verification failed:", error.message);
+
+                // Only redirect if the user is still trying to access Projects.
+                if (window.location.hash === currentRoute) {
+                    showLoginMessage("Unable to verify your session. Please try again.");
+                    window.location.hash = "#/login";
+                }
+            }
+
+            return;
+        }
+
+        // Display public account screens without requiring authentication.
+        loginScreen.hidden = !isLoginRoute;
+        registrationScreen.hidden = !isRegistrationRoute;
+        projectsScreen.hidden = true;
     }
 
-    // Verify the session before allowing access to Projects.
-    if (isProjectsRoute) {
-        loginScreen.hidden = true;
-        registrationScreen.hidden = true;
-        projectsScreen.hidden = true;
+    // Display a registration message without inserting untrusted HTML.
+    function showRegistrationMessage(message, isError = true) {
+        let messageElement = document.getElementById("registrationMessage");
+
+        if (!messageElement) {
+            messageElement = document.createElement("div");
+            messageElement.id = "registrationMessage";
+            messageElement.className = "auth-message";
+            messageElement.setAttribute("role", "alert");
+            messageElement.setAttribute("aria-live", "polite");
+
+            registerForm.insertAdjacentElement("afterend", messageElement);
+        }
+
+        messageElement.textContent = message;
+        messageElement.dataset.type = isError ? "error" : "success";
+    }
+
+    // Request a CSRF token associated with the current browser session.
+    async function requestCsrfToken() {
+        const response = await fetch("/api/auth/csrf-token", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.csrfToken) {
+            throw new Error("Unable to verify your session. Please try again.");
+        }
+
+        return data.csrfToken;
+    }
+
+    // Submit registration details to the backend and establish an authenticated session.
+    async function handleRegistrationSubmit(event) {
+        event.preventDefault();
+
+        if (registerPassword.value !== confirmPassword.value) {
+            showRegistrationMessage("Your passwords do not match.");
+            confirmPassword.focus();
+            return;
+        }
+
+        const submitButton = registerForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        showRegistrationMessage("Creating your account...", false);
 
         try {
-            const response = await fetch("/api/auth/me", {
-                method: "GET",
+            const csrfToken = await requestCsrfToken();
+
+            const response = await fetch("/api/auth/register", {
+                method: "POST",
                 credentials: "same-origin",
-                cache: "no-store"
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    username: registerUsername.value,
+                    password: registerPassword.value
+                })
             });
 
             const data = await response.json();
 
-            // Ignore this result if the user navigated elsewhere during the request.
-            if (window.location.hash !== currentRoute) {
+            if (!response.ok) {
+                showRegistrationMessage(
+                    data.message || "Registration failed. Please try again."
+                );
                 return;
             }
 
-            if (!response.ok || !data.user) {
-                window.location.hash = "#/login";
-                return;
-            }
+            showRegistrationMessage("Account created successfully. Redirecting...", false);
 
-            projectsScreen.hidden = false;
+            window.location.hash = "#/projects";
         } catch (error) {
-            console.error("Session verification failed:", error.message);
+            console.error("Registration request failed:", error.message);
 
-            // Only redirect if the user is still trying to access Projects.
-            if (window.location.hash === currentRoute) {
-                showLoginMessage("Unable to verify your session. Please try again.");
-                window.location.hash = "#/login";
+            showRegistrationMessage(
+                "Unable to complete registration. Please check your connection and try again."
+            );
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
             }
         }
-
-        return;
     }
 
-    // Display public account screens without requiring authentication.
-    loginScreen.hidden = !isLoginRoute;
-    registrationScreen.hidden = !isRegistrationRoute;
-    projectsScreen.hidden = true;
-}
+    // Display a login message without inserting untrusted HTML.
+    function showLoginMessage(message, isError = true) {
+        let messageElement = document.getElementById("loginMessage");
 
-// Display a registration message without inserting untrusted HTML.
-function showRegistrationMessage(message, isError = true) {
-    let messageElement = document.getElementById("registrationMessage");
+        if (!messageElement) {
+            messageElement = document.createElement("div");
+            messageElement.id = "loginMessage";
+            messageElement.className = "auth-message";
+            messageElement.setAttribute("role", "alert");
+            messageElement.setAttribute("aria-live", "polite");
 
-    if (!messageElement) {
-        messageElement = document.createElement("div");
-        messageElement.id = "registrationMessage";
-        messageElement.className = "auth-message";
-        messageElement.setAttribute("role", "alert");
-        messageElement.setAttribute("aria-live", "polite");
-
-        registerForm.insertAdjacentElement("afterend", messageElement);
-    }
-
-    messageElement.textContent = message;
-    messageElement.dataset.type = isError ? "error" : "success";
-}
-
-// Request a CSRF token associated with the current browser session.
-async function requestCsrfToken() {
-    const response = await fetch("/api/auth/csrf-token", {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store"
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.csrfToken) {
-        throw new Error("Unable to verify your session. Please try again.");
-    }
-
-    return data.csrfToken;
-}
-
-// Submit registration details to the backend and establish an authenticated session.
-async function handleRegistrationSubmit(event) {
-    event.preventDefault();
-
-    if (registerPassword.value !== confirmPassword.value) {
-        showRegistrationMessage("Your passwords do not match.");
-        confirmPassword.focus();
-        return;
-    }
-
-    const submitButton = registerForm.querySelector(
-        'button[type="submit"], input[type="submit"]'
-    );
-
-    if (submitButton) {
-        submitButton.disabled = true;
-    }
-
-    showRegistrationMessage("Creating your account...", false);
-
-    try {
-        const csrfToken = await requestCsrfToken();
-
-        const response = await fetch("/api/auth/register", {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-Token": csrfToken
-            },
-            body: JSON.stringify({
-                username: registerUsername.value,
-                password: registerPassword.value
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            showRegistrationMessage(
-                data.message || "Registration failed. Please try again."
-            );
-            return;
+            loginForm.insertAdjacentElement("afterend", messageElement);
         }
 
-        showRegistrationMessage("Account created successfully. Redirecting...", false);
+        messageElement.textContent = message;
+        messageElement.dataset.type = isError ? "error" : "success";
+    }
 
-        window.location.hash = "#/projects";
-    } catch (error) {
-        console.error("Registration request failed:", error.message);
+    // Submit login credentials to the backend and establish an authenticated session.
+    async function handleLoginSubmit(event) {
+        event.preventDefault();
 
-        showRegistrationMessage(
-            "Unable to complete registration. Please check your connection and try again."
+        const submitButton = loginForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
         );
-    } finally {
+
         if (submitButton) {
-            submitButton.disabled = false;
+            submitButton.disabled = true;
         }
-    }
-}
 
+        showLoginMessage("Signing in...", false);
 
- // Display a login message without inserting untrusted HTML.
-function showLoginMessage(message, isError = true) {
-    let messageElement = document.getElementById("loginMessage");
+        try {
+            const csrfToken = await requestCsrfToken();
 
-    if (!messageElement) {
-        messageElement = document.createElement("div");
-        messageElement.id = "loginMessage";
-        messageElement.className = "auth-message";
-        messageElement.setAttribute("role", "alert");
-        messageElement.setAttribute("aria-live", "polite");
+            const response = await fetch("/api/auth/login", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+                body: JSON.stringify({
+                    username: loginUsername.value,
+                    password: loginPassword.value
+                })
+            });
 
-        loginForm.insertAdjacentElement("afterend", messageElement);
-    }
+            const data = await response.json();
 
-    messageElement.textContent = message;
-    messageElement.dataset.type = isError ? "error" : "success";
-}
+            if (!response.ok) {
+                showLoginMessage(
+                    data.message || "Login failed. Please check your credentials."
+                );
+                return;
+            }
 
-// Submit login credentials to the backend and establish an authenticated session.
-async function handleLoginSubmit(event) {
-    event.preventDefault();
+            showLoginMessage("Login successful. Redirecting...", false);
 
-    const submitButton = loginForm.querySelector(
-        'button[type="submit"], input[type="submit"]'
-    );
+            window.location.hash = "#/projects";
+        } catch (error) {
+            console.error("Login request failed:", error.message);
 
-    if (submitButton) {
-        submitButton.disabled = true;
-    }
-
-    showLoginMessage("Signing in...", false);
-
-    try {
-        const csrfToken = await requestCsrfToken();
-
-        const response = await fetch("/api/auth/login", {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-Token": csrfToken
-            },
-            body: JSON.stringify({
-                username: loginUsername.value,
-                password: loginPassword.value
-            })
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
             showLoginMessage(
-                data.message || "Login failed. Please check your credentials."
+                "Unable to complete login. Please check your connection and try again."
             );
-            return;
-        }
-
-        showLoginMessage("Login successful. Redirecting...", false);
-
-        window.location.hash = "#/projects";
-    } catch (error) {
-        console.error("Login request failed:", error.message);
-
-        showLoginMessage(
-            "Unable to complete login. Please check your connection and try again."
-        );
-    } finally {
-        if (submitButton) {
-            submitButton.disabled = false;
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
         }
     }
-}
 
-// Listen for changes to the account-level navigation route.
-window.addEventListener("hashchange", handleAuthRouteChange);
+    // Listen for changes to the account-level navigation route.
+    window.addEventListener("hashchange", handleAuthRouteChange);
 
-// Handle registration form submissions.
-registerForm.addEventListener("submit", handleRegistrationSubmit);
+    // Handle registration form submissions.
+    if (registerForm) {
+        registerForm.addEventListener("submit", handleRegistrationSubmit);
+    }
 
-// Handle login form submissions.
-loginForm.addEventListener("submit", handleLoginSubmit);
+    // Handle login form submissions.
+    if (loginForm) {
+        loginForm.addEventListener("submit", handleLoginSubmit);
+    }
 
-// Display the correct account-level screen when the page loads.
-handleAuthRouteChange();
+    // Display the correct account-level screen when the page loads.
+    if (loginScreen && registrationScreen && projectsScreen) {
+        handleAuthRouteChange();
+    }
+})();

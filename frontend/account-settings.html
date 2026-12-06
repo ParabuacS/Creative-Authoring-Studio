@@ -32,8 +32,8 @@
                     <span class="projects-help-link">Help &amp; Support</span>
 
                     <div class="projects-account">
-                        <span class="projects-account-icon" aria-hidden="true">A</span>
-                        <span class="projects-account-name">Alex Morgan</span>
+                        <span class="projects-account-icon" id="accountAvatarInitial" aria-hidden="true">?</span>
+                        <span class="projects-account-name" id="accountUsername">Loading...</span>
                     </div>
 
                     <button class="projects-logout-button" id="logoutButton" type="button">
@@ -87,7 +87,7 @@
                         </div>
 
                         <div class="profile-image-section">
-                            <div class="profile-avatar" aria-hidden="true">A</div>
+                            <div class="profile-avatar" id="profileAvatarInitial" aria-hidden="true">?</div>
                             <div class="profile-image-information">
                                 <h3>Profile Image</h3>
                                 <p>
@@ -101,41 +101,16 @@
 
                         <div class="settings-divider"></div>
 
-                        <form class="settings-form">
+                        <div class="settings-form">
                             <div class="settings-field">
-                                <label for="displayName">Display Name</label>
-                                <input
-                                    type="text"
-                                    id="displayName"
-                                    name="displayName"
-                                    value="Alex Morgan"
-                                    autocomplete="name"
-                                >
-                            </div>
-
-                            <div class="settings-field">
-                                <label for="emailAddress">Email Address</label>
-                                <input
-                                    type="email"
-                                    id="emailAddress"
-                                    name="email"
-                                    value="alex.morgan@example.com"
-                                    autocomplete="email"
-                                >
+                                <label for="accountUsernameField">Username</label>
+                                <input type="text" id="accountUsernameField" name="username"
+                                autocomplete="username" value="" readonly>
                                 <span class="settings-field-note">
-                                    Your email address will be used for account identification.
+                                    Your username identifies your account and cannot be changed here.
                                 </span>
                             </div>
-
-                            <div class="settings-form-actions">
-                                <button class="primary-button" type="button" disabled>
-                                    Save Changes
-                                </button>
-                                <span class="settings-muted-note">
-                                    Profile editing will be enabled when account services are connected.
-                                </span>
-                            </div>
-                        </form>
+                        </div>
                     </section>
 
                     <section class="settings-panel" id="appearance" aria-labelledby="appearance-title">
