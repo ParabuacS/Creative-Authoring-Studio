@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Write, organise and manage the chapters of your fictional universe.">
+    <title>Writing Workspace | Creative Authoring Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/writing-workspace.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <div class="app-screen writing-workspace-screen" id="writingWorkspaceScreen">
+
+            <header class="app-header">
+                <div class="brand-container">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                    </div>
+                    <div class="brand-text">
+                        <h1>Creative Authoring Studio</h1>
+                    </div>
+                </div>
+
+                <nav class="account-navigation" aria-label="Account navigation">
+                    <a href="#/account/settings" class="account-link">
+                        Account Settings
+                    </a>
+                </nav>
+            </header>
+
+            <div class="app-shell">
+
+                <aside class="universe-sidebar" aria-label="Universe navigation">
+
+                    <div class="universe-information">
+                        <p class="sidebar-label">Current Universe</p>
+                        <h2 class="universe-name">The Glass Harbor</h2>
+
+                        <a href="index.html#/projects" class="universe-switch-link">
+                            Return to My Projects
+                        </a>
+                    </div>
+
+                    <nav class="universe-navigation" aria-label="Universe modules">
+                        <p class="sidebar-label">Workspace</p>
+
+                        <a href="chosen-universe.html" class="sidebar-link">
+                            Universe Home
+                        </a>
+
+                        <a href="character-studio.html" class="sidebar-link">
+                            Character Studio
+                        </a>
+
+                        <a href="world-archive.html" class="sidebar-link">
+                            World Archive
+                        </a>
+
+                        <a href="writing-workspace.html" class="sidebar-link active" aria-current="page">
+                            Writing Workspace
+                        </a>
+
+                        <a href="story-timeline.html" class="sidebar-link">
+                            Timeline
+                        </a>
+                    </nav>
+
+                    <div class="writing-project-summary">
+                        <p class="sidebar-label">Project Snapshot</p>
+
+                        <div class="writing-stat">
+                            <span>Characters</span>
+                            <strong>12</strong>
+                        </div>
+
+                        <div class="writing-stat">
+                            <span>World entries</span>
+                            <strong>24</strong>
+                        </div>
+
+                        <div class="writing-stat">
+                            <span>Chapters</span>
+                            <strong>8</strong>
+                        </div>
+
+                        <div class="writing-stat">
+                            <span>Timeline events</span>
+                            <strong>18</strong>
+                        </div>
+                    </div>
+
+                    <div class="universe-sidebar-footer">
+                        <a href="#/universes/placeholder/settings" class="sidebar-link">
+                            Project Settings
+                        </a>
+                    </div>
+
+                </aside>
+
+                <main class="main-content">
+
+                    <section class="writing-workspace" aria-labelledby="writing-workspace-title">
+
+                        <header class="writing-page-header">
+                            <div>
+                                <p class="sidebar-label">Manuscript</p>
+                                <h2 id="writing-workspace-title">Writing Workspace</h2>
+                                <p>A little less distraction. A little more story.</p>
+                            </div>
+
+                            <div class="writing-page-actions">
+                                <button type="button" class="secondary-button">
+                                    Import .txt
+                                </button>
+
+                                <button type="button" class="primary-button">
+                                    Export Chapter
+                                </button>
+                            </div>
+                        </header>
+
+                        <div class="writing-workspace-layout">
+
+                            <aside class="manuscript-panel" aria-labelledby="manuscript-panel-title">
+
+                                <div class="manuscript-panel-header">
+                                    <h3 id="manuscript-panel-title">Manuscript</h3>
+
+                                    <button type="button" class="add-chapter-button" aria-label="Add chapter">
+                                        + Add Chapter
+                                    </button>
+                                </div>
+
+                                <div class="chapter-list" aria-label="Chapter list">
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">01</span>
+                                        <span class="chapter-item-information">
+                                            <strong>A City of Salt</strong>
+                                            <small>2,180 words · Revised</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">02</span>
+                                        <span class="chapter-item-information">
+                                            <strong>The Letter</strong>
+                                            <small>1,840 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item active" aria-current="true">
+                                        <span class="chapter-item-number">03</span>
+                                        <span class="chapter-item-information">
+                                            <strong>The Missing Map</strong>
+                                            <small>2,450 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">04</span>
+                                        <span class="chapter-item-information">
+                                            <strong>Beneath the Tide</strong>
+                                            <small>1,920 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">05</span>
+                                        <span class="chapter-item-information">
+                                            <strong>The Keeper</strong>
+                                            <small>3,100 words · Revised</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">06</span>
+                                        <span class="chapter-item-information">
+                                            <strong>Uncharted Waters</strong>
+                                            <small>1,760 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">07</span>
+                                        <span class="chapter-item-information">
+                                            <strong>The Last Lantern</strong>
+                                            <small>2,060 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                    <button type="button" class="chapter-item">
+                                        <span class="chapter-item-number">08</span>
+                                        <span class="chapter-item-information">
+                                            <strong>A Borrowed Name</strong>
+                                            <small>1,540 words · Draft</small>
+                                        </span>
+                                    </button>
+
+                                </div>
+
+                                <div class="manuscript-panel-footer">
+                                    <span>8 Chapters</span>
+                                    <span>16,850 Words</span>
+                                </div>
+
+                            </aside>
+
+                            <section class="chapter-editor" aria-labelledby="chapter-title">
+
+                                <div class="editor-toolbar">
+
+                                    <div class="editor-toolbar-group editor-formatting-tools">
+                                        <button type="button" class="editor-tool" aria-label="Bold" title="Bold">
+                                            <strong>B</strong>
+                                        </button>
+
+                                        <button type="button" class="editor-tool" aria-label="Italic" title="Italic">
+                                            <em>I</em>
+                                        </button>
+
+                                        <button type="button" class="editor-tool" aria-label="Underline" title="Underline">
+                                            <u>U</u>
+                                        </button>
+
+                                        <span class="editor-toolbar-divider"></span>
+
+                                        <button type="button" class="editor-tool editor-list-tool"
+                                        aria-label="Bulleted list"title="Bulleted list">
+                                            <span aria-hidden="true">•</span>
+                                            <span aria-hidden="true">≡</span>
+                                        </button>
+
+                                        <button type="button" class="editor-tool editor-list-tool"
+                                        aria-label="Numbered list" title="Numbered list">
+                                            <span aria-hidden="true">1.</span>
+                                            <span aria-hidden="true">≡</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="editor-toolbar-group">
+                                        <button type="button" class="editor-tool editor-copy-button">
+                                            Copy Chapter
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                                <div class="chapter-editor-heading">
+
+                                    <div class="chapter-heading-information">
+                                        <p class="chapter-number-label">Chapter 03</p>
+
+                                        <h3 id="chapter-title">
+                                            The Missing Map
+                                        </h3>
+                                    </div>
+
+                                    <span class="chapter-status">Draft</span>
+
+                                </div>
+
+                                <div class="chapter-writing-area" contenteditable="true" role="textbox"
+                                aria-label="Chapter manuscript" aria-multiline="true" spellcheck="true">
+                                    <p>
+                                        Mara had drawn the harbour a hundred times.
+                                        She knew every crooked pier, every stair that
+                                        ended at the water, every rooftop softened by
+                                        the salt. But this morning, there was nothing
+                                        on the page.
+                                    </p>
+
+                                    <p>
+                                        She pressed her thumb against the paper.
+                                        The ink was dry. The coastline was there,
+                                        the compass rose, the neat black letters
+                                        of her own name. Where the city should have
+                                        been, the sea stretched on without interruption.
+                                    </p>
+
+                                    <p>
+                                        "That isn't possible," she said.
+                                    </p>
+
+                                    <p>
+                                        Across the table, Elias turned his cup slowly
+                                        between his hands. He had not looked at the map
+                                        once since she laid it down. That, more than
+                                        the empty paper, made her afraid.
+                                    </p>
+
+                                    <p>
+                                        Outside, the first bell sounded from
+                                        Northwatch Light. A second followed.
+                                        Then a third.
+                                    </p>
+
+                                    <p>
+                                        Mara looked towards the window.
+                                        The harbour below was beginning to wake,
+                                        but the familiar outline of the city
+                                        seemed strangely distant.
+                                    </p>
+                                </div>
+
+                                <footer class="chapter-editor-footer">
+                                    <span>2,450 words</span>
+                                    <span class="editor-save-status">
+                                        <span class="save-status-indicator"></span>
+                                        All changes saved
+                                    </span>
+                                </footer>
+
+                            </section>
+
+                            <aside class="chapter-support-panel" aria-label="Chapter support">
+
+                                <div class="support-panel-tabs" role="tablist" aria-label="Chapter information">
+                                    <button type="button" class="support-tab active" role="tab" aria-selected="true">
+                                        Story Notes
+                                    </button>
+
+                                    <button type="button" class="support-tab" role="tab" aria-selected="false">
+                                        Details
+                                    </button>
+                                </div>
+
+                                <section class="story-notes-content" aria-labelledby="story-notes-title">
+
+                                    <h3 id="story-notes-title">Chapter Notes</h3>
+
+                                    <label class="visually-hidden" for="chapter-note">
+                                        Notes for this chapter
+                                    </label>
+
+                                    <textarea id="chapter-note" class="form-input chapter-note-input" rows="8"
+                                    placeholder="Keep track of ideas and reminders for this chapter..."
+                                    >This is a sample note. Make sure to make the protagonist intention clear.</textarea>
+
+                                </section>
+
+                                <div class="support-panel-divider"></div>
+
+                                <section class="chapter-details-content" aria-labelledby="chapter-details-title">
+
+                                    <h3 id="chapter-details-title">Chapter Details</h3>
+
+                                    <div class="chapter-detail">
+                                        <span>Title</span>
+                                        <strong>The Missing Map</strong>
+                                    </div>
+
+                                    <div class="chapter-detail">
+                                        <span>Chapter number</span>
+                                        <strong>03</strong>
+                                    </div>
+
+                                    <div class="chapter-detail">
+                                        <span>Act</span>
+                                        <strong>Act I</strong>
+                                    </div>
+
+                                    <div class="chapter-detail">
+                                        <span>Status</span>
+                                        <strong class="detail-status">Draft</strong>
+                                    </div>
+
+                                    <div class="chapter-detail">
+                                        <span>Word count</span>
+                                        <strong>2,450</strong>
+                                    </div>
+
+                                </section>
+
+                            </aside>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+            </div>
+
+            <footer class="app-footer">
+                <p>Creative Authoring Studio</p>
+            </footer>
+
+        </div>
+
+    </div>
+</body>
+</html>

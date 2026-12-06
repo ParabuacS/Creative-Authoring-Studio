@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organise locations, cultures, organisations and lore in your fictional universe.">
+    <title>World Archive | Creative Authoring Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/world-archive.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- STATIC content for testing purposes only -->
+        <div class="app-screen world-archive-screen" id="worldArchiveScreen">
+
+            <header class="app-header">
+                <div class="brand-container">
+                    <div class="brand-emblem" aria-hidden="true">
+                        <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                    </div>
+                    <div class="brand-text">
+                        <h1>Creative Authoring Studio</h1>
+                    </div>
+                </div>
+
+                <nav class="account-navigation" aria-label="Account navigation">
+                    <a href="#/account/settings" class="account-link">
+                        Account Settings
+                    </a>
+                </nav>
+            </header>
+
+            <div class="app-shell">
+
+                <aside class="universe-sidebar" aria-label="Universe navigation">
+
+                    <div class="universe-information">
+                        <p class="sidebar-label">Current Universe</p>
+                        <h2 class="universe-name">Universe Name</h2>
+
+                        <a href="index.html#/projects" class="universe-switch-link">
+                            Return to My Projects
+                        </a>
+                    </div>
+
+                    <nav class="universe-navigation" aria-label="Universe modules">
+                        <p class="sidebar-label">Workspace</p>
+
+                        <a href="chosen-universe.html" class="sidebar-link">
+                            Universe Home
+                        </a>
+
+                        <a href="character-studio.html" class="sidebar-link">
+                            Character Studio
+                        </a>
+
+                        <a href="world-archive.html" class="sidebar-link active" aria-current="page">
+                            World Archive
+                        </a>
+
+                        <a href="writing-workspace.html" class="sidebar-link">
+                            Writing Workspace
+                        </a>
+
+                        <a href="story-timeline.html" class="sidebar-link">
+                            Timeline
+                        </a>
+                    </nav>
+
+                    <div class="universe-sidebar-footer">
+                        <a href="#/universes/placeholder/settings" class="sidebar-link">
+                            Project Settings
+                        </a>
+                    </div>
+
+                </aside>
+
+                <main class="main-content">
+
+                    <section class="world-archive" aria-labelledby="world-archive-title">
+
+                        <header class="world-archive-header">
+                            <div>
+                                <p class="sidebar-label">Worldbuilding</p>
+                                <h2 id="world-archive-title">World Archive</h2>
+                                <p>
+                                    Build and organise the places, people,
+                                    history and lore of your universe.
+                                </p>
+                            </div>
+
+                            <button type="button" class="primary-button">
+                                + New Entry
+                            </button>
+                        </header>
+
+                        <div class="archive-workspace">
+
+                            <aside class="archive-browser" aria-labelledby="archive-browser-title">
+
+                                <div class="archive-browser-header">
+                                    <h3 id="archive-browser-title">Archive Entries</h3>
+                                    <span class="archive-entry-count">8</span>
+                                </div>
+
+                                <div class="archive-search">
+                                    <label class="visually-hidden" for="archive-search-input">
+                                        Search archive entries
+                                    </label>
+
+                                    <input type="search" id="archive-search-input" class="form-input"
+                                    placeholder="Search entries...">
+                                </div>
+
+                                <div class="archive-category-filter">
+                                    <label class="visually-hidden" for="archive-category-filter">
+                                        Filter by category
+                                    </label>
+
+                                    <select id="archive-category-filter" class="form-input">
+                                        <option value="all">All categories</option>
+                                        <option value="locations">Locations / Regions</option>
+                                        <option value="settlements">Cities / Settlements</option>
+                                        <option value="cultures">Cultures / Societies</option>
+                                        <option value="organisations">Organisations / Factions</option>
+                                        <option value="history">Historical Information</option>
+                                        <option value="lore">General Lore</option>
+                                    </select>
+                                </div>
+
+                                <div class="archive-entry-list" aria-label="Archive entry list">
+
+                                    <button type="button" class="archive-entry active" aria-current="true">
+                                        <span class="archive-entry-title">The Glass Coast</span>
+                                        <span class="archive-entry-category">Location / Region</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">Veyrholm</span>
+                                        <span class="archive-entry-category">City / Settlement</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">The Tidebound</span>
+                                        <span class="archive-entry-category">Culture / Society</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">The Lantern Guild</span>
+                                        <span class="archive-entry-category">Organisation / Faction</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">The Sundering</span>
+                                        <span class="archive-entry-category">Historical Information</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">The Old Compass</span>
+                                        <span class="archive-entry-category">General Lore</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">Ashen Reach</span>
+                                        <span class="archive-entry-category">Location / Region</span>
+                                    </button>
+
+                                    <button type="button" class="archive-entry">
+                                        <span class="archive-entry-title">The Northern Accord</span>
+                                        <span class="archive-entry-category">Organisation / Faction</span>
+                                    </button>
+
+                                </div>
+
+                                <p class="archive-browser-footer">
+                                    Showing 8 of 8 entries
+                                </p>
+
+                            </aside>
+
+                            <section class="archive-editor" aria-labelledby="archive-editor-title">
+
+                                <header class="archive-editor-header">
+                                    <div>
+                                        <h3 id="archive-editor-title">The Glass Coast</h3>
+                                        <p>Last edited today</p>
+                                    </div>
+
+                                    <button type="button" class="secondary-button">
+                                        Delete Entry
+                                    </button>
+                                </header>
+
+                                <div class="archive-editor-content">
+
+                                    <div class="archive-entry-fields">
+
+                                        <div class="form-group">
+                                            <label class="form-label" for="archive-entry-title">
+                                                Entry title *
+                                            </label>
+
+                                            <input type="text" id="archive-entry-title" class="form-input"
+                                            value="The Glass Coast" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label" for="archive-entry-category">
+                                                Category *
+                                            </label>
+
+                                            <select id="archive-entry-category" class="form-input" required>
+                                                <option value="locations" selected>
+                                                    Locations / Geographical Regions
+                                                </option>
+                                                <option value="settlements">
+                                                    Cities / Kingdoms / Settlements
+                                                </option>
+                                                <option value="cultures">
+                                                    Cultures / Societies
+                                                </option>
+                                                <option value="organisations">
+                                                    Organisations / Factions
+                                                </option>
+                                                <option value="history">
+                                                    Historical Information
+                                                </option>
+                                                <option value="lore">
+                                                    General Lore / Miscellaneous Notes
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="archive-image-section">
+                                        <div class="archive-image-heading">
+                                            <h4>Entry Image</h4>
+                                            <span>Optional</span>
+                                        </div>
+
+                                        <div class="archive-image-placeholder" role="img"
+                                        aria-label="Placeholder for an archive entry image">
+                                            <span>Image Preview</span>
+                                        </div>
+
+                                        <button type="button" class="secondary-button">
+                                            Upload Image
+                                        </button>
+                                    </div>
+
+                                    <div class="archive-description-section">
+                                        <div class="archive-description-heading">
+                                            <label class="form-label" for="archive-entry-description">
+                                                Description
+                                            </label>
+
+                                            <span>Plain text</span>
+                                        </div>
+
+                                        <textarea id="archive-entry-description" class="form-input" rows="12"
+                                        placeholder="Describe this entry...">This is a test paragraph. Hi hello hey</textarea>
+                                    </div>
+
+                                    <div class="archive-editor-actions">
+                                        <div class="archive-utility-actions">
+                                            <button type="button" class="secondary-button">
+                                                Import .txt
+                                            </button>
+
+                                            <button type="button" class="secondary-button">
+                                                Copy Title
+                                            </button>
+
+                                            <button type="button" class="secondary-button">
+                                                Copy Description
+                                            </button>
+                                        </div>
+
+                                        <button type="button" class="primary-button">
+                                            Save Entry
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                        </div>
+
+                    </section>
+
+                </main>
+
+            </div>
+
+            <footer class="app-footer">
+                <p>Creative Authoring Studio</p>
+            </footer>
+
+        </div>
+
+    </div>
+</body>
+</html>
