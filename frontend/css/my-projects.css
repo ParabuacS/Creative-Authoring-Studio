@@ -268,6 +268,77 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--spacing-sm);
+    position: relative;
+}
+
+.project-card-actions {
+    position: relative;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.project-menu-toggle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid transparent;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.project-menu-toggle:hover,
+.project-menu-toggle[aria-expanded="true"] {
+    background-color: var(--secondary-background);
+    border-color: var(--border-color);
+}
+
+.project-actions-menu {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 145px;
+    padding: 4px 0;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.project-actions-menu[hidden] {
+    display: none;
+}
+
+.project-menu-action {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    color: var(--text-color);
+    border: 0;
+    text-align: left;
+    font-family: var(--font-family-primary);
+    font-size: 0.68rem;
+    cursor: pointer;
+}
+
+.project-menu-action:hover,
+.project-menu-action:focus-visible {
+    background-color: var(--secondary-background);
+}
+
+.project-menu-action.danger {
+    color: #b45353;
+}
+
+.project-menu-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
 }
 
 .project-category {
@@ -276,6 +347,32 @@
     font-size: 0.58rem;
     line-height: 1.4;
     text-overflow: ellipsis;
+}
+
+.project-state-labels {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.project-state-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 6px;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.55rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.project-state-label.pinned {
+    font-weight: var(--font-weight-bold);
+}
+
+.project-state-label.archived {
+    opacity: 0.75;
 }
 
 .project-status {
@@ -306,7 +403,7 @@
     font-size: var(--font-size-sm);
     line-height: 1.35;
 }
-
+ 
 .project-description {
     margin-top: 8px;
     color: var(--text-secondary);
@@ -486,6 +583,138 @@ something I want to implement in the final product */
     display: none;
 }
 
+/* Shared Create/Edit Universe form screen. */
+
+.projects-main[hidden],
+.universe-form-screen[hidden] {
+    display: none !important;
+}
+
+.universe-form-screen {
+    width: 100%;
+    padding: var(--spacing-xl) var(--spacing-lg);
+}
+
+.universe-form-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+}
+
+.universe-form-heading {
+    margin-bottom: var(--spacing-xl);
+}
+
+.universe-form-heading h1 {
+    margin: 8px 0;
+    color: var(--text-color);
+}
+
+.universe-form-heading p {
+    color: var(--text-secondary);
+}
+
+.universe-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.universe-form-field label {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.universe-form-field input,
+.universe-form-field textarea,
+.universe-form-field select {
+    width: 100%;
+    padding: 11px 12px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    font-family: var(--font-family-primary);
+    font-size: 0.85rem;
+}
+
+.universe-form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.universe-form-field input:focus,
+.universe-form-field textarea:focus,
+.universe-form-field select:focus {
+    outline: 2px solid var(--text-secondary);
+    outline-offset: 2px;
+}
+
+.universe-form-message {
+    margin: var(--spacing-md) 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.85rem;
+}
+
+.universe-form-message[data-type="error"] {
+    border-color: #b45353;
+    color: #b45353;
+}
+
+.universe-form-message[data-type="success"] {
+    border-color: #54865d;
+    color: #54865d;
+}
+
+.universe-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.universe-form-cancel,
+.universe-form-submit {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    font-family: var(--font-family-primary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-speed) var(--transition-easing),
+        color var(--transition-speed) var(--transition-easing);
+}
+
+.universe-form-cancel {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+}
+
+.universe-form-submit {
+    background-color: var(--text-color);
+    color: var(--surface-color);
+}
+
+.universe-form-cancel:hover,
+.universe-form-submit:hover {
+    opacity: 0.85;
+}
+
+.universe-form-cancel:disabled,
+.universe-form-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 /* Content within the media queries are recommended by ChatGPT */
 @media (max-width: 850px) {
     .projects-grid {
@@ -562,6 +791,21 @@ something I want to implement in the final product */
 
     .projects-privacy-note {
         text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .universe-form-screen {
+        padding: var(--spacing-lg) var(--spacing-sm);
+    }
+
+    .universe-form-container {
+        padding: var(--spacing-lg);
+    }
+
+    .universe-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
     }
 }
 
