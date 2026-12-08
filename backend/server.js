@@ -4,9 +4,9 @@ const mongoose = require("mongoose");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");// Stores session data via CSRF tokens and cookies
 const connectDatabase = require("./config/database");
+const universeRoutes = require("./routes/universes");// Accessing universe data
 const authRoutes = require("./routes/auth");// Accessing authentication routes and logic
 const { requirePageAuthentication } = require("./middleware/require-authentication");
-
 const app = express();
 const port = 3000;
 
@@ -19,7 +19,7 @@ const protectedPages = new Set([
     "/account-settings.html",
     "/character-studio.html",
     "/world-archive.html",
-    "/writing-workshop.html",
+    "/writing-workspace.html",
     "/story-timeline.html",
     "/chosen-universe.html"
 ]);
@@ -69,6 +69,7 @@ app.get("/api/health", (request, response) => {
 // Connect the authentication API routes.
 function configureRoutes() {
     app.use("/api/auth", authRoutes);
+    app.use("/api/universes", universeRoutes);
 }
 
 // Protect HTML pages before Express serves frontend files.
