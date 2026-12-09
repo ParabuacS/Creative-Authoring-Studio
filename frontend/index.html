@@ -9,6 +9,7 @@
     <link rel ="stylesheet" href="css/my-projects.css">
     <script src="js/auth.js" defer></script>
     <script src="js/session.js" defer></script>
+    <script src="js/app.js" defer></script>
 </head>
 <body>
     <div class="app-container">
@@ -110,8 +111,6 @@
         </main>
 
         <!-- The main screen showcasing all projects in the chosen account -->
-        <!-- Note that all the content is STATIC, for testing purposes of the wireframe -->
-        <!-- The static content is for demonstration, made with assistance from ChatGPT-->
         <main class="projects-screen" id="projectsScreen">
 
             <header class="projects-header">
@@ -157,7 +156,7 @@
                         </p>
                     </div>
 
-                    <button class="projects-new-button" type="button">
+                    <button class="projects-new-button" id="newProjectButton" type="button">
                         <span aria-hidden="true">+</span>
                         New project
                     </button>
@@ -166,19 +165,16 @@
                 <section class="projects-organisation" aria-label="Project organisation">
 
                     <div class="projects-tabs" role="tablist" aria-label="Project categories">
-                        <button class="projects-tab active" type="button"
-                        role="tab" aria-selected="true">
-                            All Projects <span class="projects-tab-count">6</span>
+                        <button class="projects-tab active" type="button" role="tab" data-view="all" aria-selected="true">
+                            All Projects <span class="projects-tab-count" id="allProjectsCount">0</span>
                         </button>
 
-                        <button class="projects-tab" type="button"
-                        role="tab" aria-selected="false">
-                            Pinned <span class="projects-tab-count">2</span>
+                        <button class="projects-tab" type="button" role="tab" data-view="pinned" aria-selected="false">
+                            Pinned <span class="projects-tab-count" id="pinnedProjectsCount">0</span>
                         </button>
 
-                        <button class="projects-tab" type="button"
-                        role="tab" aria-selected="false">
-                            Archived
+                        <button class="projects-tab" type="button" role="tab" data-view="archived" aria-selected="false">
+                            Archived <span class="projects-tab-count" id="archivedProjectsCount">0</span>
                         </button>
                     </div>
 
@@ -216,173 +212,83 @@
                     </div>
 
                 </section>
-
-                <section class="projects-grid" aria-label="Your projects">
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Fantasy novel <span>· Pinned</span></p>
-                            <span class="project-status drafting">Drafting</span>
-                        </div>
-
-                        <h2 class="project-title">The Glass Harbor</h2>
-
-                        <p class="project-description">
-                            A missing brother. A city erased from maps.
-                            A cartographer who refuses to forget.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">24,680 / 80,000 words</p>
-                            <progress value="24680" max="80000" aria-label="The Glass Harbor manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Edited today</span>
-                            <button class="project-open-button primary" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Literary fiction <span>· Pinned</span></p>
-                            <span class="project-status planning">Planning</span>
-                        </div>
-
-                        <h2 class="project-title">Orchard at the End</h2>
-
-                        <p class="project-description">
-                            Three generations return to a family orchard
-                            for one last harvest.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">4,200 / 65,000 words</p>
-                            <progress value="4200" max="65000" aria-label="Orchard at the End manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Edited yesterday</span>
-                            <button class="project-open-button" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Science fiction</p>
-                            <span class="project-status drafting">Drafting</span>
-                        </div>
-
-                        <h2 class="project-title">Signal Nine</h2>
-
-                        <p class="project-description">
-                            A lone engineer receives a distress call
-                            from a station abandoned decades ago.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">18,350 / 90,000 words</p>
-                            <progress value="18350" max="90000" aria-label="Signal Nine manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Edited 3 days ago</span>
-                            <button class="project-open-button" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Short story collection</p>
-                            <span class="project-status revising">Revising</span>
-                        </div>
-
-                        <h2 class="project-title">Atlas of Small Things</h2>
-
-                        <p class="project-description">
-                            Ordinary objects connect extraordinary lives
-                            across a sleeping city.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">32,600 / 40,000 words</p>
-                            <progress value="32600" max="40000" aria-label="Atlas of Small Things manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Edited 5 days ago</span>
-                            <button class="project-open-button" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Historical fiction</p>
-                            <span class="project-status drafting">Drafting</span>
-                        </div>
-
-                        <h2 class="project-title">Winter Letters</h2>
-
-                        <p class="project-description">
-                            An unsent letter changes the course of
-                            a friendship across two continents.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">12,800 / 70,000 words</p>
-                            <progress value="12800" max="70000" aria-label="Winter Letters manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Edited 1 week ago</span>
-                            <button class="project-open-button" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-card-topline">
-                            <p class="project-category">Novel · Genre not set</p>
-                            <span class="project-status planning">Planning</span>
-                        </div>
-
-                        <h2 class="project-title">Untitled Project</h2>
-
-                        <p class="project-description">
-                            An idea waiting to become a story.
-                            Make room for what comes next.
-                        </p>
-
-                        <div class="project-progress">
-                            <p class="project-word-count">0 / 80,000 words</p>
-                            <progress value="0" max="80000" aria-label="Untitled Project manuscript progress"></progress>
-                        </div>
-
-                        <div class="project-card-footer">
-                            <span class="project-edited">Created 2 weeks ago</span>
-                            <button class="project-open-button" type="button">
-                                Open project <span aria-hidden="true">→</span>
-                            </button>
-                        </div>
-                    </article>
-
+                <!-- This small section loads content cards of data from MongoDB-->
+                <section class="projects-grid" id="projectsGrid" aria-label="Your projects">
+                    <p id="projectsLoadingMessage" role="status" aria-live="polite">
+                        Loading your projects...
+                    </p>
                 </section>
 
             </div>
+            <!-- Shared Create/Edit Universe form screen -->
+            <section class="universe-form-screen" id="universeFormScreen" aria-labelledby="universeFormTitle" hidden>
+                <div class="universe-form-container">
 
+                    <div class="universe-form-heading">
+                        <p class="projects-eyebrow">Universe management</p>
+
+                        <h1 id="universeFormTitle">Create a new project</h1>
+
+                        <p id="universeFormDescription">
+                            Give your fictional universe a name and some details to get started.
+                        </p>
+                    </div>
+
+                    <form id="universeForm" novalidate>
+
+                        <div class="universe-form-field">
+                            <label for="universeTitle">Universe title</label>
+
+                            <input type="text" id="universeTitle" name="title" maxlength="120" 
+                            placeholder="Enter your universe title" required>
+                        </div>
+
+                        <div class="universe-form-field">
+                            <label for="universeDescription">Description</label>
+
+                            <textarea id="universeDescription" name="description" rows="5" maxlength="2000"
+                            placeholder="Describe your fictional universe..." required></textarea>
+                        </div>
+
+                        <div class="universe-form-field">
+                            <label for="universeCategory">Category</label>
+                            <input type="text" id="universeCategory" name="category" maxlength="80"
+                            placeholder="e.g. Fantasy novel, Short story collection">
+                        </div>
+
+                        <div class="universe-form-field">
+                            <label for="universeStatus">Status</label>
+                            <select id="universeStatus" name="status" required>
+                                <option value="planning">Planning</option>
+                                <option value="drafting">Drafting</option>
+                                <option value="revising">Revising</option>
+                            </select>
+                        </div>
+
+                        <p class="universe-form-message" id="universeFormMessage" role="status" aria-live="polite" hidden></p>
+
+                        <div class="universe-form-actions">
+
+                            <button class="universe-form-cancel" id="cancelUniverseFormButton" type="button">
+                            Back to Projects
+                            </button>
+
+                            <button class="universe-form-submit" id="universeFormSubmit" type="submit">
+                                Create Project
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </section>
         </main>
 
         <footer class="projects-footer">
-            <p class="projects-project-count">Showing all 6 projects</p>
+            <p class="projects-project-count" id="projectsProjectCount">
+                Loading projects...
+            </p>
             <p class="projects-privacy-note">
                 Your work is private unless you choose to share it.
             </p>

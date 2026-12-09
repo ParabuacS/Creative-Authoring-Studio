@@ -7,12 +7,12 @@
     <title>Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/universe-home.css">
+    <script src="js/chosen-universe.js" defer></script>
 </head>
 <body>
     <div class="app-container">
 
-        <!-- STATIC content for testing purposes only -->
-        <!-- Follows a pre-defined structure, made with assistance from ChatGPT-->
+        <!-- The content has now been dynamically loaded with data from MongoDB -->
         <div class="app-screen universe-screen" id="universeScreen">
 
             <header class="app-header">
@@ -36,8 +36,8 @@
                 <aside class="universe-sidebar" aria-label="Universe navigation">
                     <div class="universe-information">
                         <p class="sidebar-label">Current Universe</p>
-                        <h2 class="universe-name">Universe Name</h2>
-                        <a href="index.html#/projects"" class="universe-switch-link">
+                        <h2 class="universe-name" id="universeSidebarName">Loading...</h2>
+                        <a href="index.html#/projects" class="universe-switch-link">
                             Return to My Projects
                         </a>
                     </div>
@@ -76,7 +76,7 @@
                 <!-- This is the actual web page content -->
                 <!-- Everything in app shell above this is the universal sidebar-->
                 <main class="main-content">
-
+                    <p id="universeLoadMessage" class="universe-load-message" role="status" aria-live="polite" hidden></p>
 
                     <section class="universe-home" aria-labelledby="universe-home-title">
 
@@ -88,24 +88,21 @@
 
                                 <h2 id="universe-home-title">Universe Name</h2>
 
-                                <p class="universe-description">
+                                <p class="universe-description" id="universeDescription">
                                 A short introduction to your fictional universe will
                                 appear here. Describe its setting, central ideas,
                                 or the story you want to tell.
                                 </p>
+                                <p class="universe-meta" id="universeMeta"></p>
                             </div>
 
-                            <div
-                                class="universe-cover-placeholder"
-                                role="img"
-                                aria-label="Placeholder for the universe cover image"
-                                >
+                            <div class="universe-cover-placeholder" role="img" aria-label="Placeholder for the universe cover image">
                                 <span>Universe Cover Image</span>
                             </div>
 
                         </div>
 
-                        <!-- Main creative modules -->
+                        <!-- Four main content card functions -->
                         <section class="universe-modules" aria-labelledby="modules-title">
 
                             <div class="universe-section-header">
