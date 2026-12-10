@@ -1,4 +1,5 @@
 /* Page specific css meant for chosen-universe.html */
+
 .universe-home {
     width: 100%;
     max-width: var(--content-max-width);
@@ -45,12 +46,29 @@
     line-height: 1.8;
 }
 
-.universe-cover-placeholder {
+/* Universe cover image area */
+
+.universe-cover-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.universe-cover-display {
     position: relative;
+    width: 100%;
+    min-height: 230px;
+}
+
+.universe-cover-placeholder {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 230px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 230px;
     padding: var(--spacing-xl);
     overflow: hidden;
     background:
@@ -92,6 +110,90 @@
     border-radius: var(--radius-sm);
     font-size: var(--font-size-sm);
 }
+
+.universe-cover-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.universe-cover-placeholder,.universe-cover-image{
+    width: 100%;
+    height: 230px;
+    box-sizing: border-box;
+}
+
+.universe-cover-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.universe-cover-button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--surface-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-speed) var(--transition-easing),
+        border-color var(--transition-speed) var(--transition-easing);
+}
+
+.universe-cover-button:hover {
+    border-color: var(--secondary-color);
+    background-color: var(--surface-color);
+}
+
+.universe-cover-button.primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.universe-cover-button.primary:hover {
+    filter: brightness(1.08);
+}
+
+.universe-cover-button.secondary {
+    color: var(--text-secondary);
+}
+
+.universe-cover-button:focus-visible {
+    outline: var(--border-width-medium) solid var(--highlight-color);
+    outline-offset: var(--spacing-xs);
+}
+
+.universe-cover-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.universe-cover-message {
+    min-height: 1.2em;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+}
+
+.universe-cover-guidance {
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Main Universe modules */
 
 .universe-modules {
     width: 100%;
@@ -190,8 +292,10 @@
         padding: var(--spacing-xl);
     }
 
-    .universe-cover-placeholder {
+    .universe-cover-placeholder,
+    .universe-cover-image {
         min-height: 200px;
+        height: 200px;
     }
 }
 
@@ -203,8 +307,10 @@
         padding: var(--spacing-lg);
     }
 
-    .universe-cover-placeholder {
+    .universe-cover-placeholder,
+    .universe-cover-image {
         min-height: 180px;
+        height: 180px;
     }
 
     .universe-module-grid {
@@ -218,7 +324,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .universe-module-card {
+    .universe-module-card,
+    .universe-cover-button {
         transition: none;
     }
 

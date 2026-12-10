@@ -7,9 +7,361 @@ const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 const universeChildModels = require("../models/universe-child-models");
 const mongoose = require("mongoose");
+const fs = require("fs/promises");
+const path = require("path");
+const crypto = require("crypto");
+const uploadUniverseCover = require("../middleware/universe-cover-upload");
 const router = express.Router();
 
+// Store Universe cover images outside the public frontend directory.
+const universeCoverDirectory = path.join(
+    __dirname,
+    "../uploads/universe-covers"
+);
+
+// Handle Multer errors for cover-image uploads.
+function handleUniverseCoverUpload(request, response, next) {
+    uploadUniverseCover.single("coverImage")(
+        request,
+        response,
+        (error) => {
+            if (error) {
+                if (error.code === "LIMIT_FILE_SIZE") {
+                    return response.status(413).json({
+                        status: "error",
+                        message: "The cover image must not exceed 5 MB."
+                    });
+                }
+
+                return response.status(400).json({
+                    status: "error",
+                    message: error.message ||
+                        "The cover image could not be uploaded."
+                });
+            }
+
+            next();
+        }
+    );
+}
+
+// Check the actual file signature rather than trusting its MIME type.
+function getVerifiedImageType(buffer) {
+    if (
+        buffer.length >= 8 &&
+        buffer.subarray(0, 8).equals(
+            Buffer.from([
+                0x89, 0x50, 0x4E, 0x47,
+                0x0D, 0x0A, 0x1A, 0x0A
+            ])
+        )
+    ) {
+        return {
+            mimeType: "image/png",
+            extension: ".png"
+        };
+    }
+
+    if (
+        buffer.length >= 3 &&
+        buffer[0] === 0xFF &&
+        buffer[1] === 0xD8 &&
+        buffer[2] === 0xFF
+    ) {
+        return {
+            mimeType: "image/jpeg",
+            extension: ".jpg"
+        };
+    }
+
+    if (
+        buffer.length >= 12 &&
+        buffer.toString("ascii", 0, 4) === "RIFF" &&
+        buffer.toString("ascii", 8, 12) === "WEBP"
+    ) {
+        return {
+            mimeType: "image/webp",
+            extension: ".webp"
+        };
+    }
+
+    return null;
+}
+
+// Upload or replace a Universe cover image.
+router.put(
+    "/:id/cover-image",
+    requireAuthentication,
+    validateCsrfToken,
+    handleUniverseCoverUpload,
+    async (request, response) => {
+        let newFilePath = null;
+
+        try {
+            const { id } = request.params;
+
+            if (!mongoose.isValidObjectId(id)) {
+                return response.status(400).json({
+                    status: "error",
+                    message: "Invalid Universe ID."
+                });
+            }
+
+            if (!request.file) {
+                return response.status(400).json({
+                    status: "error",
+                    message: "Please select a cover image."
+                });
+            }
+
+            const universe = await Universe.findOne({
+                _id: id,
+                owner: request.user._id
+            });
+
+            if (!universe) {
+                return response.status(404).json({
+                    status: "error",
+                    message: "Universe not found."
+                });
+            }
+
+            // Verify the actual image format.
+            const verifiedImage = getVerifiedImageType(
+                request.file.buffer
+            );
+
+            if (
+                !verifiedImage ||
+                verifiedImage.mimeType !== request.file.mimetype
+            ) {
+                return response.status(400).json({
+                    status: "error",
+                    message: "The selected file is not a valid supported image."
+                });
+            }
+
+            await fs.mkdir(universeCoverDirectory, {
+                recursive: true
+            });
+
+            // Generate a server-controlled filename.
+            const filename =
+                `${crypto.randomUUID()}${verifiedImage.extension}`;
+
+            newFilePath = path.join(
+                universeCoverDirectory,
+                filename
+            );
+
+            await fs.writeFile(
+                newFilePath,
+                request.file.buffer,
+                { flag: "wx" }
+            );
+
+            const previousFilename =
+                universe.coverImage?.filename;
+
+            // Update MongoDB with metadata only.
+            universe.coverImage = {
+                filename,
+                originalName: path.basename(request.file.originalname),
+                mimeType: verifiedImage.mimeType,
+                size: request.file.size,
+                uploadedAt: new Date()
+            };
+
+            try {
+                await universe.save();
+            } catch (error) {
+                // Do not leave the newly uploaded file behind
+                // if saving its metadata fails.
+                await fs.unlink(newFilePath).catch(() => {});
+                newFilePath = null;
+                throw error;
+            }
+
+            // Remove the previous image only after the new one is saved.
+            if (previousFilename) {
+                const previousFilePath = path.join(
+                    universeCoverDirectory,
+                    previousFilename
+                );
+
+                await fs.unlink(previousFilePath).catch((error) => {
+                    if (error.code !== "ENOENT") {
+                        console.error(
+                            "Previous cover image cleanup failed:",
+                            error.message
+                        );
+                    }
+                });
+            }
+
+            return response.status(200).json({
+                status: "success",
+                message: "Universe cover image saved successfully.",
+                coverImage: {
+                    originalName: universe.coverImage.originalName,
+                    mimeType: universe.coverImage.mimeType,
+                    size: universe.coverImage.size,
+                    uploadedAt: universe.coverImage.uploadedAt
+                }
+            });
+        } catch (error) {
+            if (newFilePath) {
+                await fs.unlink(newFilePath).catch(() => {});
+            }
+
+            console.error("Universe cover upload failed:", error.name);
+
+            return response.status(500).json({
+                status: "error",
+                message: "An unexpected error occurred while saving the cover image."
+            });
+        }
+    }
+);
+
+// Retrieve a Universe cover image.
+router.get(
+    "/:id/cover-image",
+    requireAuthentication,
+    async (request, response) => {
+        try {
+            const { id } = request.params;
+
+            if (!mongoose.isValidObjectId(id)) {
+                return response.status(400).json({
+                    status: "error",
+                    message: "Invalid Universe ID."
+                });
+            }
+
+            const universe = await Universe.findOne({
+                _id: id,
+                owner: request.user._id
+            }).select("coverImage");
+
+            if (!universe || !universe.coverImage?.filename) {
+                return response.status(404).json({
+                    status: "error",
+                    message: "Cover image not found."
+                });
+            }
+
+            const imagePath = path.join(
+                universeCoverDirectory,
+                universe.coverImage.filename
+            );
+
+            const imageBuffer = await fs.readFile(imagePath);
+
+            response.set("Content-Type", universe.coverImage.mimeType);
+            response.set("Content-Length", imageBuffer.length);
+            response.set("Cache-Control", "private, no-store");
+
+            return response.status(200).send(imageBuffer);
+        } catch (error) {
+            if (error.code === "ENOENT") {
+                return response.status(404).json({
+                    status: "error",
+                    message: "Cover image file not found."
+                });
+            }
+
+            console.error("Universe cover retrieval failed:", error.name);
+
+            return response.status(500).json({
+                status: "error",
+                message: "An unexpected error occurred while retrieving the cover image."
+            });
+        }
+    }
+);
+
+// Remove a Universe cover image.
+router.delete(
+    "/:id/cover-image",
+    requireAuthentication,
+    validateCsrfToken,
+    async (request, response) => {
+        try {
+            const { id } = request.params;
+
+            if (!mongoose.isValidObjectId(id)) {
+                return response.status(400).json({
+                    status: "error",
+                    message: "Invalid Universe ID."
+                });
+            }
+
+            const universe = await Universe.findOne({
+                _id: id,
+                owner: request.user._id
+            });
+
+            if (!universe) {
+                return response.status(404).json({
+                    status: "error",
+                    message: "Universe not found."
+                });
+            }
+
+            const previousFilename =
+                universe.coverImage?.filename;
+
+            if (!previousFilename) {
+                return response.status(200).json({
+                    status: "success",
+                    message: "This Universe has no cover image to remove."
+                });
+            }
+
+            // Clear the metadata first.
+            universe.coverImage = {
+                filename: null,
+                originalName: null,
+                mimeType: null,
+                size: null,
+                uploadedAt: null
+            };
+
+            await universe.save();
+
+            // Delete the file after the metadata update succeeds.
+            const previousFilePath = path.join(
+                universeCoverDirectory,
+                previousFilename
+            );
+
+            await fs.unlink(previousFilePath).catch((error) => {
+                if (error.code !== "ENOENT") {
+                    console.error(
+                        "Cover image removal cleanup failed:",
+                        error.message
+                    );
+                }
+            });
+
+            return response.status(200).json({
+                status: "success",
+                message: "Universe cover image removed successfully."
+            });
+        } catch (error) {
+            console.error("Universe cover removal failed:", error.name);
+
+            return response.status(500).json({
+                status: "error",
+                message: "An unexpected error occurred while removing the cover image."
+            });
+        }
+    }
+);
+
 // Permanently delete a Universe and all its registered child records.
+
 router.delete(
     "/:id",
     requireAuthentication,
@@ -28,13 +380,14 @@ router.delete(
                 });
             }
 
-            // Start a MongoDB communication route
+            // Start a MongoDB communication route.
             session = await mongoose.startSession();
 
             let deletionCompleted = false;
+            let coverFilenameToDelete = null;
 
             await session.withTransaction(async () => {
-                // Verify that the Universe belongs to the authenticated user, if not, will display error
+                // Verify that the Universe belongs to the authenticated user.
                 const universe = await Universe.findOne({
                     _id: id,
                     owner: request.user._id
@@ -44,8 +397,11 @@ router.delete(
                     return;
                 }
 
-                // Delete every registered child record belonging to this Universe
-                // This includes all information from the four core functions of that Universe
+                // Remember the cover image filename before deleting the Universe.
+                coverFilenameToDelete = universe.coverImage?.filename || null;
+
+                // Delete every registered child record belonging to this Universe.
+                // This includes all information from the four core functions of that Universe.
                 for (const ChildModel of universeChildModels) {
                     await ChildModel.deleteMany({
                         universe: universe._id
@@ -65,6 +421,21 @@ router.delete(
                 return response.status(404).json({
                     status: "error",
                     message: "Universe not found."
+                });
+            }
+
+            // Remove the cover image only after the database transaction succeeds.
+            if (coverFilenameToDelete) {
+                const coverImagePath = path.join(
+                    universeCoverDirectory,
+                    coverFilenameToDelete
+                );
+
+                await fs.unlink(coverImagePath).catch((error) => {
+                    console.error(
+                        "Failed to remove deleted Universe cover image:",
+                        error
+                    );
                 });
             }
 
@@ -298,7 +669,7 @@ router.get(
                 owner: request.user._id
             })
                 .select(
-                    "_id title description category status isPinned isArchived createdAt updatedAt"
+                    "_id title description category status isPinned isArchived coverImage.filename createdAt updatedAt"
                 )
                 .lean();
 
@@ -319,6 +690,7 @@ router.get(
                     status: universe.status,
                     isPinned: universe.isPinned,
                     isArchived: universe.isArchived,
+                    hasCoverImage: Boolean(universe.coverImage?.filename),
                     createdAt: universe.createdAt,
                     updatedAt: universe.updatedAt
                 }

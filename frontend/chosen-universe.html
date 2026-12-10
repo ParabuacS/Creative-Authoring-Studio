@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +13,6 @@
 <body>
     <div class="app-container">
 
-        <!-- The content has now been dynamically loaded with data from MongoDB -->
         <div class="app-screen universe-screen" id="universeScreen">
 
             <header class="app-header">
@@ -25,15 +25,15 @@
                     </div>
                 </div>
 
-                <nav class="account-navigation" aria-label="Account navigation"><!-- Placeholder for the web page later on-->
+                <nav class="account-navigation" aria-label="Account navigation">
                     <a href="#/account/settings" class="account-link">Account Settings</a>
                 </nav>
             </header>
-            <!-- App shell div is the shared style for all web pages -->
-            <!-- Note that there are several CSS classes that are reusable like app shell-->
-            <!-- For app shell specifically, this is the LEFT SIDEBAR seen in all web pages-->
+
             <div class="app-shell">
+
                 <aside class="universe-sidebar" aria-label="Universe navigation">
+
                     <div class="universe-information">
                         <p class="sidebar-label">Current Universe</p>
                         <h2 class="universe-name" id="universeSidebarName">Loading...</h2>
@@ -44,7 +44,7 @@
 
                     <nav class="universe-navigation" aria-label="Universe modules">
                         <p class="sidebar-label">Workspace</p>
-                        <!-- Placeholders have been replaced with real links -->
+
                         <a href="chosen-universe.html" class="sidebar-link active" aria-current="page">
                             Universe Home
                         </a>
@@ -73,36 +73,72 @@
                     </div>
 
                 </aside>
-                <!-- This is the actual web page content -->
-                <!-- Everything in app shell above this is the universal sidebar-->
+
                 <main class="main-content">
-                    <p id="universeLoadMessage" class="universe-load-message" role="status" aria-live="polite" hidden></p>
+
+                    <p id="universeLoadMessage" class="universe-load-message" role="status"
+                    aria-live="polite" hidden></p>
 
                     <section class="universe-home" aria-labelledby="universe-home-title">
 
-                        <!-- Universe introduction -->
                         <div class="universe-introduction">
 
                             <div class="universe-introduction-content">
+
                                 <p class="sidebar-label">UNIVERSE OVERVIEW</p>
 
                                 <h2 id="universe-home-title">Universe Name</h2>
 
                                 <p class="universe-description" id="universeDescription">
-                                A short introduction to your fictional universe will
-                                appear here. Describe its setting, central ideas,
-                                or the story you want to tell.
+                                    A short introduction to your fictional universe will
+                                    appear here. Describe its setting, central ideas,
+                                    or the story you want to tell.
                                 </p>
+
                                 <p class="universe-meta" id="universeMeta"></p>
+
                             </div>
 
-                            <div class="universe-cover-placeholder" role="img" aria-label="Placeholder for the universe cover image">
-                                <span>Universe Cover Image</span>
+                            <!-- Universe cover image, dynamically loaded -->
+                            <div class="universe-cover-section">
+
+                                <div class="universe-cover-display">
+                                    <!-- This is a placeholder image if there's no image uploaded -->
+                                    <div class="universe-cover-placeholder" id="universeCoverPlaceholder">
+                                        <span>No cover image selected</span>
+                                    </div>
+
+                                    <img id="universeCoverPreview" class="universe-cover-image" alt="Universe cover image" hidden>
+                                </div>
+
+                                <input type="file" id="universeCoverInput" accept="image/png,image/jpeg,image/webp" hidden>
+
+                                <div class="universe-cover-controls">
+
+                                    <button type="button" id="chooseUniverseCoverButton" class="universe-cover-button">
+                                        Choose Image
+                                    </button>
+
+                                    <button type="button" id="saveUniverseCoverButton" class="universe-cover-button primary" hidden>
+                                        Save Cover Image
+                                    </button>
+
+                                    <button type="button" id="removeUniverseCoverButton" class="universe-cover-button secondary" hidden>
+                                        Remove Cover
+                                    </button>
+
+                                </div>
+
+                                <p id="universeCoverMessage" class="universe-cover-message" role="status" aria-live="polite"></p>
+
+                                <p class="universe-cover-guidance">
+                                    PNG, JPG or WebP. Maximum file size: 5 MB.
+                                </p>
+
                             </div>
 
                         </div>
 
-                        <!-- Four main content card functions -->
                         <section class="universe-modules" aria-labelledby="modules-title">
 
                             <div class="universe-section-header">
@@ -112,8 +148,7 @@
 
                             <div class="universe-module-grid">
 
-                                <a href="#/universes/placeholder/characters"
-                                class="universe-module-card">
+                                <a href="#/universes/placeholder/characters" class="universe-module-card">
                                     <div class="universe-module-icon" aria-hidden="true">
                                         <span>01</span>
                                     </div>
@@ -121,17 +156,16 @@
                                     <h3>Character Studio</h3>
 
                                     <p>
-                                    Create, develop and organise the characters
-                                    who inhabit your universe.
+                                        Create, develop and organise the characters
+                                        who inhabit your universe.
                                     </p>
 
                                     <span class="universe-module-action">
-                                    Explore characters →
+                                        Explore characters →
                                     </span>
                                 </a>
 
-                                <a href="#/universes/placeholder/world"
-                                class="universe-module-card">
+                                <a href="#/universes/placeholder/world" class="universe-module-card">
                                     <div class="universe-module-icon" aria-hidden="true">
                                         <span>02</span>
                                     </div>
@@ -139,8 +173,8 @@
                                     <h3>World Archive</h3>
 
                                     <p>
-                                    Document locations, cultures, organisations
-                                    and the lore behind your world.
+                                        Document locations, cultures, organisations
+                                        and the lore behind your world.
                                     </p>
 
                                     <span class="universe-module-action">
@@ -148,8 +182,7 @@
                                     </span>
                                 </a>
 
-                                <a href="#/universes/placeholder/writing"
-                                class="universe-module-card">
+                                <a href="#/universes/placeholder/writing" class="universe-module-card">
                                     <div class="universe-module-icon" aria-hidden="true">
                                         <span>03</span>
                                     </div>
@@ -157,17 +190,16 @@
                                     <h3>Writing Workspace</h3>
 
                                     <p>
-                                    Write, organise and develop the stories
-                                    set within your fictional universe.
+                                        Write, organise and develop the stories
+                                        set within your fictional universe.
                                     </p>
 
                                     <span class="universe-module-action">
-                                    Open writing workspace →
+                                        Open writing workspace →
                                     </span>
                                 </a>
 
-                                <a href="#/universes/placeholder/timeline"
-                                class="universe-module-card">
+                                <a href="#/universes/placeholder/timeline" class="universe-module-card">
                                     <div class="universe-module-icon" aria-hidden="true">
                                         <span>04</span>
                                     </div>
@@ -180,7 +212,7 @@
                                     </p>
 
                                     <span class="universe-module-action">
-                                    Explore timeline →
+                                        Explore timeline →
                                     </span>
                                 </a>
 
@@ -189,7 +221,6 @@
                         </section>
 
                     </section>
-
 
                 </main>
 
@@ -200,6 +231,7 @@
             </footer>
 
         </div>
+
     </div>
 </body>
 </html>
