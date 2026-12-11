@@ -413,10 +413,11 @@ async function removeUniverseCoverImage() {
     }
 }
 
-// Preserve the selected Universe ID in direct module navigation links.
+// Preserve the selected Universe ID in sidebar and module-grid links.
 function updateUniverseModuleLinks(universeId) {
     const moduleLinks = document.querySelectorAll(
-        ".universe-navigation a[href$='.html']"
+        ".universe-navigation a[href$='.html'], " +
+        ".universe-module-grid a[href$='.html']"
     );
 
     moduleLinks.forEach(link => {
@@ -488,11 +489,11 @@ async function loadChosenUniverse() {
 
         universeMeta.textContent = `${category} · ${status}`;
 
-        // Preserve the selected Universe ID in module navigation.
-        updateUniverseModuleLinks(universe.id);
+        // Preserve the selected Universe ID in sidebar and module navigation.
+        updateUniverseModuleLinks(universeId);
 
         // Load the saved cover image after the Universe is verified.
-        await loadUniverseCoverImage(universe.id);
+        await loadUniverseCoverImage(universeId);
 
     } catch (error) {
         console.error(
