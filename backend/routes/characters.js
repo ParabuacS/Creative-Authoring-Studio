@@ -7,8 +7,15 @@ const { STORY_ROLES } = require("../config/character-options");
 
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
+const fs = require("fs/promises");
+const path = require("path");
 
 const router = express.Router();
+
+const characterPortraitDirectory = path.join(
+    __dirname,
+    "../uploads/character-portraits"
+);
 
 // Fields for a character to be created
 const allowedFields = [
@@ -406,6 +413,7 @@ router.patch(
 );
 
 // Deleting character information in the correct universe for the correct user
+// Delete Character information and its associated portrait file.
 router.delete(
     "/:universeId/characters/:characterId",
     requireAuthentication,
@@ -433,7 +441,7 @@ router.delete(
                 });
             }
 
-            const character = await Character.findOneAndDelete({
+            const character = await Character.findOne({
                 _id: characterId,
                 universe: universe._id
             });
@@ -442,6 +450,31 @@ router.delete(
                 return response.status(404).json({
                     status: "error",
                     message: "Character not found."
+                });
+            }
+
+            const portraitFilename =
+                character.profileImage?.filename;
+
+            await Character.deleteOne({
+                _id: character._id,
+                universe: universe._id
+            });
+
+            // Remove the portrait after the Character record is deleted.
+            if (portraitFilename) {
+                const portraitPath = path.join(
+                    characterPortraitDirectory,
+                    path.basename(portraitFilename)
+                );
+
+                await fs.unlink(portraitPath).catch((error) => {
+                    if (error.code !== "ENOENT") {
+                        console.error(
+                            "Deleted Character portrait cleanup failed:",
+                            error.message
+                        );
+                    }
                 });
             }
 

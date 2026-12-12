@@ -11,12 +11,19 @@ const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
 const uploadUniverseCover = require("../middleware/universe-cover-upload");
+const Character = require("../models/character");
 const router = express.Router();
 
 // Store Universe cover images outside the public frontend directory.
 const universeCoverDirectory = path.join(
     __dirname,
     "../uploads/universe-covers"
+);
+
+// Store Character portraits for specific character in a target Universe
+const characterPortraitDirectory = path.join(
+    __dirname,
+    "../uploads/character-portraits"
 );
 
 // Handle Multer errors for cover-image uploads.
@@ -385,6 +392,7 @@ router.delete(
 
             let deletionCompleted = false;
             let coverFilenameToDelete = null;
+            let characterPortraitFilenamesToDelete = [];
 
             await session.withTransaction(async () => {
                 // Verify that the Universe belongs to the authenticated user.
@@ -399,6 +407,17 @@ router.delete(
 
                 // Remember the cover image filename before deleting the Universe.
                 coverFilenameToDelete = universe.coverImage?.filename || null;
+
+                // Collect Character portrait filenames before deleting child records.
+                const characters = await Character.find({
+                    universe: universe._id
+                    })
+                    .select("profileImage.filename")
+                    .session(session);
+
+                characterPortraitFilenamesToDelete = characters
+                    .map(character => character.profileImage?.filename)
+                    .filter(Boolean);
 
                 // Delete every registered child record belonging to this Universe.
                 // This includes all information from the four core functions of that Universe.
@@ -436,6 +455,23 @@ router.delete(
                         "Failed to remove deleted Universe cover image:",
                         error
                     );
+                });
+            }
+
+            // Remove Character portraits only after the database transaction succeeds.
+            for (const filename of characterPortraitFilenamesToDelete) {
+                const portraitPath = path.join(
+                    characterPortraitDirectory,
+                    path.basename(filename)
+                );
+
+                await fs.unlink(portraitPath).catch((error) => {
+                    if (error.code !== "ENOENT") {
+                        console.error(
+                            "Failed to remove deleted Universe Character portrait:",
+                            error.message
+                        );
+                    }
                 });
             }
 
