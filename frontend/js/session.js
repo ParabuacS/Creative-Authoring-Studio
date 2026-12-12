@@ -8,7 +8,7 @@
         document.querySelector(".account-settings-main")
     );
 
-    // Display session feedback without inserting untrusted HTML.
+    // Display session feedback without inserting untrusted HTML
     function showSessionMessage(message, isError = false) {
         if (!sessionMessage) {
             return;
@@ -19,7 +19,7 @@
         sessionMessage.hidden = false;
     }
 
-    // Request a CSRF token associated with the current browser session.
+    // Request a CSRF token associated with the current browser session
     async function getSessionCsrfToken() {
         const response = await fetch("/api/auth/csrf-token", {
             method: "GET",
@@ -36,7 +36,7 @@
         return data.csrfToken;
     }
 
-    // End the authenticated session through the backend.
+    // End the authenticated session through the backend
     async function handleLogout() {
         if (!logoutButton) {
             return;
@@ -64,7 +64,7 @@
                 );
             }
 
-            // Return to the public login screen after the backend destroys the session.
+            // Return to the public login screen after the backend destroys the session
             window.location.replace("index.html#/login");
         } catch (error) {
             console.error("Logout request failed:", error.message);
@@ -78,7 +78,7 @@
         }
     }
 
-    // Verify that the user has an active session before showing Account Settings.
+    // Verify that the user has an active session before showing Account Settings
     async function verifyAccountSettingsSession() {
         try {
             const response = await fetch("/api/auth/me", {
@@ -124,12 +124,12 @@
         }
     }
 
-    // Attach the logout handler wherever the logout button exists.
+    // Attach the logout handler wherever the logout button exists
     if (logoutButton) {
         logoutButton.addEventListener("click", handleLogout);
     }
 
-    // Verify the session only on the Account Settings page.
+    // Verify the session only on the Account Settings page
     if (isAccountSettingsPage) {
         verifyAccountSettingsSession();
     }

@@ -40,7 +40,7 @@ let previewCoverObjectUrl = null;
 let hasSavedCoverImage = false;
 let isCoverImageOperationRunning = false;
 
-// Format a stored status for display.
+// Format a stored status for display
 function formatUniverseStatus(status) {
     if (typeof status !== "string" || status.length === 0) {
         return "Not specified";
@@ -49,7 +49,7 @@ function formatUniverseStatus(status) {
     return status.charAt(0).toUpperCase() + status.slice(1);
 }
 
-// Display an error without leaving placeholder Universe information visible.
+// Display an error without leaving placeholder Universe information visible
 function showUniverseError(message) {
     if (universeHome) {
         universeHome.hidden = true;
@@ -61,7 +61,7 @@ function showUniverseError(message) {
     }
 }
 
-// Display feedback beneath the cover image controls.
+// Display feedback beneath the cover image controls
 function showCoverMessage(message, isError = false) {
     if (!universeCoverMessage) {
         return;
@@ -71,14 +71,14 @@ function showCoverMessage(message, isError = false) {
     universeCoverMessage.classList.toggle("error", isError);
 }
 
-// Revoke an object URL when it is no longer required.
+// Revoke an object URL when it is no longer required
 function revokeCoverObjectUrl(objectUrl) {
     if (objectUrl) {
         URL.revokeObjectURL(objectUrl);
     }
 }
 
-// Update the visible cover image and its placeholder.
+// Update the visible cover image and its placeholder
 function displayCoverImage(objectUrl) {
     if (objectUrl) {
         universeCoverPreview.src = objectUrl;
@@ -91,7 +91,7 @@ function displayCoverImage(objectUrl) {
     }
 }
 
-// Update the cover image controls based on the current state.
+// Update the cover image controls based on the current state
 function updateCoverControls() {
     const hasSelectedImage = Boolean(selectedCoverFile);
 
@@ -107,7 +107,7 @@ function updateCoverControls() {
         isCoverImageOperationRunning;
 }
 
-// Validate a selected image before previewing or uploading it.
+// Validate a selected image before previewing or uploading it
 function validateCoverImage(file) {
     if (!file) {
         return "Please select an image.";
@@ -128,7 +128,7 @@ function validateCoverImage(file) {
     return null;
 }
 
-// Request a fresh CSRF token for a state-changing request.
+// Request a fresh CSRF token for a state-changing request
 async function getUniverseCsrfToken() {
     const response = await fetch("/api/auth/csrf-token", {
         method: "GET",
@@ -148,7 +148,7 @@ async function getUniverseCsrfToken() {
     return data.csrfToken;
 }
 
-// Retrieve and display the saved cover image.
+// Retrieve and display the saved cover image
 async function loadUniverseCoverImage(universeId) {
     try {
         const response = await fetch(
@@ -160,7 +160,7 @@ async function loadUniverseCoverImage(universeId) {
             }
         );
 
-        // A 404 means the Universe currently has no saved cover image.
+        // A 404 means the Universe currently has no saved cover image
         if (response.status === 404) {
             hasSavedCoverImage = false;
             displayCoverImage(null);
@@ -182,13 +182,13 @@ async function loadUniverseCoverImage(universeId) {
 
         const newObjectUrl = URL.createObjectURL(imageBlob);
 
-        // Replace the previous saved image URL safely.
+        // Replace the previous saved image URL safely
         revokeCoverObjectUrl(savedCoverObjectUrl);
         savedCoverObjectUrl = newObjectUrl;
 
         hasSavedCoverImage = true;
 
-        // Do not overwrite a new unsaved preview.
+        // Do not overwrite a new unsaved preview
         if (!selectedCoverFile) {
             displayCoverImage(savedCoverObjectUrl);
         }
@@ -206,7 +206,7 @@ async function loadUniverseCoverImage(universeId) {
     }
 }
 
-// Open the native file picker.
+// Open the native file picker
 function chooseCoverImage() {
     if (isCoverImageOperationRunning) {
         return;
@@ -215,7 +215,7 @@ function chooseCoverImage() {
     universeCoverInput.click();
 }
 
-// Handle a file selected through the File API.
+// Handle a file selected through the File API
 function handleCoverImageSelection() {
     const file = universeCoverInput.files[0];
 
@@ -231,7 +231,7 @@ function handleCoverImageSelection() {
         revokeCoverObjectUrl(previewCoverObjectUrl);
         previewCoverObjectUrl = null;
 
-        // Restore the previously saved image, if one exists.
+        // Restore the previously saved image, if one exists
         displayCoverImage(
             savedCoverObjectUrl
         );
@@ -245,10 +245,10 @@ function handleCoverImageSelection() {
 
     selectedCoverFile = file;
 
-    // Release any previous temporary preview.
+    // Gets rid of any previous temporary preview images
     revokeCoverObjectUrl(previewCoverObjectUrl);
 
-    // File API provides access to the selected local file.
+    // File API provides access to the selected local file
     previewCoverObjectUrl = URL.createObjectURL(file);
 
     displayCoverImage(previewCoverObjectUrl);
@@ -260,7 +260,7 @@ function handleCoverImageSelection() {
     updateCoverControls();
 }
 
-// Upload the selected cover image using Fetch and FormData.
+// Upload the selected cover image using Fetch and FormData
 async function saveUniverseCoverImage() {
     if (!selectedCoverFile || isCoverImageOperationRunning) {
         return;
@@ -306,12 +306,12 @@ async function saveUniverseCoverImage() {
             );
         }
 
-        // The server has successfully saved the new image.
+        // The server has successfully saved the new image
         hasSavedCoverImage = true;
         selectedCoverFile = null;
         universeCoverInput.value = "";
 
-        // The preview URL now represents the saved image.
+        // The preview URL now represents the saved image
         revokeCoverObjectUrl(savedCoverObjectUrl);
         savedCoverObjectUrl = previewCoverObjectUrl;
         previewCoverObjectUrl = null;
@@ -337,7 +337,7 @@ async function saveUniverseCoverImage() {
     }
 }
 
-// Remove the currently saved cover image.
+// Remove the currently saved cover image
 async function removeUniverseCoverImage() {
     if (!hasSavedCoverImage || isCoverImageOperationRunning) {
         return;
@@ -381,11 +381,11 @@ async function removeUniverseCoverImage() {
 
         hasSavedCoverImage = false;
 
-        // Release the saved image URL.
+        // Release the saved image URL
         revokeCoverObjectUrl(savedCoverObjectUrl);
         savedCoverObjectUrl = null;
 
-        // Also discard any unsaved preview.
+        // Also discard any unsaved preview
         revokeCoverObjectUrl(previewCoverObjectUrl);
         previewCoverObjectUrl = null;
 
@@ -413,7 +413,7 @@ async function removeUniverseCoverImage() {
     }
 }
 
-// Preserve the selected Universe ID in sidebar and module-grid links.
+// Preserve the selected Universe ID in sidebar and module-grid links
 function updateUniverseModuleLinks(universeId) {
     const moduleLinks = document.querySelectorAll(
         ".universe-navigation a[href$='.html'], " +
@@ -439,7 +439,7 @@ function updateUniverseModuleLinks(universeId) {
     });
 }
 
-// Load the selected Universe from the backend.
+// Load the selected Universe from the backend
 async function loadChosenUniverse() {
     const parameters = new URLSearchParams(window.location.search);
     const universeId = parameters.get("id");
@@ -478,7 +478,7 @@ async function loadChosenUniverse() {
 
         const universe = data.universe;
 
-        // Display the saved Universe information.
+        // Display the saved Universe information
         universeSidebarName.textContent = universe.title;
         universeHomeTitle.textContent = universe.title;
         universeDescription.textContent =
@@ -489,10 +489,10 @@ async function loadChosenUniverse() {
 
         universeMeta.textContent = `${category} · ${status}`;
 
-        // Preserve the selected Universe ID in sidebar and module navigation.
+        // Preserve the selected Universe ID in sidebar and module navigation
         updateUniverseModuleLinks(universeId);
 
-        // Load the saved cover image after the Universe is verified.
+        // Load the saved cover image after the Universe is verified
         await loadUniverseCoverImage(universeId);
 
     } catch (error) {
@@ -508,7 +508,7 @@ async function loadChosenUniverse() {
     }
 }
 
-// Connect the cover image controls.
+// Connect the cover image controls
 chooseUniverseCoverButton.addEventListener(
     "click",
     chooseCoverImage
@@ -529,7 +529,7 @@ removeUniverseCoverButton.addEventListener(
     removeUniverseCoverImage
 );
 
-// Release temporary image URLs when leaving the page.
+// Release temporary image URLs when leaving the page
 window.addEventListener("pagehide", () => {
     revokeCoverObjectUrl(savedCoverObjectUrl);
     revokeCoverObjectUrl(previewCoverObjectUrl);
@@ -538,6 +538,6 @@ window.addEventListener("pagehide", () => {
     previewCoverObjectUrl = null;
 });
 
-// Initialise the cover image controls and load the selected Universe.
+// Initialise the cover image controls and load the selected Universe
 updateCoverControls();
 loadChosenUniverse();

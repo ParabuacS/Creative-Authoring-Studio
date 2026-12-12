@@ -7,6 +7,7 @@ const connectDatabase = require("./config/database");
 const universeRoutes = require("./routes/universes");// Accessing universe data
 const authRoutes = require("./routes/auth");// Accessing authentication routes and logic
 const characterRoutes = require("./routes/characters");// Accessing character data
+const characterPortraitRoutes = require("./routes/character-portraits"); // Accessing character images
 const { requirePageAuthentication } = require("./middleware/require-authentication");
 const app = express();
 const port = 3000;
@@ -71,6 +72,7 @@ app.get("/api/health", (request, response) => {
 function configureRoutes() {
     app.use("/api/auth", authRoutes);
     app.use("/api/universes", characterRoutes);
+    app.use("/api/universes", characterPortraitRoutes);
     app.use("/api/universes", universeRoutes);
 }
 
