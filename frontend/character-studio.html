@@ -7,10 +7,10 @@
     <title>Character Studio | Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/character-studio.css">
+    <script src="js/character-studio.js" defer></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- All content is STATIC -->
         <div class="app-screen character-studio-screen" id="characterStudioScreen">
 
             <header class="app-header">
@@ -92,7 +92,7 @@
                                     Export Sheet
                                 </button>
 
-                                <button type="button" class="primary-button">
+                                <button type="button" class="primary-button" id="new-character-button">
                                     + New Character
                                 </button>
                             </div>
@@ -104,7 +104,7 @@
 
                                 <div class="character-list-header">
                                     <h3 id="character-list-title">Characters</h3>
-                                    <span class="character-count">6</span>
+                                    <span class="character-count" id="character-count">0</span>
                                 </div>
 
                                 <div class="character-search">
@@ -130,96 +130,63 @@
                                     </select>
                                 </div>
 
-                                <div class="character-list" aria-label="Character entries">
-
-                                    <button type="button" class="character-list-entry active" aria-current="true">
-                                        <span class="character-entry-name">Mara Voss</span>
-                                        <span class="character-entry-description">
-                                            Protagonist | Cartographer
-                                        </span>
-                                    </button>
-
-                                    <button type="button" class="character-list-entry">
-                                        <span class="character-entry-name">Elias Thorne</span>
-                                        <span class="character-entry-description">
-                                            Antagonist | Lighthouse Keeper
-                                        </span>
-                                    </button>
-
-                                    <button type="button" class="character-list-entry">
-                                        <span class="character-entry-name">Nia Sol</span>
-                                        <span class="character-entry-description">
-                                            Ally | Smuggler
-                                        </span>
-                                    </button>
-
-                                    <button type="button" class="character-list-entry">
-                                        <span class="character-entry-name">The Archivist</span>
-                                        <span class="character-entry-description">
-                                            Antagonist | Unknown
-                                        </span>
-                                    </button>
-
-                                    <button type="button" class="character-list-entry">
-                                        <span class="character-entry-name">Captain Rook</span>
-                                        <span class="character-entry-description">
-                                            Supporting | Harbor Guard
-                                        </span>
-                                    </button>
-
-                                    <button type="button" class="character-list-entry">
-                                        <span class="character-entry-name">Iris Vale</span>
-                                        <span class="character-entry-description">
-                                            Supporting | Historian
-                                        </span>
-                                    </button>
-
+                                <div class="character-list" id="character-list" aria-label="Character entries" aria-live="polite">
+                                    <p>Loading characters...</p>
                                 </div>
 
-                                <p class="character-list-footer">
-                                    Showing 6 of 6 characters
+                                <p class="character-list-footer" id="character-list-footer">
+                                    Loading characters...
                                 </p>
 
                             </aside>
 
                             <section class="character-editor" aria-labelledby="character-editor-title">
 
-                                <header class="character-editor-header">
-
+                                <header class="character-editor-header" id="character-editor-header">
                                     <div class="character-editor-identity">
-                                        <h3 id="character-editor-title">Mara Voss</h3>
-                                        <p>
-                                            Protagonist
-                                            <span aria-hidden="true">|</span>
-                                            Last edited today
+                                        <h3 id="character-editor-title">Select a character</h3>
+                                        <p id="character-editor-subtitle">
+                                            Character details will appear here.
                                         </p>
                                     </div>
 
-                                    <button type="button" class="secondary-button">
-                                        Delete Character
-                                    </button>
+                                    <div class="character-editor-actions">
+                                        <button type="button" class="primary-button" id="create-character-button" hidden>
+                                            Create Character
+                                        </button>
 
+                                        <button type="button" class="secondary-button">
+                                            Delete Character
+                                        </button>
+                                        <!-- Used for Clipboard API to directly copy all text field contents to device clipboard -->
+                                        <button type="button" class="secondary-button" id="copy-character-profile-button"
+                                        hidden disabled>
+                                            Copy Profile
+                                        </button>
+                                    </div>
                                 </header>
 
-                                <div class="character-profile-status">
+                                <p id="character-empty-state" hidden>
+                                    No characters have been created in this Universe yet.
+                                </p>
+
+                                <div class="character-profile-status" id="character-profile-status">
 
                                     <div class="profile-completion">
                                         <span>Profile completion</span>
-                                        <strong>75%</strong>
+                                        <strong id="profile-completion-value">0%</strong>
                                     </div>
 
-                                    <progress class="profile-completion-progress" value="75"
-                                    max="100" aria-label="Profile completion: 75 percent">
-                                        75%
-                                    </progress>
+                                    <progress class="profile-completion-progress" id="profile-completion-progress"
+                                    value="0" max="100" aria-label="Profile completion: 0 percent">0%</progress>
 
-                                    <p class="character-save-status">
-                                        Save status will appear here.
+                                    <p class="character-save-status" id="character-save-status">
+                                        Select a character to view its details.
                                     </p>
 
                                 </div>
 
-                                <div class="character-editor-tabs" role="tablist" aria-label="Character profile sections">
+                                <div class="character-editor-tabs" id="character-editor-tabs" role="tablist" aria-label="Character profile sections">
 
                                     <button type="button" class="character-tab active" id="overview-tab" role="tab"
                                     aria-selected="true" aria-controls="overview-panel">
@@ -247,14 +214,34 @@
 
                                             <div class="character-portrait-section">
 
-                                                <div class="character-portrait-placeholder" role="img"
-                                                aria-label="Character portrait placeholder">
-                                                    <span>Character Portrait</span>
+                                                <div class="character-portrait-frame">
+                                                    <div class="character-portrait-placeholder"
+                                                    id="character-portrait-placeholder" role="img"
+                                                    aria-label="No character portrait selected">
+                                                        <span>Character Portrait</span>
+                                                    </div>
+
+                                                    <img id="character-portrait-preview" class="character-portrait-preview" 
+                                                    alt="Selected Character portrait preview" hidden>
                                                 </div>
 
-                                                <button type="button" class="secondary-button">
-                                                    Upload Image
+                                                <input type="file" id="character-portrait-input" 
+                                                accept="image/png,image/jpeg,image/webp" hidden>
+
+                                                <button type="button" class="secondary-button" 
+                                                id="choose-character-portrait-button">
+                                                    Choose Image
                                                 </button>
+
+                                                <button type="button" class="secondary-button" id="save-character-portrait-button"
+                                                hidden disabled>Save Portrait</button>
+                                                
+                                                <button type="button" class="secondary-button" id="remove-character-portrait-button"
+                                                hidden disabled>Remove Portrait</button>
+
+                                                <p class="character-portrait-message" id="character-portrait-message" aria-live="polite">
+                                                    PNG, JPG, JPEG or WebP. Maximum file size: 5 MB.
+                                                </p>
 
                                             </div>
 
@@ -269,7 +256,7 @@
                                                         </label>
 
                                                         <input type="text" id="character-full-name"
-                                                        class="form-input" value="Mara Voss" required>
+                                                        class="form-input" required>
                                                     </div>
 
                                                     <div class="character-field-grid">
@@ -279,8 +266,7 @@
                                                                 Age
                                                             </label>
 
-                                                            <input type="number" id="character-age" class="form-input"
-                                                            value="28" min="0">
+                                                            <input type="number" id="character-age" class="form-input" min="0">
                                                         </div>
 
                                                         <div class="form-group">
@@ -289,7 +275,7 @@
                                                             </label>
 
                                                             <input type="text" id="character-pronouns"
-                                                            class="form-input" value="She / Her">
+                                                            class="form-input">
                                                         </div>
 
                                                     </div>
@@ -302,18 +288,11 @@
                                                             </label>
 
                                                             <select id="character-story-role" class="form-input" required>
-                                                                <option value="protagonist" selected>
-                                                                    Protagonist
-                                                                </option>
-                                                                <option value="antagonist">
-                                                                    Antagonist
-                                                                </option>
-                                                                <option value="supporting">
-                                                                    Supporting
-                                                                </option>
-                                                                <option value="minor">
-                                                                    Minor
-                                                                </option>
+                                                                <option value="">Select a story role</option>
+                                                                <option value="Protagonist">Protagonist</option>
+                                                                <option value="Antagonist">Antagonist</option>
+                                                                <option value="Supporting">Supporting</option>
+                                                                <option value="Minor">Minor</option>
                                                             </select>
                                                         </div>
 
@@ -323,7 +302,7 @@
                                                             </label>
 
                                                             <input type="text" id="character-occupation"
-                                                            class="form-input" value="Cartographer">
+                                                            class="form-input">
                                                         </div>
 
                                                     </div>
@@ -335,7 +314,7 @@
 
                                                         <textarea id="character-affiliations" class="form-input"
                                                         rows="2" placeholder="Enter one or more affiliations...">
-                                                        Harbor Cartographers</textarea>
+                                                        </textarea>
                                                     </div>
 
                                                 </fieldset>
@@ -361,6 +340,10 @@
                                                         <textarea id="character-description" class="form-input"
                                                         rows="3" placeholder="Write a general description...">
                                                         </textarea>
+
+                                                        <button type="button" class="secondary-button" id="copy-character-description-button" disabled>
+                                                            Copy Description
+                                                        </button>
                                                     </div>
 
                                                 </fieldset>
@@ -414,7 +397,7 @@
                                                         </label>
 
                                                         <input type="text" id="character-personality-tags"
-                                                        class="form-input"placeholder="Enter free-form tags...">
+                                                        class="form-input" placeholder="Enter free-form tags...">
 
                                                         <p class="field-description">
                                                             Separate tags with commas.

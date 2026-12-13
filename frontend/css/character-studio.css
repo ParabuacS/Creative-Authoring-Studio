@@ -149,6 +149,7 @@
 
 .character-editor {
     overflow: hidden;
+    container-type: inline-size;
 }
 
 .character-editor-header {
@@ -177,6 +178,13 @@
 }
 
 .character-editor-header .secondary-button {
+    flex-shrink: 0;
+}
+
+.character-editor-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
     flex-shrink: 0;
 }
 
@@ -318,6 +326,42 @@
     text-align: center;
 }
 
+.character-portrait-frame {
+    position: relative;
+    width: 100%;
+    min-height: 190px;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.character-portrait-preview {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+
+/* Ensure the placeholder and preview correctly replace one another. */
+.character-portrait-placeholder[hidden],
+.character-portrait-preview[hidden] {
+    display: none !important;
+}
+
+
+.character-portrait-message {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+}
+
+.character-portrait-message.error {
+    color: var(--danger-color, #c94b4b);
+}
+
 .character-portrait-section .secondary-button {
     width: 100%;
 }
@@ -397,27 +441,8 @@
     outline-offset: var(--spacing-xs);
 }
 
+
 @media (max-width: 1100px) {
-    .character-workspace {
-        grid-template-columns: minmax(200px, 230px) minmax(0, 1fr);
-        gap: var(--spacing-md);
-    }
-
-    .character-overview-layout {
-        grid-template-columns: minmax(120px, 150px) minmax(0, 1fr);
-        gap: var(--spacing-lg);
-    }
-
-    .character-portrait-placeholder {
-        min-height: 160px;
-    }
-
-    .character-tab-content {
-        padding: var(--spacing-lg);
-    }
-}
-
-@media (max-width: 800px) {
     .character-workspace {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -439,6 +464,51 @@
     .character-editor {
         width: 100%;
     }
+
+    .character-editor-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .character-editor-identity {
+        flex: 1 1 100%;
+    }
+
+    .character-editor-identity h3 {
+        font-size: clamp(1.1rem, 2.2vw, var(--font-size-xl));
+        overflow-wrap: anywhere;
+    }
+
+    .character-editor-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        flex-shrink: 1;
+    }
+
+    .character-overview-layout {
+        grid-template-columns: minmax(120px, 150px) minmax(0, 1fr);
+        gap: var(--spacing-lg);
+    }
+
+    .character-tab-content {
+        padding: var(--spacing-lg);
+    }
+}
+
+
+@media (max-width: 800px) {
+    .character-overview-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .character-portrait-section {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .character-portrait-placeholder {
+        min-height: 200px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -459,6 +529,11 @@
         align-items: flex-start;
         flex-direction: column;
         padding: var(--spacing-lg);
+    }
+
+    .character-editor-actions {
+        width: 100%;
+        flex-wrap: wrap;
     }
 
     .character-profile-status {
@@ -504,9 +579,34 @@
     }
 }
 
-/* This reduces animation movement for users taht have lessened motion settings */
+/* This reduces animation movement for users that have lessened motion settings */
 @media (prefers-reduced-motion: reduce) {
     .character-list-entry, .character-tab {
         transition: none;
+    }
+}
+
+/* A quick fix to editor header in tablet view,
+this was suggested by ChatGPT because the issue was persistent */
+@container (max-width: 760px) {
+    .character-editor-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .character-editor-identity {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .character-editor-identity h3 {
+        font-size: clamp(1.1rem, 2.2vw, var(--font-size-xl));
+        overflow-wrap: anywhere;
+    }
+
+    .character-editor-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        flex-shrink: 1;
     }
 }
