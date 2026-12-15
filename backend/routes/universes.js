@@ -12,6 +12,7 @@ const path = require("path");
 const crypto = require("crypto");
 const uploadUniverseCover = require("../middleware/universe-cover-upload");
 const Character = require("../models/character");
+const WorldArchiveEntry = require("../models/world-archive-entry");
 const router = express.Router();
 
 // Store Universe cover images outside the public frontend directory.
@@ -24,6 +25,12 @@ const universeCoverDirectory = path.join(
 const characterPortraitDirectory = path.join(
     __dirname,
     "../uploads/character-portraits"
+);
+
+// Store World Archive entry images outside the public frontend directory.
+const worldArchiveImageDirectory = path.join(
+    __dirname,
+    "../uploads/world-archive-images"
 );
 
 // Handle Multer errors for cover-image uploads.
@@ -393,6 +400,7 @@ router.delete(
             let deletionCompleted = false;
             let coverFilenameToDelete = null;
             let characterPortraitFilenamesToDelete = [];
+            let worldArchiveImageFilenamesToDelete = [];
 
             await session.withTransaction(async () => {
                 // Verify that the Universe belongs to the authenticated user.
@@ -417,6 +425,17 @@ router.delete(
 
                 characterPortraitFilenamesToDelete = characters
                     .map(character => character.profileImage?.filename)
+                    .filter(Boolean);
+
+                    // Collect World Archive image filenames before deleting child records.
+                const worldArchiveEntries = await WorldArchiveEntry.find({
+                    universe: universe._id
+                })
+                    .select("image.filename")
+                    .session(session);
+
+                worldArchiveImageFilenamesToDelete = worldArchiveEntries
+                    .map(entry => entry.image?.filename)
                     .filter(Boolean);
 
                 // Delete every registered child record belonging to this Universe.
@@ -469,6 +488,23 @@ router.delete(
                     if (error.code !== "ENOENT") {
                         console.error(
                             "Failed to remove deleted Universe Character portrait:",
+                            error.message
+                        );
+                    }
+                });
+            }
+
+            // Remove World Archive images only after the database transaction succeeds.
+            for (const filename of worldArchiveImageFilenamesToDelete) {
+                const imagePath = path.join(
+                    worldArchiveImageDirectory,
+                    path.basename(filename)
+                );
+
+                await fs.unlink(imagePath).catch((error) => {
+                    if (error.code !== "ENOENT") {
+                        console.error(
+                            "Failed to remove deleted Universe World Archive image:",
                             error.message
                         );
                     }
