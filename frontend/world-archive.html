@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Organise locations, cultures, organisations and lore in your fictional universe.">
+    <meta name="description" content="Organise locations, factions, cultures, lore and objects in your fictional universe.">
     <title>World Archive | Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/world-archive.css">
+    <script src="js/world-archive.js" defer></script>
 </head>
+
 <body>
     <div class="app-container">
-        <!-- STATIC content for testing purposes only -->
         <div class="app-screen world-archive-screen" id="worldArchiveScreen">
-
+            <!-- Main application header -->
             <header class="app-header">
                 <div class="brand-container">
                     <div class="brand-emblem" aria-hidden="true">
                         <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
                     </div>
+
                     <div class="brand-text">
                         <h1>Creative Authoring Studio</h1>
                     </div>
@@ -32,6 +34,7 @@
 
             <div class="app-shell">
 
+                <!-- Universe sidebar -->
                 <aside class="universe-sidebar" aria-label="Universe navigation">
 
                     <div class="universe-information">
@@ -45,7 +48,8 @@
 
                     <nav class="universe-navigation" aria-label="Universe modules">
                         <p class="sidebar-label">Workspace</p>
-
+                        <!-- Thanks to JavaScript, these links automatically load Universe IDs -->
+                        <!-- This ensures smooth navigation between functions in the same project -->
                         <a href="chosen-universe.html" class="sidebar-link">
                             Universe Home
                         </a>
@@ -75,133 +79,154 @@
 
                 </aside>
 
+                <!-- Main World Archive workspace -->
                 <main class="main-content">
 
                     <section class="world-archive" aria-labelledby="world-archive-title">
 
+                        <!-- World Archive page heading -->
                         <header class="world-archive-header">
                             <div>
                                 <p class="sidebar-label">Worldbuilding</p>
-                                <h2 id="world-archive-title">World Archive</h2>
+
+                                <h2 id="world-archive-title">
+                                    World Archive
+                                </h2>
+
                                 <p>
-                                    Build and organise the places, people,
-                                    history and lore of your universe.
+                                    Build and organise the places, factions,
+                                    cultures, history and objects of your universe.
                                 </p>
                             </div>
 
-                            <button type="button" class="primary-button">
+                            <button type="button" class="primary-button" id="archive-new-entry-button">
                                 + New Entry
                             </button>
                         </header>
 
                         <div class="archive-workspace">
 
+                            <!-- Left panel: Entry browser -->
+                            <!-- Shows the data from MongoDB as small widgets -->
                             <aside class="archive-browser" aria-labelledby="archive-browser-title">
 
                                 <div class="archive-browser-header">
-                                    <h3 id="archive-browser-title">Archive Entries</h3>
-                                    <span class="archive-entry-count">8</span>
+                                    <h3 id="archive-browser-title">
+                                        Archive Entries
+                                    </h3>
+
+                                    <span class="archive-entry-count" id="archive-entry-count" aria-label="Total entries">
+                                        0
+                                    </span>
                                 </div>
 
+                                <!-- Entry search letting users look for data by entry name -->
                                 <div class="archive-search">
                                     <label class="visually-hidden" for="archive-search-input">
                                         Search archive entries
                                     </label>
 
                                     <input type="search" id="archive-search-input" class="form-input"
-                                    placeholder="Search entries...">
+                                    placeholder="Search entries..." autocomplete="off">
                                 </div>
 
+                                <!-- Category filter -->
+                                <!-- There are five categories, users can filter entries by their respective categories-->
                                 <div class="archive-category-filter">
                                     <label class="visually-hidden" for="archive-category-filter">
                                         Filter by category
                                     </label>
 
                                     <select id="archive-category-filter" class="form-input">
-                                        <option value="all">All categories</option>
-                                        <option value="locations">Locations / Regions</option>
-                                        <option value="settlements">Cities / Settlements</option>
-                                        <option value="cultures">Cultures / Societies</option>
-                                        <option value="organisations">Organisations / Factions</option>
-                                        <option value="history">Historical Information</option>
-                                        <option value="lore">General Lore</option>
+
+                                        <option value="all">
+                                            All categories
+                                        </option>
+
+                                        <option value="Locations">
+                                            Locations
+                                        </option>
+
+                                        <option value="Factions">
+                                            Factions
+                                        </option>
+
+                                        <option value="Cultures">
+                                            Cultures
+                                        </option>
+
+                                        <option value="Lore &amp; History">
+                                            Lore &amp; History
+                                        </option>
+
+                                        <option value="Objects">
+                                            Objects
+                                        </option>
+
                                     </select>
                                 </div>
 
-                                <div class="archive-entry-list" aria-label="Archive entry list">
-
-                                    <button type="button" class="archive-entry active" aria-current="true">
-                                        <span class="archive-entry-title">The Glass Coast</span>
-                                        <span class="archive-entry-category">Location / Region</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">Veyrholm</span>
-                                        <span class="archive-entry-category">City / Settlement</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">The Tidebound</span>
-                                        <span class="archive-entry-category">Culture / Society</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">The Lantern Guild</span>
-                                        <span class="archive-entry-category">Organisation / Faction</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">The Sundering</span>
-                                        <span class="archive-entry-category">Historical Information</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">The Old Compass</span>
-                                        <span class="archive-entry-category">General Lore</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">Ashen Reach</span>
-                                        <span class="archive-entry-category">Location / Region</span>
-                                    </button>
-
-                                    <button type="button" class="archive-entry">
-                                        <span class="archive-entry-title">The Northern Accord</span>
-                                        <span class="archive-entry-category">Organisation / Faction</span>
-                                    </button>
-
+                                <!-- Entries are dynamically rendered here -->
+                                <!-- Will show as a list of widgets, otherwise shows an empty state-->
+                                <div class="archive-entry-list" id="archive-entry-list"
+                                aria-label="Archive entry list" aria-live="polite">
                                 </div>
 
-                                <p class="archive-browser-footer">
-                                    Showing 8 of 8 entries
+                                <p class="arch id="archive-browser-footer">
+                                    Loading entries...
                                 </p>
 
                             </aside>
 
-                            <section class="archive-editor" aria-labelledby="archive-editor-title">
+                            <!-- Right panel: Entry editor -->
+                            <!-- This is the main workspace to enter information -->
+                            <section class="archive-editor" aria-label="World Archive entry editor">
 
-                                <header class="archive-editor-header">
+                                <!-- Editor heading -->
+                                <header class="archive-editor-header" id="archive-editor-header" hidden>
+
                                     <div>
-                                        <h3 id="archive-editor-title">The Glass Coast</h3>
-                                        <p>Last edited today</p>
-                                    </div>
+                                        <h3 id="archive-editor-title">
+                                            Entry Title
+                                        </h3>
 
-                                    <button type="button" class="secondary-button">
+                                        <p id="archive-editor-subtitle">
+                                            Entry information
+                                        </p>
+                                    </div>
+                                    <!-- A warning is displayed when a user wants to delete something -->
+                                    <button type="button" class="secondary-button"
+                                    id="archive-delete-entry-button" hidden>
                                         Delete Entry
                                     </button>
+
                                 </header>
 
-                                <div class="archive-editor-content">
+                                <!-- Empty state shown before an entry is selected -->
+                                <div class="archive-empty-state" id="archive-empty-state">
+                                    Select an entry from the browser or choose
+                                    New Entry to begin building your World Archive.
+                                </div>
 
+                                <!-- Editor content -->
+                                <div class="archive-editor-content" id="archive-editor-content" hidden>
+
+                                    <!-- Editor status and feedback -->
+                                    <p class="archive-editor-status" id="archive-editor-status"
+                                    role="status" aria-live="polite">
+                                    </p>
+
+                                    <!-- Entry title and category -->
                                     <div class="archive-entry-fields">
 
                                         <div class="form-group">
                                             <label class="form-label" for="archive-entry-title">
-                                                Entry title *
+                                                Entry Title *
                                             </label>
 
-                                            <input type="text" id="archive-entry-title" class="form-input"
-                                            value="The Glass Coast" required>
+                                            <input type="text" id="archive-entry-title"
+                                            class="form-input" placeholder="Enter an entry title..."
+                                            maxlength="150" required>
                                         </div>
 
                                         <div class="form-group">
@@ -210,76 +235,137 @@
                                             </label>
 
                                             <select id="archive-entry-category" class="form-input" required>
-                                                <option value="locations" selected>
-                                                    Locations / Geographical Regions
+                                                <!-- It is required that a category is selected -->
+                                                <!-- This is for entry filtering as well -->
+                                                <option value="" selected disabled>
+                                                    Select a category
                                                 </option>
-                                                <option value="settlements">
-                                                    Cities / Kingdoms / Settlements
+
+                                                <option value="Locations">
+                                                    Locations
                                                 </option>
-                                                <option value="cultures">
-                                                    Cultures / Societies
+
+                                                <option value="Factions">
+                                                    Factions
                                                 </option>
-                                                <option value="organisations">
-                                                    Organisations / Factions
+
+                                                <option value="Cultures">
+                                                    Cultures
                                                 </option>
-                                                <option value="history">
-                                                    Historical Information
+
+                                                <option value="Lore &amp; History">
+                                                    Lore &amp; History
                                                 </option>
-                                                <option value="lore">
-                                                    General Lore / Miscellaneous Notes
+
+                                                <option value="Objects">
+                                                    Objects
                                                 </option>
+
                                             </select>
                                         </div>
 
                                     </div>
 
-                                    <div class="archive-image-section">
+                                    <!-- Optional entry image -->
+                                    <!-- It's not needed to fill this, but it's allowed through File API -->
+                                    <!-- This is inaccessible when first making a new entry -->
+                                    <section class="archive-image-section" aria-labelledby="archive-image-heading">
+
                                         <div class="archive-image-heading">
-                                            <h4>Entry Image</h4>
+                                            <h4 id="archive-image-heading">
+                                                Entry Image
+                                            </h4>
+
                                             <span>Optional</span>
                                         </div>
 
-                                        <div class="archive-image-placeholder" role="img"
-                                        aria-label="Placeholder for an archive entry image">
-                                            <span>Image Preview</span>
+                                        <div class="archive-image-display" id="archive-image-display">
+
+                                            <div class="archive-image-placeholder" id="archive-image-placeholder">
+                                                <!-- Empty placeholder state -->
+                                                <span>No image selected</span>
+                                            </div>
+                                            <!-- Image is loaded here when one is selected -->
+                                            <img id="archive-image-preview" class="archive-image-preview"
+                                            alt="World Archive entry image preview" hidden>
+
                                         </div>
 
-                                        <button type="button" class="secondary-button">
-                                            Upload Image
-                                        </button>
-                                    </div>
+                                        <input type="file" id="archive-image-input"
+                                        accept="image/png,image/jpeg,image/webp" hidden>
 
-                                    <div class="archive-description-section">
-                                        <div class="archive-description-heading">
-                                            <label class="form-label" for="archive-entry-description">
-                                                Description
-                                            </label>
+                                        <div class="archive-image-actions">
 
-                                            <span>Plain text</span>
-                                        </div>
-
-                                        <textarea id="archive-entry-description" class="form-input" rows="12"
-                                        placeholder="Describe this entry...">This is a test paragraph. Hi hello hey</textarea>
-                                    </div>
-
-                                    <div class="archive-editor-actions">
-                                        <div class="archive-utility-actions">
-                                            <button type="button" class="secondary-button">
-                                                Import .txt
+                                            <button type="button" class="secondary-button"
+                                            id="archive-choose-image-button">
+                                                Choose Image
                                             </button>
 
-                                            <button type="button" class="secondary-button">
+                                            <button type="button" class="primary-button"
+                                            id="archive-save-image-button" hidden disabled>
+                                                Save Image
+                                            </button>
+
+                                            <button type="button" class="secondary-button"
+                                            id="archive-remove-image-button" hidden disabled>
+                                                Remove Image
+                                            </button>
+
+                                        </div>
+
+                                        <p class="archive-image-message" id="archive-image-message"
+                                        role="status" aria-live="polite">
+                                            PNG, JPG, JPEG or WebP. Maximum file size: 5 MB.
+                                        </p>
+
+                                    </section>
+
+                                    <!-- Entry description -->
+                                    <section class="archive-description-section" aria-labelledby="archive-description-heading">
+
+                                        <div class="archive-description-heading">
+                                            <label class="form-label" id="archive-description-heading"
+                                            for="archive-entry-description">
+                                                Description
+                                            </label>
+                                        </div>
+                                        <!-- This is where data is actually inputted and reflected in MongoDB -->
+                                        <textarea id="archive-entry-description" class="form-input"
+                                        rows="12" placeholder="Describe this entry...">
+                                        </textarea>
+
+                                    </section>
+
+                                    <!-- Editor actions -->
+                                    <div class="archive-editor-actions">
+
+                                        <div class="archive-utility-actions">
+                                            <!-- Users can import .txt files for quick descriptions -->
+                                            <input type="file" id="archive-import-input"
+                                            accept=".txt,text/plain" hidden>
+
+                                            <button type="button" class="secondary-button" id="archive-import-button">
+                                                Import .txt
+                                            </button>
+                                            <!-- Users can also copy all content in the entry -->
+                                            <!-- This is provided by Clipboard API -->
+                                            <button type="button" class="secondary-button"
+                                            id="archive-copy-title-button" disabled>
                                                 Copy Title
                                             </button>
 
-                                            <button type="button" class="secondary-button">
+                                            <button type="button" class="secondary-button"
+                                            id="archive-copy-description-button" disabled>
                                                 Copy Description
                                             </button>
+
                                         </div>
 
-                                        <button type="button" class="primary-button">
+                                        <button type="button" class="primary-button"
+                                        id="archive-save-entry-button" disabled>
                                             Save Entry
                                         </button>
+
                                     </div>
 
                                 </div>
@@ -299,7 +385,6 @@
             </footer>
 
         </div>
-
     </div>
 </body>
 </html>
