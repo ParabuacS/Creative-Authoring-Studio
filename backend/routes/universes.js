@@ -1,5 +1,5 @@
 /* This file defines the backend route for Universe information
-in MongoDB, and will communicae with frontend/js/chosen-universe.js, as well as 
+in MongoDB, and will communicate with frontend/js/chosen-universe.js, as well as 
 backend/models/universe.js to dynamically load the data */
 const express = require("express");
 const Universe = require("../models/universe");
@@ -820,6 +820,10 @@ router.get(
 );
 
 // Create a new Universe belonging to the authenticated user.
+
+// Create a new Universe and its three initial Acts.
+
+// Create a new Universe belonging to the authenticated user.
 router.post(
     "/",
     requireAuthentication,
@@ -828,6 +832,7 @@ router.post(
         try {
             const body = request.body || {};
 
+            // Validate the request body.
             if (
                 typeof body !== "object" ||
                 Array.isArray(body)
@@ -840,7 +845,7 @@ router.post(
 
             const { title, description, category, status } = body;
 
-            // Validate the required title.
+            // Validate Universe title.
             if (
                 typeof title !== "string" ||
                 title.trim().length === 0
@@ -851,7 +856,7 @@ router.post(
                 });
             }
 
-            // Validate the required description.
+            // Validate Universe description.
             if (
                 typeof description !== "string" ||
                 description.trim().length === 0
@@ -862,7 +867,7 @@ router.post(
                 });
             }
 
-            // Validate the optional category.
+            // Validate optional category.
             if (
                 category !== undefined &&
                 typeof category !== "string"
@@ -873,7 +878,7 @@ router.post(
                 });
             }
 
-            // Validate the optional status.
+            // Validate Universe status.
             const allowedStatuses = [
                 "planning",
                 "drafting",
@@ -891,8 +896,8 @@ router.post(
                 });
             }
 
-            // Create the Universe using the authenticated user's ID.
-            // Never accept an owner ID supplied by the frontend.
+            // Create the Universe directly.
+            // No Act records or additional transaction are required.
             const universe = await Universe.create({
                 owner: request.user._id,
                 title: title.trim(),
