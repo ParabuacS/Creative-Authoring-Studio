@@ -7,7 +7,7 @@ const allowedMimeTypes = new Set([
     "image/webp"
 ]);
 
-// Configure Multer for World Archive image uploads.
+// Configure Multer to restrict file types and file size for images
 const uploadWorldArchiveImage = multer({
     storage: multer.memoryStorage(),
 

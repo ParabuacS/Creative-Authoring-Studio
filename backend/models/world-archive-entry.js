@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const {
     WORLD_ARCHIVE_CATEGORIES
