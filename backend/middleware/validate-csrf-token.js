@@ -1,7 +1,11 @@
+/* A CSRF (Cross-Site Request Forgery) token is the main form of security for the web app,
+allowing users to verify an ongoing session on their browser that
+lets them access data in the web app. Without one, users can't use
+the web app at all, they'll be blocked by the middleware */
 
 const crypto = require("crypto");
 
-// Validate the CSRF token supplied with a state-changing request.
+// Validating the CSRF token given to the user
 function validateCsrfToken(request, response, next) {
     const sessionToken = request.session?.csrfToken;
     const requestToken = request.get("X-CSRF-Token");

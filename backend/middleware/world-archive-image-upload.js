@@ -1,13 +1,12 @@
 const multer = require("multer");
 
-// Accepted image MIME types.
+// Same principles as universe-cover-upload.js
 const allowedMimeTypes = new Set([
     "image/png",
     "image/jpeg",
     "image/webp"
 ]);
 
-// Configure Multer to restrict file types and file size for images
 const uploadWorldArchiveImage = multer({
     storage: multer.memoryStorage(),
 

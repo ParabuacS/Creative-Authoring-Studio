@@ -1,5 +1,4 @@
-// Shared Character Studio options used across all Universes.
-
+// Shared Character Studio options
 const STORY_ROLES = [
     "Protagonist",
     "Antagonist",

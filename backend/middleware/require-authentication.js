@@ -1,9 +1,9 @@
-
 /* This makes sure the website is secure, and the content is inaccessible
 UNLESS a user account is logged in. */
 const User = require("../models/user");
 
-// Clear the session cookie when the session no longer belongs to an existing account.
+// A session is defined every time someone logs into an account
+// When the sesion stops, this runs to make sure people can't access data again
 function clearInvalidSession(request, response, callback) {
     request.session.destroy((error) => {
         if (error) {
@@ -20,7 +20,7 @@ function clearInvalidSession(request, response, callback) {
     });
 }
 
-// Verify the current session and attach the authenticated user to the request.
+// Verifying the session and user account used for that session
 async function verifyAuthentication(request, response, next, redirectToLogin) {
     try {
         const userId = request.session.userId;
@@ -70,12 +70,12 @@ async function verifyAuthentication(request, response, next, redirectToLogin) {
     }
 }
 
-// Authentication middleware for API endpoints.
+// Adding the security middleware for endpoints
 function requireAuthentication(request, response, next) {
     return verifyAuthentication(request, response, next, false);
 }
 
-// Authentication middleware for protected HTML pages.
+// Adding security for other web pages that can be searched via URL manual typing
 function requirePageAuthentication(request, response, next) {
     return verifyAuthentication(request, response, next, true);
 }
