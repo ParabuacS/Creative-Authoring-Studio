@@ -1,18 +1,18 @@
+// Character model for Character Studio
 const mongoose = require("mongoose");
-const { STORY_ROLES } = require("../config/character-options");
+const { STORY_ROLES } = require("../config/character-options"); // Grabs the assigned Character options from the config directory
 
-// Define the structure and validation rules for Character records.
+// Defining the rules for a character to be created and exist
 const characterSchema = new mongoose.Schema(
     {
-        // The parent Universe this character belongs to
-        // This field also supports the existing universe deletion
-        // If a universe is deleted, all children will disappear too
+        // All characters belong to a specific Universe ID
         universe: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Universe",
             required: [true, "A Character must belong to a Universe."]
         },
-
+        // Below are all the fields a character needs information for
+        // Note that some of them are optional, but some like name and age are required
         name: {
             type: String,
             required: [true, "Character name is required."],
@@ -156,12 +156,10 @@ const characterSchema = new mongoose.Schema(
     }
 );
 
-// Support efficient retrieval of Characters within a Universe.
 characterSchema.index({
     universe: 1
 });
 
-// Create the Character model.
 const Character = mongoose.model("Character", characterSchema);
 
 module.exports = Character;

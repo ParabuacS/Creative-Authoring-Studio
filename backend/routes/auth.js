@@ -9,7 +9,8 @@ const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 const router = express.Router();
 
-// Generate a CSRF token and associate it with the visitor's session.
+// Generates a CSRF token and associate it with the visitor's session
+// One token per session
 router.get("/csrf-token", (request, response) => {
     const csrfToken = crypto.randomBytes(32).toString("hex");
 
@@ -41,7 +42,7 @@ function validateRegistrationInput(username, password) {
     return null;
 }
 
-// Regenerate the session ID and establish the authenticated user session.
+// Regenerate the session ID and establish the authenticated user session
 function createAuthenticatedSession(request, userId) {
     return new Promise((resolve, reject) => {
         request.session.regenerate((regenerateError) => {
@@ -62,7 +63,7 @@ function createAuthenticatedSession(request, userId) {
     });
 }
 
-// Register a new user account and automatically establish an authenticated session.
+// When registering a new account, immediately generate a CSRF token and begin a session
 router.post("/register", validateCsrfToken, async (request, response) => {
     try {
         const { username, password } = request.body;
@@ -126,7 +127,7 @@ router.post("/register", validateCsrfToken, async (request, response) => {
 });
 
 
-// Authenticate an existing user and establish a new authenticated session.
+// When logging in successfully, generate a CSRF token
 router.post("/login", validateCsrfToken, async (request, response) => {
     try {
         const { username, password } = request.body || {};
@@ -188,7 +189,7 @@ router.post("/login", validateCsrfToken, async (request, response) => {
     }
 });
 
-// Return the account details associated with the current authenticated session.
+// Return the account details associated with the current authenticated session
 router.get("/me", requireAuthentication, (request, response) => {
     response.status(200).json({
         status: "success",
@@ -200,7 +201,7 @@ router.get("/me", requireAuthentication, (request, response) => {
 });
 
 
-// Destroy the authenticated session and clear its browser cookie.
+// When logging out, delete the token and end the session
 router.post("/logout", validateCsrfToken, (request, response) => {
     request.session.destroy((error) => {
         if (error) {

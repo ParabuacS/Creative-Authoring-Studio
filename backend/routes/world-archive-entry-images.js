@@ -1,25 +1,25 @@
+// A route for World Archive images
 const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
-
+// All needed data
 const Universe = require("../models/universe");
 const WorldArchiveEntry = require("../models/world-archive-entry");
-
+// Security data
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 const uploadWorldArchiveImage = require("../middleware/world-archive-image-upload");
 
 const router = express.Router();
 
-// Store World Archive images outside the public frontend directory.
 const worldArchiveImageDirectory = path.join(
     __dirname,
     "../uploads/world-archive-images"
 );
 
-// Handle Multer errors for World Archive image uploads.
+// Handling Multer errors
 function handleWorldArchiveImageUpload(request, response, next) {
     uploadWorldArchiveImage.single("image")(
         request,
@@ -45,7 +45,7 @@ function handleWorldArchiveImageUpload(request, response, next) {
     );
 }
 
-// Check the actual file signature rather than trusting its MIME type.
+// Double checking if the submitted file follows the rules
 function getVerifiedImageType(buffer) {
     if (
         buffer.length >= 8 &&
@@ -88,7 +88,6 @@ function getVerifiedImageType(buffer) {
     return null;
 }
 
-// Build a safe path from a server-generated filename.
 function getWorldArchiveImagePath(filename) {
     return path.join(
         worldArchiveImageDirectory,
@@ -96,7 +95,7 @@ function getWorldArchiveImagePath(filename) {
     );
 }
 
-// Upload or replace a World Archive entry image.
+// Upload or replace an entry image
 router.put(
     "/:universeId/world-archive/:entryId/image",
     requireAuthentication,
@@ -149,7 +148,6 @@ router.put(
                 });
             }
 
-            // Verify the actual image format.
             const verifiedImage = getVerifiedImageType(
                 request.file.buffer
             );
@@ -168,7 +166,6 @@ router.put(
                 recursive: true
             });
 
-            // Generate a server-controlled filename.
             const filename =
                 `${crypto.randomUUID()}${verifiedImage.extension}`;
 
@@ -182,7 +179,7 @@ router.put(
 
             const previousFilename = entry.image?.filename;
 
-            // Update MongoDB with metadata only.
+            // Updates the metadata in MongoDB
             entry.image = {
                 filename,
                 originalName: path.basename(request.file.originalname),
@@ -194,13 +191,12 @@ router.put(
             try {
                 await entry.save();
             } catch (error) {
-                // Remove the new file if saving its metadata fails.
+                // Removes the new image if metadata upload fails
                 await fs.unlink(newFilePath).catch(() => {});
                 newFilePath = null;
                 throw error;
             }
 
-            // Remove the previous image only after the new one is saved.
             if (previousFilename) {
                 await fs.unlink(
                     getWorldArchiveImagePath(previousFilename)
@@ -239,7 +235,7 @@ router.put(
     }
 );
 
-// Retrieve a saved World Archive entry image.
+// Grabbing an existing entry image and display it
 router.get(
     "/:universeId/world-archive/:entryId/image",
     requireAuthentication,
@@ -308,7 +304,7 @@ router.get(
     }
 );
 
-// Remove a saved World Archive entry image.
+// Deleting an image
 router.delete(
     "/:universeId/world-archive/:entryId/image",
     requireAuthentication,
@@ -360,7 +356,7 @@ router.delete(
                 });
             }
 
-            // Clear the metadata first.
+            // Clearing the metadata first
             entry.image = {
                 filename: null,
                 originalName: null,
@@ -371,7 +367,7 @@ router.delete(
 
             await entry.save();
 
-            // Delete the file only after the metadata update succeeds.
+            // Deletes the image after metadata is dealt with
             await fs.unlink(
                 getWorldArchiveImagePath(previousFilename)
             ).catch((error) => {

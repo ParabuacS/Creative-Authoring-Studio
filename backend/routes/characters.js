@@ -1,10 +1,12 @@
+// Main route for Character Studio
 const express = require("express");
 const mongoose = require("mongoose");
-
+// All data required for this route
 const Universe = require("../models/universe");
 const Character = require("../models/character");
 const { STORY_ROLES } = require("../config/character-options");
-
+const TimelineSourcePlacement = require("../models/timeline-source-placement");
+// Security data
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 const fs = require("fs/promises");
@@ -413,7 +415,6 @@ router.patch(
 );
 
 // Deleting character information in the correct universe for the correct user
-// Delete Character information and its associated portrait file.
 router.delete(
     "/:universeId/characters/:characterId",
     requireAuthentication,
@@ -456,12 +457,26 @@ router.delete(
             const portraitFilename =
                 character.profileImage?.filename;
 
-            await Character.deleteOne({
-                _id: character._id,
-                universe: universe._id
-            });
+            const session = await mongoose.startSession();
 
-            // Remove the portrait after the Character record is deleted.
+            try {
+                await session.withTransaction(async () => {
+                    await Character.deleteOne({
+                        _id: character._id,
+                        universe: universe._id
+                    }).session(session);
+
+                    await TimelineSourcePlacement.deleteMany({
+                        universe: universe._id,
+                        sourceType: "Character",
+                        sourceId: character._id
+                    }).session(session);
+                });
+            } finally {
+                await session.endSession();
+            }
+
+            // Remove the character image during data deletion
             if (portraitFilename) {
                 const portraitPath = path.join(
                     characterPortraitDirectory,

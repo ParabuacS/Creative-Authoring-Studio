@@ -1,15 +1,15 @@
-
 const mongoose = require("mongoose");
 
-// Define the structure and validation rules for Universe records.
+// Defining the rules for a universe
 const universeSchema = new mongoose.Schema(
     {
+        // All universes belong to a user account
         owner: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: [true, "A Universe must belong to a user account."]
         },
-
+        // Below are all the required fields of info for a universe to exist
         coverImage: {
             filename: {
                 type: String,
@@ -80,12 +80,10 @@ const universeSchema = new mongoose.Schema(
     }
 );
 
-// Index Universe records by owner to support account-specific retrieval.
 universeSchema.index({
     owner: 1
 });
 
-// Create the Universe model using the universeSchema definition.
 const Universe = mongoose.model("Universe", universeSchema);
 
 module.exports = Universe;

@@ -1,30 +1,29 @@
+// The main route for World Archive information
 const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs/promises");
 const path = require("path");
-
+// All the data needed by the route
 const Universe = require("../models/universe");
 const WorldArchiveEntry = require("../models/world-archive-entry");
-
+const TimelineSourcePlacement = require("../models/timeline-source-placement");
+// Security data
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 
 const router = express.Router();
 
-// Store World Archive images outside the public frontend directory.
 const worldArchiveImageDirectory = path.join(
     __dirname,
     "../uploads/world-archive-images"
 );
 
-// Only these fields can be created or updated through this router.
 const allowedFields = [
     "title",
     "category",
     "description"
 ];
 
-// Validate and prepare submitted entry fields.
 function getAllowedUpdates(body) {
     if (
         !body ||
@@ -71,7 +70,7 @@ function getAllowedUpdates(body) {
     return { updates };
 }
 
-// Handle validation errors consistently.
+// Error handling
 function sendValidationError(response, error) {
     if (error.name === "ValidationError") {
         return response.status(400).json({
@@ -88,7 +87,7 @@ function sendValidationError(response, error) {
     });
 }
 
-// Confirm that the requested Universe belongs to the authenticated user.
+// Confirming the Universe ID belongs to the correct user
 async function findOwnedUniverse(universeId, userId) {
     return Universe.findOne({
         _id: universeId,
@@ -96,7 +95,7 @@ async function findOwnedUniverse(universeId, userId) {
     });
 }
 
-// Build a safe path using a server-generated image filename.
+// Making a safe path for images to move to server side
 function getWorldArchiveImagePath(filename) {
     return path.join(
         worldArchiveImageDirectory,
@@ -104,7 +103,7 @@ function getWorldArchiveImagePath(filename) {
     );
 }
 
-// Create a World Archive entry.
+// Creating an entry
 router.post(
     "/:universeId/world-archive",
     requireAuthentication,
@@ -159,7 +158,7 @@ router.post(
     }
 );
 
-// Retrieve all World Archive entries in a Universe.
+// Grabbing all existing entries of a universe and showcasing them
 router.get(
     "/:universeId/world-archive",
     requireAuthentication,
@@ -201,7 +200,7 @@ router.get(
     }
 );
 
-// Retrieve one World Archive entry.
+// Grabbing one singular entry to show its data
 router.get(
     "/:universeId/world-archive/:entryId",
     requireAuthentication,
@@ -253,7 +252,7 @@ router.get(
     }
 );
 
-// Update a World Archive entry.
+// Updating an entry 
 router.patch(
     "/:universeId/world-archive/:entryId",
     requireAuthentication,
@@ -320,7 +319,7 @@ router.patch(
     }
 );
 
-// Delete a World Archive entry and its associated image file.
+// Deleting an entry, including its cover image
 router.delete(
     "/:universeId/world-archive/:entryId",
     requireAuthentication,
@@ -366,12 +365,25 @@ router.delete(
             const imageFilename =
                 worldArchiveEntry.image?.filename || null;
 
-            await WorldArchiveEntry.deleteOne({
-                _id: worldArchiveEntry._id,
-                universe: universe._id
-            });
+            const session = await mongoose.startSession();
 
-            // Remove the associated image after the database record is deleted.
+            try {
+                await session.withTransaction(async () => {
+                    await WorldArchiveEntry.deleteOne({
+                        _id: worldArchiveEntry._id,
+                        universe: universe._id
+                    }).session(session);
+
+                    await TimelineSourcePlacement.deleteMany({
+                        universe: universe._id,
+                        sourceType: "WorldArchiveEntry",
+                        sourceId: worldArchiveEntry._id
+                    }).session(session);
+                });
+            } finally {
+                await session.endSession();
+            }
+
             if (imageFilename) {
                 await fs.unlink(
                     getWorldArchiveImagePath(imageFilename)

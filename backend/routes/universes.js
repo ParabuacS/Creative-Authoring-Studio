@@ -15,25 +15,23 @@ const Character = require("../models/character");
 const WorldArchiveEntry = require("../models/world-archive-entry");
 const router = express.Router();
 
-// Store Universe cover images outside the public frontend directory.
+// The three constants below handle image uploads to a private directory
 const universeCoverDirectory = path.join(
     __dirname,
     "../uploads/universe-covers"
 );
 
-// Store Character portraits for specific character in a target Universe
 const characterPortraitDirectory = path.join(
     __dirname,
     "../uploads/character-portraits"
 );
 
-// Store World Archive entry images outside the public frontend directory.
 const worldArchiveImageDirectory = path.join(
     __dirname,
     "../uploads/world-archive-images"
 );
 
-// Handle Multer errors for cover-image uploads.
+// Handling Multer errors for images
 function handleUniverseCoverUpload(request, response, next) {
     uploadUniverseCover.single("coverImage")(
         request,
@@ -59,7 +57,7 @@ function handleUniverseCoverUpload(request, response, next) {
     );
 }
 
-// Check the actual file signature rather than trusting its MIME type.
+// Double checking if the submitted image meets all requirements
 function getVerifiedImageType(buffer) {
     if (
         buffer.length >= 8 &&
@@ -102,7 +100,7 @@ function getVerifiedImageType(buffer) {
     return null;
 }
 
-// Upload or replace a Universe cover image.
+// Upload or replace a universe image
 router.put(
     "/:id/cover-image",
     requireAuthentication,
@@ -140,7 +138,7 @@ router.put(
                 });
             }
 
-            // Verify the actual image format.
+            // Verifying if the image is JPEG, PNG, or WEBP
             const verifiedImage = getVerifiedImageType(
                 request.file.buffer
             );
@@ -159,7 +157,7 @@ router.put(
                 recursive: true
             });
 
-            // Generate a server-controlled filename.
+            // Generates a separate file name for the image on server side
             const filename =
                 `${crypto.randomUUID()}${verifiedImage.extension}`;
 
@@ -177,7 +175,7 @@ router.put(
             const previousFilename =
                 universe.coverImage?.filename;
 
-            // Update MongoDB with metadata only.
+            // Updating the metadata to MongoDB, not the actual image
             universe.coverImage = {
                 filename,
                 originalName: path.basename(request.file.originalname),
@@ -189,14 +187,13 @@ router.put(
             try {
                 await universe.save();
             } catch (error) {
-                // Do not leave the newly uploaded file behind
-                // if saving its metadata fails.
+                // This makes sure the file isn't left if metadata upload fails
                 await fs.unlink(newFilePath).catch(() => {});
                 newFilePath = null;
                 throw error;
             }
 
-            // Remove the previous image only after the new one is saved.
+            // Removing the old image once new one is uploaded safely
             if (previousFilename) {
                 const previousFilePath = path.join(
                     universeCoverDirectory,
@@ -238,7 +235,7 @@ router.put(
     }
 );
 
-// Retrieve a Universe cover image.
+// Grabbing an existing universe image and display it
 router.get(
     "/:id/cover-image",
     requireAuthentication,
@@ -295,7 +292,7 @@ router.get(
     }
 );
 
-// Remove a Universe cover image.
+// Deleting a cover image entirely
 router.delete(
     "/:id/cover-image",
     requireAuthentication,
@@ -333,7 +330,7 @@ router.delete(
                 });
             }
 
-            // Clear the metadata first.
+            // Deleting the metadata before handling the image
             universe.coverImage = {
                 filename: null,
                 originalName: null,
@@ -344,7 +341,7 @@ router.delete(
 
             await universe.save();
 
-            // Delete the file after the metadata update succeeds.
+            // Only delete the image after the metadata is dealt with
             const previousFilePath = path.join(
                 universeCoverDirectory,
                 previousFilename
@@ -374,8 +371,7 @@ router.delete(
     }
 );
 
-// Permanently delete a Universe and all its registered child records.
-
+// Delete an entire universe, INCLUDING all data from Character Studio, World Archive, Writing Workspace, and Timeline
 router.delete(
     "/:id",
     requireAuthentication,
@@ -386,7 +382,7 @@ router.delete(
         try {
             const { id } = request.params;
 
-            // Validate the supplied database ID.
+            // Validating the Universe ID
             if (!mongoose.isValidObjectId(id)) {
                 return response.status(400).json({
                     status: "error",
@@ -394,7 +390,7 @@ router.delete(
                 });
             }
 
-            // Start a MongoDB communication route.
+            // Starts talking to MongoDB to get all associated data with deletion
             session = await mongoose.startSession();
 
             let deletionCompleted = false;
@@ -403,7 +399,7 @@ router.delete(
             let worldArchiveImageFilenamesToDelete = [];
 
             await session.withTransaction(async () => {
-                // Verify that the Universe belongs to the authenticated user.
+                // Verifying that the Universe ID belongs to the correct user
                 const universe = await Universe.findOne({
                     _id: id,
                     owner: request.user._id
@@ -412,11 +408,9 @@ router.delete(
                 if (!universe) {
                     return;
                 }
-
-                // Remember the cover image filename before deleting the Universe.
+                // Collecting image file names for every function before deletion
                 coverFilenameToDelete = universe.coverImage?.filename || null;
 
-                // Collect Character portrait filenames before deleting child records.
                 const characters = await Character.find({
                     universe: universe._id
                     })
@@ -427,7 +421,6 @@ router.delete(
                     .map(character => character.profileImage?.filename)
                     .filter(Boolean);
 
-                    // Collect World Archive image filenames before deleting child records.
                 const worldArchiveEntries = await WorldArchiveEntry.find({
                     universe: universe._id
                 })
@@ -438,15 +431,14 @@ router.delete(
                     .map(entry => entry.image?.filename)
                     .filter(Boolean);
 
-                // Delete every registered child record belonging to this Universe.
-                // This includes all information from the four core functions of that Universe.
+                // Deletes all data from the four functions
                 for (const ChildModel of universeChildModels) {
                     await ChildModel.deleteMany({
                         universe: universe._id
                     }).session(session);
                 }
 
-                // Delete the parent Universe after its children.
+                // Deleting the universe itself
                 await Universe.deleteOne({
                     _id: universe._id,
                     owner: request.user._id
@@ -462,7 +454,7 @@ router.delete(
                 });
             }
 
-            // Remove the cover image only after the database transaction succeeds.
+            // Removing the images after successful universe deletion
             if (coverFilenameToDelete) {
                 const coverImagePath = path.join(
                     universeCoverDirectory,
@@ -476,8 +468,7 @@ router.delete(
                     );
                 });
             }
-
-            // Remove Character portraits only after the database transaction succeeds.
+            // Removing all images from the four functions after deletion
             for (const filename of characterPortraitFilenamesToDelete) {
                 const portraitPath = path.join(
                     characterPortraitDirectory,
@@ -494,7 +485,6 @@ router.delete(
                 });
             }
 
-            // Remove World Archive images only after the database transaction succeeds.
             for (const filename of worldArchiveImageFilenamesToDelete) {
                 const imagePath = path.join(
                     worldArchiveImageDirectory,
@@ -530,7 +520,7 @@ router.delete(
     }
 );
 
-// Update an existing Universe belonging to the authenticated user.
+// Updating an existing universe
 router.patch(
     "/:id",
     requireAuthentication,
@@ -540,7 +530,6 @@ router.patch(
             const { id } = request.params;
             const body = request.body || {};
 
-            // Validate the supplied database ID.
             if (!mongoose.isValidObjectId(id)) {
                 return response.status(400).json({
                     status: "error",
@@ -548,7 +537,6 @@ router.patch(
                 });
             }
 
-            // Ensure the request contains a valid object.
             if (
                 typeof body !== "object" ||
                 Array.isArray(body)
@@ -559,7 +547,6 @@ router.patch(
                 });
             }
 
-            // Only these fields may be edited in Chunk 4.4.
             const allowedFields = [
                 "title",
                 "description",
@@ -583,7 +570,6 @@ router.patch(
                 });
             }
 
-            // Validate and prepare the supplied changes.
             const updates = {};
 
             if (body.title !== undefined) {
@@ -642,7 +628,6 @@ router.patch(
                 updates.status = body.status;
             }
 
-            // Validate the pinned state.
             if (body.isPinned !== undefined) {
                 if (typeof body.isPinned !== "boolean") {
                     return response.status(400).json({
@@ -654,7 +639,6 @@ router.patch(
                 updates.isPinned = body.isPinned;
             }
 
-            // Validate the archived state.
             if (body.isArchived !== undefined) {
                 if (typeof body.isArchived !== "boolean") {
                     return response.status(400).json({
@@ -666,8 +650,7 @@ router.patch(
                 updates.isArchived = body.isArchived;
             }
 
-            // Find the Universe using both its ID and authenticated owner.
-            // This prevents users from editing another account's records.
+            // Makes sure that the Universe ID actually belongs to the correct user
             const universe = await Universe.findOne({
                 _id: id,
                 owner: request.user._id
@@ -680,7 +663,6 @@ router.patch(
                 });
             }
 
-            // Apply the permitted changes and save them to MongoDB.
             Object.assign(universe, updates);
 
             await universe.save();
@@ -719,7 +701,7 @@ router.patch(
 );
 
 
-// Retrieve one Universe belonging to the authenticated user.
+// Grabbing an existing universe to open it
 router.get(
     "/:id",
     requireAuthentication,
@@ -727,7 +709,6 @@ router.get(
         try {
             const { id } = request.params;
 
-            // Validate the supplied database ID.
             if (!mongoose.isValidObjectId(id)) {
                 return response.status(400).json({
                     status: "error",
@@ -735,7 +716,6 @@ router.get(
                 });
             }
 
-            // Find the Universe using both its ID and authenticated owner.
             const universe = await Universe.findOne({
                 _id: id,
                 owner: request.user._id
@@ -778,7 +758,7 @@ router.get(
     }
 );
 
-// Retrieve all Universes belonging to the authenticated user.
+// Grabbing EVERY universe belonging to one user account
 router.get(
     "/",
     requireAuthentication,
@@ -819,11 +799,7 @@ router.get(
     }
 );
 
-// Create a new Universe belonging to the authenticated user.
-
-// Create a new Universe and its three initial Acts.
-
-// Create a new Universe belonging to the authenticated user.
+// Creating a new Universe ID
 router.post(
     "/",
     requireAuthentication,
@@ -832,7 +808,6 @@ router.post(
         try {
             const body = request.body || {};
 
-            // Validate the request body.
             if (
                 typeof body !== "object" ||
                 Array.isArray(body)
@@ -845,7 +820,6 @@ router.post(
 
             const { title, description, category, status } = body;
 
-            // Validate Universe title.
             if (
                 typeof title !== "string" ||
                 title.trim().length === 0
@@ -856,7 +830,6 @@ router.post(
                 });
             }
 
-            // Validate Universe description.
             if (
                 typeof description !== "string" ||
                 description.trim().length === 0
@@ -867,7 +840,6 @@ router.post(
                 });
             }
 
-            // Validate optional category.
             if (
                 category !== undefined &&
                 typeof category !== "string"
@@ -878,7 +850,6 @@ router.post(
                 });
             }
 
-            // Validate Universe status.
             const allowedStatuses = [
                 "planning",
                 "drafting",
@@ -896,8 +867,6 @@ router.post(
                 });
             }
 
-            // Create the Universe directly.
-            // No Act records or additional transaction are required.
             const universe = await Universe.create({
                 owner: request.user._id,
                 title: title.trim(),

@@ -4,9 +4,10 @@ Note that this method of authenticating was recommended by ChatGPT
 to showcase some sense of cybersecurity in this project */
 const mongoose = require("mongoose");
 
-// Define the structure and validation rules for user accounts.
+// Defining the rules behind user accounts
 const userSchema = new mongoose.Schema(
     {
+        // All these rules are required for the username
         username: {
             type: String,
             required: [true, "Username is required."],
@@ -20,7 +21,7 @@ const userSchema = new mongoose.Schema(
                 "Username can only contain letters, numbers and underscores."
             ]
         },
-
+        // A password must be given and immediately hashed
         passwordHash: {
             type: String,
             required: [true, "Password hash is required."],
@@ -32,7 +33,6 @@ const userSchema = new mongoose.Schema(
     }
 );
 
-// Create the User model using the userSchema definition.
 const User = mongoose.model("User", userSchema);
 
 module.exports = User;

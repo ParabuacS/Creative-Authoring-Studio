@@ -1,11 +1,12 @@
-
+// The main routes file for Writing Workspace
 const express = require("express");
 const mongoose = require("mongoose");
-const sanitizeHtml = require("sanitize-html");
-
+const sanitizeHtml = require("sanitize-html"); // Grabs the sanitize-html package
+// Grabbing model data needed to run the route
 const Universe = require("../models/universe");
 const Chapter = require("../models/chapter");
-
+const TimelineSourcePlacement = require("../models/timeline-source-placement");
+// Security data
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 
@@ -16,7 +17,7 @@ const CHAPTER_STATUSES = [
     "In Progress",
     "Complete"
 ];
-
+// Content within the Writing Workspace is restricted using sanitize-html
 const ALLOWED_CONTENT_TAGS = [
     "p",
     "br",
@@ -30,12 +31,12 @@ const ALLOWED_CONTENT_TAGS = [
     "li"
 ];
 
-// Check whether an ID is a valid MongoDB ObjectId.
+// Validating correct ID for MongoDB
 function isValidId(id) {
     return mongoose.isValidObjectId(id);
 }
 
-// Find a Universe belonging to the authenticated user.
+// Finds the universe a user requests to open
 async function findOwnedUniverse(universeId, userId) {
     return Universe.findOne({
         _id: universeId,
@@ -43,7 +44,7 @@ async function findOwnedUniverse(universeId, userId) {
     });
 }
 
-// Remove unsupported HTML and attributes from manuscript content.
+// Restricting the HTML tags to what was defined earlier 
 function sanitiseChapterContent(content) {
     return sanitizeHtml(content, {
         allowedTags: ALLOWED_CONTENT_TAGS,
@@ -52,7 +53,7 @@ function sanitiseChapterContent(content) {
     });
 }
 
-// Calculate the word count from the manuscript HTML.
+// Calculate the word count from the manuscript HTML
 function calculateWordCount(content) {
     const plainText = sanitizeHtml(content || "", {
         allowedTags: [],
@@ -68,7 +69,7 @@ function calculateWordCount(content) {
     return trimmedText.split(/\s+/).length;
 }
 
-// Include a derived word count when returning a Chapter.
+// Include a derived word count when returning a Chapter
 function formatChapter(chapter) {
     const chapterData = chapter.toObject
         ? chapter.toObject()
@@ -80,7 +81,7 @@ function formatChapter(chapter) {
     };
 }
 
-// Send consistent API errors.
+// Throwing error messages to patch endpoints
 function sendApiError(response, error) {
     if (error.name === "ValidationError" || error.name === "CastError") {
         return response.status(400).json({
@@ -97,7 +98,8 @@ function sendApiError(response, error) {
     });
 }
 
-// GET all Chapters belonging to a Universe.
+// Beginning of CRUD
+// Gets all the chapters belonging to a specific Universe ID
 router.get(
     "/:universeId/chapters",
     requireAuthentication,
@@ -141,7 +143,7 @@ router.get(
     }
 );
 
-// POST create a Chapter in a Universe.
+// Creates a chapter within a Universe
 router.post(
     "/:universeId/chapters",
     requireAuthentication,
@@ -262,8 +264,7 @@ router.post(
     }
 );
 
-// PATCH reorder Chapters within a Universe.
-// The submitted IDs must represent every Chapter exactly once.
+// Reordering chapters via HTML Drag and Drop API
 router.patch(
     "/:universeId/chapters/reorder",
     requireAuthentication,
@@ -376,7 +377,7 @@ router.patch(
     }
 );
 
-// GET one Chapter.
+// Gets one specific chapter
 router.get(
     "/:universeId/chapters/:chapterId",
     requireAuthentication,
@@ -425,7 +426,7 @@ router.get(
     }
 );
 
-// PATCH update a Chapter.
+// Updating the content of an existing chapter
 router.patch(
     "/:universeId/chapters/:chapterId",
     requireAuthentication,
@@ -561,7 +562,7 @@ router.patch(
     }
 );
 
-// DELETE a Chapter.
+// Deletes a chapter entirely, reflect the data between MongoDB and the web page
 router.delete(
     "/:universeId/chapters/:chapterId",
     requireAuthentication,
@@ -601,13 +602,24 @@ router.delete(
                 });
             }
 
-            await Chapter.deleteOne({
-                _id: chapterId,
-                universe: universeId
-            });
+            const session = await mongoose.startSession();
 
-            // Timeline placement cleanup will be added when the
-            // Timeline model and its Chapter references are implemented.
+            try {
+                await session.withTransaction(async () => {
+                    await Chapter.deleteOne({
+                        _id: chapter._id,
+                        universe: universe._id
+                    }).session(session);
+
+                    await TimelineSourcePlacement.deleteMany({
+                        universe: universe._id,
+                        sourceType: "Chapter",
+                        sourceId: chapter._id
+                    }).session(session);
+                });
+            } finally {
+                await session.endSession();
+            }
 
             return response.status(200).json({
                 status: "success",

@@ -1,12 +1,12 @@
 const mongoose = require("mongoose");
 const {
     WORLD_ARCHIVE_CATEGORIES
-} = require("../config/world-archive-options");
+} = require("../config/world-archive-options"); // Grabs the entry options from config directory
 
-// Define the structure and validation rules for World Archive entries.
+// Defining the rules for world archive entries
 const worldArchiveEntrySchema = new mongoose.Schema(
     {
-        // The parent Universe this entry belongs to.
+        // All entries belong to an existing Universe ID
         universe: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Universe",
@@ -35,7 +35,6 @@ const worldArchiveEntrySchema = new mongoose.Schema(
             default: ""
         },
 
-        // Store image metadata in MongoDB, not the image itself.
         image: {
             filename: {
                 type: String,
@@ -69,14 +68,12 @@ const worldArchiveEntrySchema = new mongoose.Schema(
     }
 );
 
-// Support retrieval and filtering of entries within a Universe.
 worldArchiveEntrySchema.index({
     universe: 1,
     category: 1,
     title: 1
 });
 
-// Create the World Archive entry model.
 const WorldArchiveEntry = mongoose.model(
     "WorldArchiveEntry",
     worldArchiveEntrySchema

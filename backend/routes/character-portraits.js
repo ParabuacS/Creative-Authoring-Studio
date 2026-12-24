@@ -1,25 +1,26 @@
+// The route for allowing image uploads in Character Studio
 const express = require("express");
 const mongoose = require("mongoose");
 const fs = require("fs/promises");
 const path = require("path");
 const crypto = require("crypto");
-
+// Models needed for this route
 const Universe = require("../models/universe");
 const Character = require("../models/character");
-
+// Security data
 const requireAuthentication = require("../middleware/require-authentication");
 const validateCsrfToken = require("../middleware/validate-csrf-token");
 const uploadCharacterPortrait = require("../middleware/character-portrait-upload");
 
 const router = express.Router();
 
-// Store Character portraits outside the public frontend directory.
+// Storing the images outside of the public directory
 const characterPortraitDirectory = path.join(
     __dirname,
     "../uploads/character-portraits"
 );
 
-// Handle Multer errors for portrait uploads.
+// Handle Multer restriction errors for image uploads
 function handleCharacterPortraitUpload(request, response, next) {
     uploadCharacterPortrait.single("profileImage")(
         request,
@@ -45,7 +46,7 @@ function handleCharacterPortraitUpload(request, response, next) {
     );
 }
 
-// Check the actual file signature rather than trusting its MIME type.
+// Double checking if the submitted file actually follows every rule
 function getVerifiedImageType(buffer) {
     if (
         buffer.length >= 8 &&
@@ -88,7 +89,7 @@ function getVerifiedImageType(buffer) {
     return null;
 }
 
-// Build a safe path from a server-generated filename.
+// A safe path is generated for the image
 function getCharacterPortraitPath(filename) {
     return path.join(
         characterPortraitDirectory,
@@ -96,7 +97,7 @@ function getCharacterPortraitPath(filename) {
     );
 }
 
-// Upload or replace a Character portrait.
+// Uploading or replacing a character image
 router.put(
     "/:universeId/characters/:characterId/profile-image",
     requireAuthentication,
@@ -240,7 +241,7 @@ router.put(
     }
 );
 
-// Retrieve a saved Character portrait.
+// Retrieves a saved image upon reloading the web page and displays it again
 router.get(
     "/:universeId/characters/:characterId/profile-image",
     requireAuthentication,
@@ -311,7 +312,7 @@ router.get(
     }
 );
 
-// Remove a saved Character portrait.
+// Deleting an image entirely
 router.delete(
     "/:universeId/characters/:characterId/profile-image",
     requireAuthentication,
@@ -364,7 +365,7 @@ router.delete(
                 });
             }
 
-            // Clear the metadata first.
+            // Clearing all metadata for MongoDB side
             character.profileImage = {
                 filename: null,
                 originalName: null,
@@ -375,7 +376,7 @@ router.delete(
 
             await character.save();
 
-            // Delete the file only after the metadata update succeeds.
+            // Once metadata is gone, then it actually deletes the file
             await fs.unlink(
                 getCharacterPortraitPath(previousFilename)
             ).catch((error) => {

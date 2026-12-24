@@ -1,4 +1,4 @@
-
+// Main Chapters model for Writing Workspace
 const mongoose = require("mongoose");
 
 const CHAPTER_STATUSES = [
@@ -7,10 +7,10 @@ const CHAPTER_STATUSES = [
     "Complete"
 ];
 
-// Define the structure and validation rules for Chapter records.
+// Defining the rules for a chapter to be created
 const chapterSchema = new mongoose.Schema(
     {
-        // The parent Universe this Chapter belongs to.
+        // All chapters belong to an existing Universe ID
         universe: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Universe",
@@ -23,15 +23,16 @@ const chapterSchema = new mongoose.Schema(
             trim: true
         },
 
-        // Stores restricted HTML content.
-        // Sanitisation and HTML allowlist enforcement happen in the API.
+        // Stores restricted HTML content like font styles (bolds, italics, etc)
+        // Sanitisation and HTML allowlist enforcement happen in the API
         content: {
             type: String,
             default: ""
         },
 
-        // Determines the Chapter's position in the manuscript.
-        // Lower orderIndex values appear before higher values.
+        // Determines the chapter order
+        // This is for the usage of HTML Drag & Drop API
+        // Chapters can be moved up and down, order is updated every time it happens
         orderIndex: {
             type: Number,
             required: [true, "Chapter order is required."],
@@ -51,7 +52,7 @@ const chapterSchema = new mongoose.Schema(
             default: "Draft"
         },
 
-        // Chapter-specific Story Notes.
+        // Each chapter gets its own Story Notes section
         note: {
             type: String,
             default: ""
@@ -62,14 +63,11 @@ const chapterSchema = new mongoose.Schema(
     }
 );
 
-// Support efficient retrieval and ordering of Chapters
-// within a Universe.
 chapterSchema.index({
     universe: 1,
     orderIndex: 1
 });
 
-// Create the Chapter model.
 const Chapter = mongoose.model("Chapter", chapterSchema);
 
 module.exports = Chapter;
