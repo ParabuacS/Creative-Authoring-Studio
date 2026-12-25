@@ -1,8 +1,7 @@
 "use strict";
-// The old health checking code has been removed, app.js is now repurposed
 // Content controller for index.html to dynamically load projects as content cards
-// Retrieves the authenticated user's Universes and renders their project cards.
 
+// Associating data with existing CSS stylings and HTML elements
 const projectsGrid = document.getElementById("projectsGrid");
 const allProjectsCount = document.getElementById("allProjectsCount");
 const pinnedProjectsCount = document.getElementById("pinnedProjectsCount");
@@ -12,7 +11,7 @@ const projectTabs = document.querySelectorAll(".projects-tab");
 const projectStatusFilter = document.getElementById("projectStatusFilter");
 const projectSearch = document.getElementById("projectSearch");
 const projectSort = document.getElementById("projectSort");
-// Create/Edit Universe form elements.
+
 const projectsMain = document.querySelector(".projects-main");
 const universeFormScreen = document.getElementById("universeFormScreen");
 const newProjectButton = document.getElementById("newProjectButton");
@@ -36,7 +35,6 @@ let activeProjectView = "all";
 let activeProjectMenu = null;
 let isUpdatingProject = false;
 
-// Display a message inside the project grid.
 function showProjectsMessage(message, isError = false) {
     projectsGrid.replaceChildren();
 
@@ -50,7 +48,7 @@ function showProjectsMessage(message, isError = false) {
     projectsGrid.appendChild(messageElement);
 }
 
-// Format the date of the most recent Universe update.
+// Formatting the date of each universe to display "X days ago"
 function formatEditedDate(dateValue) {
     if (!dateValue) {
         return "Date unavailable";
@@ -69,14 +67,13 @@ function formatEditedDate(dateValue) {
     })}`;
 }
 
-// Display feedback inside the Create/Edit form.
+// Displaying feedback in forms view
 function showUniverseFormMessage(message, isError = false) {
     universeFormMessage.textContent = message;
     universeFormMessage.dataset.type = isError ? "error" : "success";
     universeFormMessage.hidden = false;
 }
 
-// Clear the form and its feedback.
 function resetUniverseForm() {
     universeForm.reset();
     universeFormMessage.textContent = "";
@@ -84,7 +81,7 @@ function resetUniverseForm() {
     editingUniverseId = null;
 }
 
-// Open the shared form for creating or editing a Universe.
+// Open the shared form for creating or editing a Universe
 function openUniverseForm(universe = null) {
     resetUniverseForm();
 
@@ -116,7 +113,6 @@ function openUniverseForm(universe = null) {
     universeTitleInput.focus();
 }
 
-// Return to the My Projects content screen.
 function closeUniverseForm() {
     if (isSavingUniverse) {
         return;
@@ -128,7 +124,7 @@ function closeUniverseForm() {
     projectsMain.hidden = false;
 }
 
-// Request a CSRF token associated with the current browser session.
+// Request a CSRF token associated with the current browser session
 async function getUniverseCsrfToken() {
     const response = await fetch("/api/auth/csrf-token", {
         method: "GET",
@@ -147,7 +143,6 @@ async function getUniverseCsrfToken() {
     return data.csrfToken;
 }
 
-// Close the currently open project actions menu.
 function closeProjectMenu() {
     if (!activeProjectMenu) {
         return;
@@ -158,7 +153,7 @@ function closeProjectMenu() {
     activeProjectMenu = null;
 }
 
-// Send a pinned or archived state update to the backend.
+// Updates a universe to whether they are pinned or archived, then sends the data to server side
 async function updateUniverseState(universe, updates) {
     if (isUpdatingProject) {
         return;
@@ -202,7 +197,7 @@ async function updateUniverseState(universe, updates) {
     }
 }
 
-// Permanently delete a Universe after user confirmation.
+// Deletes the universe and all its data
 async function deleteUniverse(universe) {
     const confirmed = window.confirm(
         `Are you sure you want to permanently delete "${universe.title}"?\n\nThis will also delete its associated data. This action cannot be undone.`
@@ -248,7 +243,6 @@ async function deleteUniverse(universe) {
     }
 }
 
-// Create a button for one project actions menu item.
 function createProjectMenuAction(label, onClick, isDangerous = false) {
     const button = document.createElement("button");
 
@@ -265,7 +259,7 @@ function createProjectMenuAction(label, onClick, isDangerous = false) {
     return button;
 }
 
-// Build the actions menu for a project card.
+// Showcase an action menu for the project cards
 function createProjectActionsMenu(universe) {
     const container = document.createElement("div");
     container.className = "project-card-actions";
@@ -341,7 +335,7 @@ function createProjectActionsMenu(universe) {
     return container;
 }
 
-// Validate and save a new or edited Universe.
+// Validating changes and update the information of a universe
 async function handleUniverseFormSubmit(event) {
     event.preventDefault();
 
@@ -354,7 +348,6 @@ async function handleUniverseFormSubmit(event) {
     const category = universeCategoryInput.value.trim();
     const status = universeStatusInput.value;
 
-    // Validate required fields before contacting the backend.
     if (!title) {
         showUniverseFormMessage(
             "Please enter a Universe title.",
@@ -427,7 +420,6 @@ async function handleUniverseFormSubmit(event) {
             );
         }
 
-        // Return newly created projects to the All Projects view.
         if (!isEditing) {
             activeProjectView = "all";
 
@@ -442,7 +434,6 @@ async function handleUniverseFormSubmit(event) {
             });
         }
 
-        // Close the form and retrieve the latest saved records.
         resetUniverseForm();
         universeFormScreen.hidden = true;
         projectsMain.hidden = false;
@@ -470,13 +461,11 @@ async function handleUniverseFormSubmit(event) {
     }
 }
 
-// Create one project card using saved Universe information.
-// Create one project card using saved Universe information.
+// Creates the actual project card, associates it with CSS stylings
 function createProjectCard(universe) {
     const card = document.createElement("article");
     card.className = "project-card";
 
-    // Card header.
     const topline = document.createElement("div");
     topline.className = "project-card-topline";
 
@@ -484,7 +473,6 @@ function createProjectCard(universe) {
     category.className = "project-category";
     category.textContent = universe.category || "Uncategorised";
 
-    // Display saved pinned and archived states.
     const stateLabels = document.createElement("div");
     stateLabels.className = "project-state-labels";
 
@@ -511,18 +499,15 @@ function createProjectCard(universe) {
     const actionsMenu = createProjectActionsMenu(universe);
 
     topline.append(category, stateLabels, status, actionsMenu);
-    // Project title.
     const title = document.createElement("h2");
     title.className = "project-title";
     title.textContent = universe.title;
 
-    // Project description.
     const description = document.createElement("p");
     description.className = "project-description";
     description.textContent =
         universe.description || "No description provided.";
 
-    // Card footer.
     const footer = document.createElement("div");
     footer.className = "project-card-footer";
 
@@ -530,7 +515,6 @@ function createProjectCard(universe) {
     edited.className = "project-edited";
     edited.textContent = formatEditedDate(universe.updatedAt);
 
-    // Carry this specific Universe ID into Chosen Universe.
     const openButton = document.createElement("a");
     openButton.className = "project-open-button";
     openButton.href =
@@ -544,10 +528,7 @@ function createProjectCard(universe) {
     return card;
 }
 
-// Rendering the project cards for a specific user account
-// Render the currently selected project view.
-
-// Render projects using the selected view, search, filters, and sorting.
+// Render projects using the selected view, search, filters, and sorting
 function renderProjects() {
     projectsGrid.replaceChildren();
 
@@ -564,7 +545,6 @@ function renderProjects() {
     pinnedProjectsCount.textContent = pinnedUniverses.length;
     archivedProjectsCount.textContent = archivedUniverses.length;
 
-    // Select which Universes belong in the current view.
     let visibleUniverses = [...allUniverses];
 
     if (activeProjectView === "pinned") {
@@ -577,7 +557,6 @@ function renderProjects() {
         );
     }
 
-    // Apply the selected status filter.
     const selectedStatus = projectStatusFilter
         ? projectStatusFilter.value
         : "all";
@@ -588,7 +567,6 @@ function renderProjects() {
         );
     }
 
-    // Search project titles and descriptions.
     const searchTerm = projectSearch
         ? projectSearch.value.trim().toLowerCase()
         : "";
@@ -605,7 +583,6 @@ function renderProjects() {
         });
     }
 
-    // Sort the filtered results.
     const selectedSort = projectSort
         ? projectSort.value
         : "last-edited";
@@ -624,12 +601,10 @@ function renderProjects() {
                 new Date(first.createdAt).getTime();
         }
 
-        // Default: most recently edited first.
         return new Date(second.updatedAt).getTime() -
             new Date(first.updatedAt).getTime();
     });
 
-    // Build the displayed count description.
     const viewNames = {
         all: "projects",
         pinned: "pinned projects",
@@ -697,7 +672,6 @@ async function loadProjects() {
 
         const data = await response.json();
 
-        // This ignores outdated responses if another request has started.
         if (requestId !== latestRequestId) {
             return;
         }
@@ -752,45 +726,45 @@ projectTabs.forEach(tab => {
     });
 });
 
-// Open the shared form to create a new Universe.
+// Opening the form for universe creation
 if (newProjectButton) {
     newProjectButton.addEventListener("click", () => {
         openUniverseForm();
     });
 }
 
-// Open the shared form to edit an existing Universe.
+// Open the form for universe editing
 if (universeForm) {
     universeForm.addEventListener("submit", handleUniverseFormSubmit);
 }
 
-// Return to My Projects without saving.
+// Return to My Projects without saving
 if (cancelUniverseFormButton) {
     cancelUniverseFormButton.addEventListener("click", closeUniverseForm);
 }
 
-// Filter the current project view by status.
+// Filter the current project view by status (pinned or archived)
 if (projectStatusFilter) {
     projectStatusFilter.addEventListener("change", () => {
         renderProjects();
     });
 }
 
-// Update project results while the user types.
+// Update project results while the user types
 if (projectSearch) {
     projectSearch.addEventListener("input", () => {
         renderProjects();
     });
 }
 
-// Reorder projects when the sorting option changes.
+// Reorder projects when the sorting option changes
 if (projectSort) {
     projectSort.addEventListener("change", () => {
         renderProjects();
     });
 }
 
-// Close project menus when clicking elsewhere on the page.
+// Close project menus when clicking elsewhere on the page
 document.addEventListener("click", event => {
     if (
         activeProjectMenu &&
@@ -800,7 +774,7 @@ document.addEventListener("click", event => {
     }
 });
 
-// Close the open project menu with the Escape key.
+// Close the open project menu with the Escape key
 document.addEventListener("keydown", event => {
     if (event.key === "Escape" && activeProjectMenu) {
         const menuButton = activeProjectMenu.button;

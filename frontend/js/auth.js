@@ -1,6 +1,7 @@
+// This is the frontend JavaScript responsible for showing user authentication
 (function () {
     "use strict";/* Use strict mode for better error handling */
-
+    // Uses the index.html elements for login/registration
     const loginScreen = document.getElementById("loginScreen");
     const registrationScreen = document.getElementById("registrationScreen");
     const projectsScreen = document.getElementById("projectsScreen");
@@ -12,22 +13,21 @@
     const loginUsername = document.getElementById("loginUsername");
     const loginPassword = document.getElementById("loginPassword");
 
-    // Displays the account-level screen corresponding to the current URL hash.
-    // Check authentication before displaying the protected Projects screen.
+    // When showing a certain screen, creates a different URL hash
     async function handleAuthRouteChange() {
         const currentRoute = window.location.hash;
-
+        // For example, logging in will send you to #/login instead of normal index.html
         const isLoginRoute = currentRoute === "#/login" || currentRoute === "";
         const isRegistrationRoute = currentRoute === "#/register";
         const isProjectsRoute = currentRoute === "#/projects";
 
-        // Unknown routes return the user to the Login screen.
+        // When not logged in and trying to use manual URL searching, automatically sends them back to login screen
         if (!isLoginRoute && !isRegistrationRoute && !isProjectsRoute) {
             window.location.hash = "#/login";
             return;
         }
 
-        // Verify the session before allowing access to Projects.
+        // Verifying a confirmed login and CSRF token to start a session
         if (isProjectsRoute) {
             loginScreen.hidden = true;
             registrationScreen.hidden = true;
