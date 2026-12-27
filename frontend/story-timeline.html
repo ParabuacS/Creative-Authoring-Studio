@@ -3,48 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Organise fictional events and connect them together.">
+    <meta name="description" content="Organise fictional events and connect story sources across your Universe timeline.">
     <title>Timeline | Creative Authoring Studio</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/story-timeline.css">
+
+        <script src="js/universe-sidebar-counts.js" defer></script>
+<script src="js/story-timeline.js" defer></script>
 </head>
+
 <body>
     <div class="app-container">
-            <!-- All content is static and made with ChatGPT to follow a wireframe I used -->
-            <!-- This is so I have a template to work with in code form to make things easier later-->
+
         <div class="app-screen story-timeline-screen" id="storyTimelineScreen">
 
+            <!-- Application Header -->
             <header class="app-header">
+
                 <div class="brand-container">
                     <div class="brand-emblem" aria-hidden="true">
-                        <img src="assets/kitsune-mask.svg" alt="Kitsune Mask Mascot">
+                        <img src="assets/kitsune-mask.svg" alt="">
                     </div>
+
                     <div class="brand-text">
                         <h1>Creative Authoring Studio</h1>
                     </div>
                 </div>
 
-                <nav class="account-navigation" aria-label="Account navigation">
-                    <a href="#/account/settings" class="account-link">
-                        Account Settings
-                    </a>
-                </nav>
             </header>
 
+            <!-- Application Workspace -->
             <div class="app-shell">
 
+                <!-- Universe Sidebar -->
                 <aside class="universe-sidebar" aria-label="Universe navigation">
 
                     <div class="universe-information">
+
                         <p class="sidebar-label">Current Universe</p>
-                        <h2 class="universe-name">The Glass Harbor</h2>
+
+                        <h2 class="universe-name" id="universeName">
+                            Loading Universe...
+                        </h2>
 
                         <a href="index.html#/projects" class="universe-switch-link">
                             Return to My Projects
                         </a>
+
                     </div>
 
+
                     <nav class="universe-navigation" aria-label="Universe modules">
+
                         <p class="sidebar-label">Workspace</p>
 
                         <a href="chosen-universe.html" class="sidebar-link">
@@ -66,128 +77,69 @@
                         <a href="story-timeline.html" class="sidebar-link active" aria-current="page">
                             Timeline
                         </a>
+
                     </nav>
 
-                    <div class="timeline-project-summary">
-                        <p class="sidebar-label">Project Snapshot</p>
-
-                        <div class="timeline-stat">
+                    <section class="universe-record-summary" aria-label="Universe record counts">
+                        <p class="sidebar-label">Universe Records</p>
+                        <div class="universe-record-stat">
                             <span>Characters</span>
-                            <strong>12</strong>
+                            <strong id="sidebar-character-count">0</strong>
                         </div>
-
-                        <div class="timeline-stat">
-                            <span>World entries</span>
-                            <strong>24</strong>
+                        <div class="universe-record-stat">
+                            <span>World Archive Entries</span>
+                            <strong id="sidebar-archive-entry-count">0</strong>
                         </div>
-
-                        <div class="timeline-stat">
+                        <div class="universe-record-stat">
                             <span>Chapters</span>
-                            <strong>8</strong>
+                            <strong id="totalChapterCount">0</strong>
                         </div>
-
-                        <div class="timeline-stat">
-                            <span>Timeline events</span>
-                            <strong>18</strong>
-                        </div>
-                    </div>
-
-                    <div class="universe-sidebar-footer">
-                        <a href="#/universes/placeholder/settings" class="sidebar-link">
-                            Project Settings
-                        </a>
-                    </div>
+                    </section>
 
                 </aside>
 
                 <main class="main-content">
 
-                    <section class="story-timeline" aria-labelledby="timeline-title">
+                    <section class="story-timeline" aria-labelledby="timelineTitle">
 
                         <header class="timeline-page-header">
+
                             <div>
                                 <p class="sidebar-label">Story Structure</p>
-                                <h2 id="timeline-title">Timeline</h2>
+
+                                <h2 id="timelineTitle">Timeline</h2>
+
                                 <p>
-                                    See how your story unfolds, one event at a time.
+                                    Organise events and place your story sources
+                                    across the fictional timeline.
                                 </p>
                             </div>
 
-                            <button type="button" class="primary-button">
+                            <button type="button" class="primary-button" id="timelineNewEventButton">
                                 + New Event
                             </button>
+
                         </header>
 
-                        <section class="timeline-controls" aria-label="Timeline filters and view controls">
+                        <div id="timelineStatus" class="timeline-status" role="status" aria-live="polite">
+                            Loading Timeline...
+                        </div>
 
-                            <div class="timeline-filters">
+                        <section class="timeline-controls" aria-label="Timeline week navigation">
 
-                                <div class="timeline-filter">
-                                    <label class="visually-hidden" for="timeline-act-filter">
-                                        Filter by act
-                                    </label>
+                            <div class="timeline-navigation">
 
-                                    <select id="timeline-act-filter" class="form-input">
-                                        <option value="all">All Acts</option>
-                                        <option value="act-one">Act I</option>
-                                        <option value="act-two">Act II</option>
-                                        <option value="act-three">Act III</option>
-                                        <option value="unassigned">Unassigned</option>
-                                    </select>
-                                </div>
+                                <button type="button" class="secondary-button" id="timelinePreviousWeek" disabled>
+                                    ← Previous
+                                </button>
 
-                                <div class="timeline-filter">
-                                    <label class="visually-hidden" for="timeline-character-filter">
-                                        Filter by character
-                                    </label>
+                                <span class="timeline-current-range" id="timelineWeekLabel" aria-live="polite">
+                                    Week 1 | Days 1-7
+                                </span>
 
-                                    <select id="timeline-character-filter" class="form-input">
-                                        <option value="all">All Characters</option>
-                                        <option value="mara">Mara Voss</option>
-                                        <option value="elias">Elias Thorne</option>
-                                    </select>
-                                </div>
-
-                                <div class="timeline-filter">
-                                    <label class="visually-hidden" for="timeline-location-filter">
-                                        Filter by location
-                                    </label>
-
-                                    <select id="timeline-location-filter" class="form-input">
-                                        <option value="all">All Locations</option>
-                                        <option value="glass-harbor">The Glass Harbor</option>
-                                        <option value="northwatch">Northwatch Light</option>
-                                        <option value="old-market">Old Market</option>
-                                    </select>
-                                </div>
-
-                            </div>
-
-                            <div class="timeline-view-controls">
-
-                                <div class="timeline-view-switch" role="group" aria-label="Timeline display">
-                                    <button type="button" class="timeline-view-button active" aria-pressed="true">
-                                        Timeline
-                                    </button>
-
-                                    <button type="button" class="timeline-view-button" aria-pressed="false">
-                                        List
-                                    </button>
-                                </div>
-
-                                <div class="timeline-navigation">
-                                    <button type="button" class="secondary-button">
-                                        ← Previous
-                                    </button>
-
-                                    <span class="timeline-current-range">
-                                        Day 01-07
-                                    </span>
-
-                                    <button type="button" class="secondary-button">
-                                        Next →
-                                    </button>
-                                </div>
+                                <button type="button" class="secondary-button" id="timelineNextWeek">
+                                    Next →
+                                </button>
 
                             </div>
 
@@ -197,234 +149,70 @@
 
                             <section class="timeline-content" aria-label="Seven-day story timeline">
 
-                                <div class="timeline-grid-scroll">
-
-                                    <div class="timeline-grid">
-
-                                        <div class="timeline-grid-header">
-                                            <div class="track-heading">Story Tracks</div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 01</strong>
-                                                <span>Mon</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 02</strong>
-                                                <span>Tue</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 03</strong>
-                                                <span>Wed</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 04</strong>
-                                                <span>Thu</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 05</strong>
-                                                <span>Fri</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 06</strong>
-                                                <span>Sat</span>
-                                            </div>
-
-                                            <div class="day-heading">
-                                                <strong>Day 07</strong>
-                                                <span>Sun</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="timeline-track main-plot-track">
-                                            <div class="track-label">
-                                                <strong>Main Plot</strong>
-                                                <span>3 events</span>
-                                            </div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Later arrivals</strong>
-                                                    <span>Day 01 · 09:30</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card selected" aria-pressed="true">
-                                                    <strong>Harbor vanishes</strong>
-                                                    <span>Day 03 · 04:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Night crossing</strong>
-                                                    <span>Day 05 · 22:15</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                        </div>
-
-                                        <div class="timeline-track character-track">
-                                            <div class="track-label">
-                                                <strong>Mara Voss</strong>
-                                                <span>2 events</span>
-                                            </div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Reads the letter</strong>
-                                                    <span>Day 01 | 11:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Missing map</strong>
-                                                    <span>Day 03 | 06:30</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Finds library</strong>
-                                                    <span>Day 06 | 14:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-                                        </div>
-
-                                        <div class="timeline-track character-track">
-                                            <div class="track-label">
-                                                <strong>Elias Thorne</strong>
-                                                <span>2 events</span>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Keeps watch</strong>
-                                                    <span>Day 02 | 23:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Ring bells</strong>
-                                                    <span>Day 03 | 06:30</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                        </div>
-
-                                        <div class="timeline-track world-events-track">
-                                            <div class="track-label">
-                                                <strong>World Events</strong>
-                                                <span>2 events</span>
-                                            </div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Low Tide</strong>
-                                                    <span>Day 01 | 11:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-
-                                            <div class="timeline-day-cell">
-                                                <button type="button" class="timeline-event-card">
-                                                    <strong>Council closes port</strong>
-                                                    <span>Day 04 | 14:00</span>
-                                                </button>
-                                            </div>
-
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                            <div class="timeline-day-cell"></div>
-                                        </div>
-
-                                    </div>
-
+                                <div class="timeline-days" id="timelineDays">
+                                    <!-- JavaScript uses this to load the 7 days of a given week -->
+                                    <!-- Note that weeks can be infinite, you just need to load them in -->
                                 </div>
-
-                                <footer class="timeline-grid-footer">
-                                    <span>10 of 18 events</span>
-                                    <span>Act I | Days 01-07</span>
-                                </footer>
 
                             </section>
 
-                            <aside class="event-details-panel" aria-labelledby="event-details-title">
 
-                                <div class="event-details-header">
-                                    <p class="sidebar-label">Selected Event</p>
-                                    <h3 id="event-details-title">The Harbor Disappears</h3>
-                                </div>
+                            <!-- Source cards containing info from the other web pages -->
+                            <aside class="timeline-source-panel" id="timelineSourcePanel" aria-labelledby="timelineSourceTitle">
 
-                                <span class="event-track-badge">Main Plot</span>
+                                <header class="timeline-source-header">
 
-                                <div class="event-detail-group">
-                                    <span>Story Time</span>
-                                    <strong>Day 03 | 04:00</strong>
-                                </div>
+                                    <div>
+                                        <p class="sidebar-label">Universe Records</p>
 
-                                <div class="event-detail-group">
-                                    <span>Location</span>
-                                    <a href="world-archive.html" class="event-detail-link">
-                                        The Glass Harbor 
-                                    </a>
-                                </div>
-
-                                <div class="event-detail-group">
-                                    <span>What Happens</span>
-                                    <p>
-                                        The city vanishes from every map at dawn.
-                                        Only Mara remembers what should be there.
-                                    </p>
-                                </div>
-
-                                <div class="event-detail-group">
-                                    <span>Characters Involved</span>
-                                    <div class="event-character-links">
-                                        <a href="character-studio.html">Mara Voss</a>
-                                        <a href="character-studio.html">Elias Thorne</a>
+                                        <h3 id="timelineSourceTitle">
+                                            Source Panel
+                                        </h3>
                                     </div>
+
+                                    <p>
+                                        Drag a record onto a day, or use Add to Timeline.
+                                    </p>
+
+                                </header>
+
+
+                                <!-- Separating the source cards into three tabs -->
+                                <div class="timeline-source-tabs" id="timelineSourceTabs" role="tablist" aria-label="Source categories">
+
+                                    <button type="button" class="timeline-source-tab active" id="timelineCharactersTab" role="tab"
+                                    aria-selected="true" aria-controls="timelineSourceList" data-source-type="Character">
+                                        Characters
+                                    </button>
+
+                                    <button type="button" class="timeline-source-tab" id="timelineWorldArchiveTab" role="tab"
+                                    aria-selected="false" aria-controls="timelineSourceList" data-source-type="WorldArchiveEntry"
+                                    tabindex="-1">
+                                        World Archive
+                                    </button>
+
+                                    <button type="button" class="timeline-source-tab" id="timelineChaptersTab" role="tab"
+                                    aria-selected="false" aria-controls="timelineSourceList" data-source-type="Chapter"
+                                    tabindex="-1">
+                                        Chapters
+                                    </button>
+
                                 </div>
 
-                                <div class="event-detail-group">
-                                    <span>Linked Chapter</span>
-                                    <a href="writing-workspace.html" class="event-detail-link">
-                                        03 | The Missing Map 
-                                    </a>
-                                </div>
+                                <div class="timeline-source-search-container">
 
-                                <button type="button" class="primary-button event-edit-button">
-                                    Edit Event
-                                </button>
+                                    <label class="visually-hidden" for="timelineSourceSearch">
+                                        Search selected source category
+                                    </label>
+
+                                    <input type="search" id="timelineSourceSearch" class="form-input"
+                                    placeholder="Search records..." autocomplete="off">
+                                </div>
+                                <!-- The records are in a scrollable area -->
+                                <div class="timeline-source-list" id="timelineSourceList" role="tabpanel"
+                                aria-labelledby="timelineCharactersTab" tabindex="0">
+                                <!-- This is where the actual source cards are generated -->
+                                </div>
 
                             </aside>
 
@@ -435,6 +223,83 @@
                 </main>
 
             </div>
+
+            <!-- You can create a Timeline event to coincide with the days -->
+            <dialog class="timeline-event-dialog" id="timelinePlacementDialog" aria-labelledby="timelinePlacementDialogTitle">
+                <form id="timelinePlacementForm" class="timeline-event-form">
+                    <header class="timeline-dialog-header">
+                        <div>
+                            <p class="sidebar-label">Source Placement</p>
+                            <h2 id="timelinePlacementDialogTitle">Add to Timeline</h2>
+                        </div>
+                        <button type="button" class="timeline-dialog-close" id="timelinePlacementDialogClose"
+                        aria-label="Close placement editor">
+                            ×
+                        </button>
+                    </header>
+
+                    <p class="timeline-placement-dialog-source" id="timelinePlacementSourceName"></p>
+
+                    <p class="timeline-dialog-error" id="timelinePlacementDialogError" role="alert" hidden></p>
+
+                    <div class="timeline-dialog-field">
+                        <label for="timelinePlacementStoryDay">Story day</label>
+                        <input type="number" id="timelinePlacementStoryDay" class="form-input"
+                        min="1" step="1" required>
+                    </div>
+
+                    <footer class="timeline-dialog-actions">
+                        <button type="button" class="secondary-button" id="timelinePlacementDialogCancel">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-button" id="timelinePlacementDialogSave">
+                            Add to Timeline
+                        </button>
+                    </footer>
+                </form>
+            </dialog>
+
+            <dialog class="timeline-event-dialog" id="timelineEventDialog" aria-labelledby="timelineEventDialogTitle">
+                <form id="timelineEventForm" class="timeline-event-form">
+                    <header class="timeline-dialog-header">
+                        <div>
+                            <p class="sidebar-label">Story Structure</p>
+                            <h2 id="timelineEventDialogTitle">New Timeline Event</h2>
+                        </div>
+                        <button type="button" class="timeline-dialog-close" id="timelineEventDialogClose" aria-label="Close event editor">
+                            ×
+                        </button>
+                    </header>
+
+                    <p class="timeline-dialog-error" id="timelineEventDialogError" role="alert" hidden></p>
+
+                    <div class="timeline-dialog-field">
+                        <label for="timelineEventTitle">Event title</label>
+                        <input type="text" id="timelineEventTitle" class="form-input" required autocomplete="off">
+                    </div>
+
+                    <div class="timeline-dialog-field">
+                        <label for="timelineEventDescription">Description <span>(optional)</span></label>
+                        <textarea id="timelineEventDescription" class="form-input" rows="4" maxlength="500"></textarea>
+                        <p class="timeline-dialog-hint">Maximum 500 characters.</p>
+                    </div>
+
+                    <div class="timeline-dialog-field">
+                        <label for="timelineEventStoryDay">Story day</label>
+                        <input type="number" id="timelineEventStoryDay" class="form-input" min="1"
+                        step="1" required>
+                    </div>
+
+                    <footer class="timeline-dialog-actions">
+                        <button type="button" class="secondary-button" id="timelineEventDialogCancel">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-button" id="timelineEventDialogSave">
+                            Create Event
+                        </button>
+                    </footer>
+                </form>
+            </dialog>
 
             <footer class="app-footer">
                 <p>Creative Authoring Studio</p>
