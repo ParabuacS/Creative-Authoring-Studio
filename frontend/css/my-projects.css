@@ -3,6 +3,9 @@
 .projects-screen {
     min-height: 100vh;
     background-color: var(--surface-color);
+    background-image:
+        radial-gradient(ellipse at 50% 42%, var(--dashboard-ambient-primary) 0%, transparent 66%),
+        radial-gradient(ellipse at 8% 88%, var(--dashboard-ambient-secondary) 0%, transparent 54%);
 }
 
 .projects-screen[hidden] {
@@ -713,6 +716,109 @@ something I want to implement in the final product */
 .universe-form-submit:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+}.projects-header {
+    background: var(--primary-color);
+    border-bottom: 2px solid var(--highlight-color);
+    color: var(--fixed-brand-text);
+}
+
+.projects-header .projects-brand,
+.projects-header .projects-nav-link,
+.projects-header .projects-help-link,
+.projects-header .projects-account,
+.projects-header .projects-account-arrow {
+    color: var(--fixed-brand-text);
+}
+
+.projects-header .projects-nav-link.active {
+    color: var(--fixed-brand-gold);
+    border-bottom-color: var(--fixed-brand-gold);
+}
+
+.projects-header .projects-account,
+.projects-header .projects-account-icon {
+    border-color: rgba(217, 170, 69, 0.55);
+}
+
+.project-card {
+    background: var(--fixed-brand-orange-gradient);
+    border: 1px solid rgba(217, 170, 69, 0.9);
+    box-shadow:
+        0 8px 22px rgba(43, 33, 29, 0.16),
+        0 0 0 1px rgba(84, 39, 39, 0.08),
+        inset 0 1px 0 rgba(255, 248, 232, 0.2);
+    color: var(--fixed-brand-text);
+}
+
+.project-card .project-title,
+.project-card .project-word-count,
+.project-card .project-menu-toggle,
+.project-card .project-status,
+.project-card .project-card-topline,
+.project-card .project-edited {
+    color: var(--fixed-brand-orange-text);
+}
+
+.project-card .project-description {
+    color: var(--fixed-brand-orange-text-muted);
+}
+
+.project-card .project-card-footer {
+    border-top-color: rgba(217, 170, 69, 0.65);
+}
+
+.project-card .project-open-button,
+.project-card .project-menu-toggle {
+    border-color: var(--fixed-brand-gold);
+}
+
+.project-card .project-open-button {
+    background-color: rgba(84, 39, 39, 0.35);
+    color: var(--fixed-brand-text);
+}
+
+.project-card .project-open-button:hover,
+.project-card .project-open-button.primary {
+    background-color: var(--fixed-brand-gold);
+    border-color: var(--fixed-brand-gold);
+    color: #382D28;
+}
+
+.project-card .project-status,
+.project-card .project-status.drafting,
+.project-card .project-status.planning,
+.project-card .project-status.revising {
+    color: var(--fixed-brand-text);
+    background-color: rgba(84, 39, 39, 0.38);
+    border-color: rgba(217, 170, 69, 0.65);
+}
+
+.projects-footer {
+    border-top-color: var(--fixed-brand-plum);
+}
+
+.projects-footer .projects-project-count,
+.projects-footer .projects-privacy-note {
+    color: var(--text-color);
+}
+
+.project-card .project-category,
+.project-card .project-state-label {
+    color: var(--fixed-brand-orange-text-muted);
+}
+
+.project-card .project-state-label {
+    border-color: rgba(217, 170, 69, 0.65);
+}
+
+.project-card .project-progress progress,
+.project-card .project-progress progress::-webkit-progress-bar {
+    background-color: rgba(84, 39, 39, 0.55);
+}
+
+.project-card .project-progress progress::-webkit-progress-value,
+.project-card .project-progress progress::-moz-progress-bar {
+    background-color: var(--fixed-brand-gold);
 }
 
 /* Content within the media queries are recommended by ChatGPT */
@@ -859,3 +965,22 @@ something I want to implement in the final product */
         align-self: flex-start;
     }
 }
+/* Dashboard-only ambient background. The base parchment/plum surfaces remain intact. */
+:root {
+    --dashboard-ambient-primary: rgba(217, 120, 50, 0.075);
+    --dashboard-ambient-secondary: rgba(217, 170, 69, 0.055);
+}
+
+:root[data-theme="dark"] {
+    --dashboard-ambient-primary: rgba(196, 75, 72, 0.16);
+    --dashboard-ambient-secondary: rgba(152, 116, 170, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        --dashboard-ambient-primary: rgba(196, 75, 72, 0.16);
+        --dashboard-ambient-secondary: rgba(152, 116, 170, 0.12);
+    }
+}
+
+/* Phase 9.7: dashboard header and project cards use fixed brand colours. */

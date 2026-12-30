@@ -27,6 +27,17 @@ is dropped for actual content when the testing phase is over */
     --accent-color: #654477;
     --highlight-color: #D9AA45;
 
+    --fixed-brand-deep-vermilion: #542727;
+    --fixed-brand-orange-dark: #D97832;
+    --fixed-brand-orange-gradient: linear-gradient(135deg, #D97832 0%, #D97832 78%, #A83232 100%);
+    --fixed-brand-muted-vermilion: #A83232;
+    --fixed-brand-gold: #D9AA45;
+    --fixed-brand-plum: #654477;
+    --fixed-brand-text: #FFF8E8;
+    --fixed-brand-text-muted: #2B211D;
+    --fixed-brand-orange-text: #2B211D;
+    --fixed-brand-orange-text-muted: #48352B;
+
     --border-color: #DCCFBD;
     --success-color: #547B58;
     --error-color: #B63D3D;
@@ -34,6 +45,17 @@ is dropped for actual content when the testing phase is over */
     --shadow-color: rgba(65, 43, 32, 0.10);
     --decoration-color: rgba(255, 248, 238, 0.15);
     --emblem-background: #FFF8EE;
+
+    /* Universe sidebar palette: intentionally constant in Light and Dark modes */
+    --sidebar-background: #542727;
+    --sidebar-border: rgba(217, 170, 69, 0.24);
+    --sidebar-text: #FFF4E8;
+    --sidebar-muted: #E0C7B7;
+    --sidebar-hover: #D9AA45;
+    --sidebar-active-start: #D97832;
+    --sidebar-active-end: #A83232;
+    --sidebar-active-text: #FFFFFF;
+    --sidebar-panel: rgba(255, 244, 232, 0.055);
 
     /* Typography */
     --font-family-primary: Arial, Helvetica, sans-serif;
@@ -89,9 +111,32 @@ is dropped for actual content when the testing phase is over */
     --panel-max-width: 760px;
 }
 
-/* If the user device prefers dark mode, these are used instead */
+/* Theme palettes. System mode follows the operating-system preference. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background-color: #211E29;
+    --surface-color: #2C2637;
+    --surface-secondary: #382D45;
+
+    --text-color: #F0E8DC;
+    --text-secondary: #C4B9C9;
+
+    --primary-color: #C44B48;
+    --primary-hover: #E0645F;
+    --secondary-color: #E18A48;
+    --accent-color: #9874AA;
+    --highlight-color: #E1BA62;
+
+    --border-color: #51435E;
+    --success-color: #8CB991;
+    --error-color: #E47B7B;
+
+    --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
         color-scheme: dark;
 
         --background-color: #211E29;
@@ -167,12 +212,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 
 .universe-sidebar {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     min-width: 0;
     padding: 28px 20px;
-    background-color: #FBF8F1;
-    border-right: 1px solid #E5DCCE;
+    background-color: var(--sidebar-background);
+    background-image:
+        radial-gradient(ellipse at 8% 4%, rgba(217, 120, 50, 0.13), transparent 43%),
+        radial-gradient(ellipse at 100% 38%, rgba(101, 68, 119, 0.10), transparent 48%),
+        repeating-linear-gradient(112deg, transparent 0 34px, rgba(101, 68, 119, 0.018) 35px 36px, transparent 37px 68px);
+    border-right: 1px solid var(--sidebar-border);
+}
+
+.universe-sidebar > * {
+    position: relative;
+    z-index: 1;
 }
 
 .main-content {
@@ -531,68 +588,134 @@ in multiple cards */
 }
 
 .universe-information {
-    padding-bottom: 24px;
-    border-bottom: 1px solid #E5DCCE;
+    position: relative;
+    padding: 18px 16px 22px;
+    overflow: hidden;
+    background:
+        linear-gradient(125deg, rgba(101, 68, 119, 0.34), rgba(217, 120, 50, 0.19)),
+        var(--sidebar-panel);
+    border: 1px solid var(--sidebar-border);
+    border-top: 3px solid var(--highlight-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+.universe-information::after {
+    content: "";
+    position: absolute;
+    top: -28px;
+    right: -24px;
+    width: 104px;
+    height: 104px;
+    border: 1px solid rgba(217, 170, 69, 0.28);
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px rgba(217, 170, 69, 0.035), 0 0 0 22px rgba(217, 170, 69, 0.025);
+    pointer-events: none;
 }
 
 .sidebar-label {
     margin-bottom: 10px;
-    color: #8A756A;
-    font-size: 0.75rem;
+    color: var(--sidebar-muted);
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
+.universe-information .sidebar-label {
+    color: #E8BD69;
+}
+
 .universe-name {
-    margin-bottom: 12px;
-    color: #654477;
-    font-size: 1.25rem;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 14px;
+    color: #FFF0D9;
+    font-size: 1.22rem;
+    line-height: 1.3;
     overflow-wrap: anywhere;
 }
 
 .universe-switch-link {
-    color: #A83232;
-    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #F0A064;
+    font-size: 0.84rem;
+    font-weight: 600;
     text-decoration: none;
+    transition: color var(--transition-speed) var(--transition-easing), gap var(--transition-speed) var(--transition-easing);
+}
+
+.universe-switch-link::before {
+    content: "←";
+    color: var(--secondary-color);
 }
 
 .universe-switch-link:hover {
-    text-decoration: underline;
+    gap: 9px;
+    color: #F6C17A;
 }
 
 .universe-navigation {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
     margin-top: 28px;
 }
 
-.sidebar-link {
-    display: block;
-    padding: 11px 14px;
-    border-radius: 8px;
-    color: #443A42;
-    font-size: 0.95rem;
-    text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+.universe-navigation > .sidebar-label {
+    margin: 0 0 5px 8px;
 }
 
-.sidebar-link:hover {
-    background-color: #F0E5D8;
-    color: #A83232;
+.sidebar-link {
+    position: relative;
+    display: block;
+    padding: 11px 14px 11px 17px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--sidebar-text);
+    font-size: 0.93rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        background-color var(--transition-speed) var(--transition-easing),
+        color var(--transition-speed) var(--transition-easing),
+        border-color var(--transition-speed) var(--transition-easing),
+        transform var(--transition-speed) var(--transition-easing),
+        box-shadow var(--transition-speed) var(--transition-easing);
+}
+
+.sidebar-link:not(.active):hover {
+    background-color: var(--sidebar-hover);
+    border-color: rgba(217, 170, 69, 0.85);
+    color: #FFF8E8;
+    transform: translateX(2px);
 }
 
 .sidebar-link.active {
-    background-color: #654477;
-    color: #FFFFFF;
-    font-weight: 600;
+    background: linear-gradient(110deg, var(--sidebar-active-start), var(--sidebar-active-end));
+    border-color: rgba(217, 170, 69, 0.52);
+    color: var(--sidebar-active-text);
+    font-weight: 700;
+    box-shadow: 0 5px 13px rgba(168, 50, 50, 0.20);
+}
+
+.sidebar-link.active::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    bottom: 7px;
+    left: 5px;
+    width: 3px;
+    border-radius: 3px;
+    background: #F3D58B;
 }
 
 .universe-sidebar-footer {
     margin-top: auto;
     padding-top: 20px;
-    border-top: 1px solid #E5DCCE;
+    border-top: 1px solid var(--sidebar-border);
 }
 
 .workspace-content {
@@ -831,6 +954,51 @@ in multiple cards */
     color: var(--primary-hover);
     text-decoration: underline;
 }
+/* Shared record totals displayed in every Universe sidebar. */
+
+.universe-record-summary {
+    margin-top: 24px;
+    padding: 15px 14px;
+    background: var(--sidebar-panel);
+    border: 1px solid var(--sidebar-border);
+    border-left: 3px solid var(--highlight-color);
+    border-radius: 10px;
+}
+
+.universe-record-summary > .sidebar-label {
+    margin-bottom: 12px;
+}
+
+.universe-record-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    color: var(--sidebar-muted);
+    font-size: 0.84rem;
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.universe-record-stat strong {
+    color: var(--accent-color);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Shared module-page footer: fixed vermilion with plum detailing. */
+.app-footer {
+    background-color: var(--fixed-brand-deep-vermilion);
+    border-top-color: var(--fixed-brand-plum);
+    color: var(--fixed-brand-text);
+}
+.app-footer p:first-child,
+.app-footer p:last-child {
+    color: var(--fixed-brand-text);
+}
+.app-footer p:last-child {
+    opacity: 0.82;
+}
 
 /* Responsive layout for smaller screens and window sizes */
 
@@ -910,7 +1078,7 @@ in multiple cards */
     .universe-sidebar {
         padding: 20px 16px;
         border-right: none;
-        border-bottom: 1px solid #E5DCCE;
+        border-bottom: 1px solid var(--sidebar-border);
     }
 
     .universe-navigation {
@@ -950,3 +1118,15 @@ in multiple cards */
         font-size: var(--font-size-xl);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .universe-switch-link,
+    .sidebar-link {
+        transition: none;
+    }
+
+    .sidebar-link:hover {
+        transform: none;
+    }
+}
+
