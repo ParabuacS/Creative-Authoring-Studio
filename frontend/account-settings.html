@@ -6,6 +6,7 @@
     <meta name="description" content="Manage your Creative Authoring Studio account settings.">
     <title>Account Settings | Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/account-settings.css">
     <script src="js/session.js" defer></script>
 </head>
@@ -122,8 +123,8 @@
                         </div>
 
                         <div class="appearance-options">
-                            <label class="appearance-option selected">
-                                <input type="radio" name="theme" value="system" checked disabled>
+                            <label class="appearance-option">
+                                <input type="radio" name="theme" value="system" checked>
                                 <span class="appearance-option-preview system-preview" aria-hidden="true">
                                     <span></span>
                                     <span></span>
@@ -135,7 +136,7 @@
                             </label>
 
                             <label class="appearance-option">
-                                <input type="radio" name="theme" value="light" disabled>
+                                <input type="radio" name="theme" value="light">
                                 <span class="appearance-option-preview light-preview" aria-hidden="true">
                                     <span></span>
                                     <span></span>
@@ -147,7 +148,7 @@
                             </label>
 
                             <label class="appearance-option">
-                                <input type="radio" name="theme" value="dark" disabled>
+                                <input type="radio" name="theme" value="dark">
                                 <span class="appearance-option-preview dark-preview" aria-hidden="true">
                                     <span></span>
                                     <span></span>
@@ -159,8 +160,8 @@
                             </label>
                         </div>
 
-                        <p class="settings-muted-note">
-                            Theme selection and preference saving will be enabled in a later update.
+                        <p class="settings-muted-note" id="theme-preference-status" role="status" aria-live="polite">
+                            Your appearance preference is saved on this browser and applies across Creative Authoring Studio.
                         </p>
                     </section>
 

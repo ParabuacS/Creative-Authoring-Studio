@@ -6,8 +6,10 @@
     <meta name="description" content="Organise locations, factions, cultures, lore and objects in your fictional universe.">
     <title>World Archive | Creative Authoring Studio</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/world-archive.css">
-    <script src="js/world-archive.js" defer></script>
+        <script src="js/universe-sidebar-counts.js" defer></script>
+<script src="js/world-archive.js" defer></script>
 </head>
 
 <body>
@@ -25,11 +27,6 @@
                     </div>
                 </div>
 
-                <nav class="account-navigation" aria-label="Account navigation">
-                    <a href="#/account/settings" class="account-link">
-                        Account Settings
-                    </a>
-                </nav>
             </header>
 
             <div class="app-shell">
@@ -71,11 +68,21 @@
                         </a>
                     </nav>
 
-                    <div class="universe-sidebar-footer">
-                        <a href="#/universes/placeholder/settings" class="sidebar-link">
-                            Project Settings
-                        </a>
-                    </div>
+                    <section class="universe-record-summary" aria-label="Universe record counts">
+                        <p class="sidebar-label">Universe Records</p>
+                        <div class="universe-record-stat">
+                            <span>Characters</span>
+                            <strong id="sidebar-character-count">0</strong>
+                        </div>
+                        <div class="universe-record-stat">
+                            <span>World Archive Entries</span>
+                            <strong id="sidebar-archive-entry-count">0</strong>
+                        </div>
+                        <div class="universe-record-stat">
+                            <span>Chapters</span>
+                            <strong id="totalChapterCount">0</strong>
+                        </div>
+                    </section>
 
                 </aside>
 
@@ -172,7 +179,7 @@
                                 aria-label="Archive entry list" aria-live="polite">
                                 </div>
 
-                                <p class="arch id="archive-browser-footer">
+                                <p class="archive-browser-footer" id="archive-browser-footer">
                                     Loading entries...
                                 </p>
 
